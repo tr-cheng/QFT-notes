@@ -1,7 +1,6 @@
 # QFT
 
-> Read in parts: [1](QFT-en-part-01.md) · [2](QFT-en-part-02.md) · [3](QFT-en-part-03.md) · [4](QFT-en-part-04.md) · [5](QFT-en-part-05.md) · [6](QFT-en-part-06.md)
-
+> Earlier split edition · [1](QFT-en-part-01.md) · [2](QFT-en-part-02.md) · [3](QFT-en-part-03.md) · [4](QFT-en-part-04.md) · [5](QFT-en-part-05.md)
 
 ## Contents
 
@@ -19,8 +18,8 @@
     - [Hamiltonian Formalism](#hamiltonian-mechanics)
     - [Symmetries and Noether's Theorem](#hamiltonian-symmetry)
   - [1.3 Definition of Classical Fields](#classical-field)
-    - [Definition of Fields](#field-definition)
     - [Finite-Dimensional Representations of $`SO(1,3)^+`$ ](#lorentz-finite-representations)
+    - [Definition of Fields](#field-definition)
   - [1.4 Dynamics of Classical Fields](#classical-dynamics)
     - [Lagrangian](#field-theory-lagrangian)
     - [Symmetry Transformations and Noether's Theorem](#classical-noether)
@@ -33,6 +32,7 @@
     - [Spinor Representation of the Lorentz Group](#lorentz-spinor-representation)
     - [Lagrangian](#dirac-lagrangian)
     - [Solutions of the Dirac Equation in the Weyl Representation](#weyl-spinor-solutions)
+    - [Choice of Index $`s`$ ](#choice-of-index-s)
     - [Dirac Bilinears](#dirac-bilinears)
   - [1.8 The Proca Field](#proca-field)
     - [Lagrangian](#proca-lagrangian)
@@ -1400,7 +1400,7 @@ Write $`z_A`$, $`A=1,\ldots,2n`$, for all phase-space coordinates and $`Z_A:=z_A
 \tag{1.32}
 ```
 
-The brackets $`\{z_A,z_B\}_{\mathrm{PB}}`$ are constants, and $`f=z_A`$, $`g=z_B`$ pick out a single term, so (i) holds if and only if $`\{Z_A,Z_B\}_{\mathrm{PB}}=\{z_A,z_B\}_{\mathrm{PB}}`$. By (1.96), (i) is equivalent to
+The brackets $`\{z_A,z_B\}_{\mathrm{PB}}`$ are constants, and $`f=z_A`$, $`g=z_B`$ pick out a single term, so (i) holds if and only if $`\{Z_A,Z_B\}_{\mathrm{PB}}=\{z_A,z_B\}_{\mathrm{PB}}`$. By (1.106), (i) is equivalent to
 
 ```math
 \left.
@@ -1480,7 +1480,7 @@ so $`G`$ is a conserved quantity.
 
 **Proof**
 
-Write $`\omega_{AB}:=\{z_A,z_B\}_{\mathrm{PB}}`$. By (1.95)–(1.96) it is constant and invertible, and $`\{f,g\}_{\mathrm{PB}}=\sum_{A,B}\omega_{AB}\frac{\partial f}{\partial z_A}\frac{\partial g}{\partial z_B}`$. Define $`Y`$ by $`X_A=\sum_B\omega_{AB}Y_B`$. Differentiate (i) with $`f=z_A`$, $`g=z_B`$, and (ii), with respect to $`\lambda`$ at $`\lambda=0`$:
+Write $`\omega_{AB}:=\{z_A,z_B\}_{\mathrm{PB}}`$. By (1.105)–(1.106) it is constant and invertible, and $`\{f,g\}_{\mathrm{PB}}=\sum_{A,B}\omega_{AB}\frac{\partial f}{\partial z_A}\frac{\partial g}{\partial z_B}`$. Define $`Y`$ by $`X_A=\sum_B\omega_{AB}Y_B`$. Differentiate (i) with $`f=z_A`$, $`g=z_B`$, and (ii), with respect to $`\lambda`$ at $`\lambda=0`$:
 
 ```math
 \left.
@@ -1520,68 +1520,24 @@ which is therefore conserved.
 <a id="classical-field"></a>
 ### 1.3 Definition of Classical Fields
 
-<a id="field-definition"></a>
-#### Definition of Fields
+<a id="lorentz-finite-representations"></a>
+#### Finite-Dimensional Representations of $`SO(1,3)^+`$
 
-**Definition**
+A field transforms through a finite-dimensional representation $`D`$ ([Definition of Fields](#field-definition)); these representations are classified first.
+
+- **Representation of $`SO(1,3)^+`$**: a smooth map
 
 ```math
 \left.
-\text{Field}:\text{Spacetime}\longrightarrow\text{Vector Space},
+\begin{aligned}
+D:SO(1,3)^+&\to GL(n,\mathbb C),\\
+\Lambda&\mapsto D(\Lambda),
+\end{aligned}
 \right.
 \tag{1.41}
 ```
 
-```math
-\left.
-\Psi:\mathbb R^4\longrightarrow\mathbb R^n\ \text{or}\ \mathbb C^n
-\right.
-\tag{1.42}
-```
-
-Additional regularity conditions, such as $`C^\infty`$ smoothness, may be imposed.
-
-The space of fields $`\{\Psi\}`$ carries a representation of $`ISO(1,3)^+`$. For $`(\Lambda,a)\in ISO(1,3)^+`$,
-
-```math
-\left.
-\Psi\xrightarrow{\;(\Lambda,a)\;}U(\Lambda,a)\Psi,
-\right.
-\tag{1.43}
-```
-
-where $`U`$ is an infinite-dimensional representation that can be constructed from the finite-dimensional representation $`D(\Lambda)`$:
-
-```math
-\left.
-\begin{aligned}
-[U(\Lambda,a)\Psi]_\alpha(x)
-&:=D_{\alpha\beta}(\Lambda)
-[(\Lambda,a)_*\Psi]_\beta(x)\\
-&=D_{\alpha\beta}(\Lambda)
-\Psi_\beta(\Lambda^{-1}x-\Lambda^{-1}a).
-\end{aligned}
-\right.
-\tag{1.44}
-```
-
-<br><br>
-
-<a id="lorentz-finite-representations"></a>
-#### Finite-Dimensional Representations of $`SO(1,3)^+`$
-
-$`U`$ is constructed from $`D`$ by (1.44), and $`D`$ is recovered from $`U`$ through $`[U(\Lambda,0)\Psi](0)=D(\Lambda)\Psi(0)`$. Hence
-
-```math
-\left.
-\begin{aligned}
-\Psi_\alpha(x),\ \alpha=1,\ldots,n
-&\quad\Longleftrightarrow\quad\text{infinite-dimensional representation }U(\Lambda,a)\\
-&\quad\Longleftrightarrow\quad n\text{-dimensional representation }D(\Lambda)\text{ of }SO(1,3)^+.
-\end{aligned}
-\right.
-\tag{1.45}
-```
+with $`D(\Lambda_1)D(\Lambda_2)=D(\Lambda_1\Lambda_2)`$ for all $`\Lambda_1,\Lambda_2\in SO(1,3)^+`$.
 
 **Lie Algebra Representations**
 
@@ -1591,7 +1547,7 @@ For $`X,Y\in\mathfrak o(1,3)`$,
 \left.
 \rho(X):=\frac{d}{dt}D(e^{tX})\Big|_{t=0}.
 \right.
-\tag{1.46}
+\tag{1.42}
 ```
 
 Exponentiating gives
@@ -1600,7 +1556,7 @@ Exponentiating gives
 \left.
 D(e^{X})=e^{\rho(X)}.
 \right.
-\tag{1.47}
+\tag{1.43}
 ```
 
 The differential preserves the Lie bracket,
@@ -1609,14 +1565,17 @@ The differential preserves the Lie bracket,
 \left.
 \rho([X,Y])=[\rho(X),\rho(Y)].
 \right.
-\tag{1.48}
+\tag{1.44}
 ```
 
-$`SO(1,3)^+`$ is connected, so $`D`$ is determined by $`\rho`$. Extend $`\rho`$ complex-linearly, $`\rho(X+iY):=\rho(X)+i\rho(Y)`$, to the complexified Lie algebra $`\mathfrak o(1,3)_{\mathbb C}`$, defined by (0.35) with $`M_4(\mathbb R)`$ replaced by $`M_4(\mathbb C)`$. By (0.39), $`\mathfrak o(1,3)_{\mathbb C}`$ contains every $`J^{\mu\nu}`$, and $`D(e^{-\frac i2\omega_{\mu\nu}J^{\mu\nu}})=e^{-\frac i2\omega_{\mu\nu}\rho(J^{\mu\nu})}`$. For the Dirac field, $`\rho(J^{\mu\nu})=S^{\mu\nu}`$ (1.123).
+(1.42)–(1.44) hold with any Lie group $`G`$ and its Lie algebra $`\mathfrak g`$ in place of $`SO(1,3)^+`$ and $`\mathfrak o(1,3)`$: a representation $`D`$ of $`G`$ induces a representation $`\rho`$ of $`\mathfrak g`$, a linear map $`\rho:\mathfrak g\to M_n(\mathbb C)`$ satisfying (1.44). This defines a map $`D\mapsto\rho`$ from the representations of $`G`$ to the representations of $`\mathfrak g`$.
 
-**Decomposition of $`\mathfrak o(1,3)_{\mathbb C}`$**
+- If $`G`$ is connected, the map is injective: every element of $`G`$ is a finite product of exponentials $`e^X`$, $`X\in\mathfrak g`$, so by (1.43) $`D`$ is determined by $`\rho`$.
+- If $`G`$ is simply connected, the map is bijective: every representation of $`\mathfrak g`$ is induced by exactly one representation of $`G`$.
 
-From (0.37),
+**Representations of $`\mathfrak o(1,3)`$**
+
+By (0.37), $`J^i`$ and $`K^i`$ form a basis of $`\mathfrak o(1,3)`$, with commutators
 
 ```math
 \left.
@@ -1624,22 +1583,22 @@ From (0.37),
 [J^i,K^j]=\epsilon_{ijk}K^k,\qquad
 [K^i,K^j]=-\epsilon_{ijk}J^k.
 \right.
-\tag{1.49}
+\tag{1.45}
 ```
 
-Define
+Let $`\rho`$ be a representation of $`\mathfrak o(1,3)`$, and define
 
 ```math
 \left.
 \begin{aligned}
-A^i&:=\frac12\Bigl(\frac12\epsilon_{ijk}J^{jk}+iJ^{0i}\Bigr)=\frac i2\bigl(J^i+iK^i\bigr),\\
-B^i&:=\frac12\Bigl(\frac12\epsilon_{ijk}J^{jk}-iJ^{0i}\Bigr)=\frac i2\bigl(J^i-iK^i\bigr),
+A^i&:=\frac i2\bigl(\rho(J^i)+i\rho(K^i)\bigr),\\
+B^i&:=\frac i2\bigl(\rho(J^i)-i\rho(K^i)\bigr).
 \end{aligned}
 \right.
-\tag{1.50}
+\tag{1.46}
 ```
 
-i.e. $`A^1=\frac12(J^{23}+iJ^{01})`$, $`A^2=\frac12(J^{31}+iJ^{02})`$, $`A^3=\frac12(J^{12}+iJ^{03})`$, and $`B^i`$ is the same with $`iJ^{0i}\to-iJ^{0i}`$. $`A^i`$ and $`B^i`$ are not real, so they lie in $`\mathfrak o(1,3)_{\mathbb C}`$ but not in $`\mathfrak o(1,3)`$. By (1.49),
+By (1.44) and (1.45),
 
 ```math
 \left.
@@ -1647,69 +1606,223 @@ i.e. $`A^1=\frac12(J^{23}+iJ^{01})`$, $`A^2=\frac12(J^{31}+iJ^{02})`$, $`A^3=\fr
 [B^i,B^j]=i\epsilon_{ijk}B^k,\qquad
 [A^i,B^j]=0.
 \right.
-\tag{1.51}
+\tag{1.47}
 ```
 
-Hence
+Conversely, (1.46) gives
 
 ```math
 \left.
-\mathfrak o(1,3)_{\mathbb C}=\mathfrak g_A\oplus\mathfrak g_B,\qquad
-\mathfrak g_A:=\mathop{\rm span}\nolimits\,_{\mathbb C}\{A^1,A^2,A^3\},\quad
-\mathfrak g_B:=\mathop{\rm span}\nolimits\,_{\mathbb C}\{B^1,B^2,B^3\}.
+\rho(J^i)=-i\bigl(A^i+B^i\bigr),\qquad
+\rho(K^i)=B^i-A^i,
 \right.
-\tag{1.52}
+\tag{1.48}
 ```
 
-The maps $`A^i\mapsto\sigma^i/2`$ and $`B^i\mapsto\sigma^i/2`$ identify each of $`\mathfrak g_A`$ and $`\mathfrak g_B`$ with the complexification of $`\mathfrak{su}(2)\cong\mathfrak o(3)`$.
+and for any matrices $`A^i`$, $`B^i`$ satisfying (1.47), (1.48) defines a representation $`\rho`$ of $`\mathfrak o(1,3)`$. 
 
-**Irreducible Representations**
+By (1.47), $`-iA^i`$ and $`-iB^i`$ are two commuting representations of $`\mathfrak o(3)\cong\mathfrak{su}(2)`$, the Lie algebra spanned by the $`J^i`$ with the first relation in (1.45). A representation of $`\mathfrak o(1,3)`$ is therefore the same as two commuting representations of $`\mathfrak{su}(2)`$ on the same space.
 
-Take representations $`(\rho_A,V_A)`$ of $`\mathfrak g_A`$ and $`(\rho_B,V_B)`$ of $`\mathfrak g_B`$, with $`n_A:=\dim V_A`$ and $`n_B:=\dim V_B`$. Their tensor (Kronecker) product $`(\rho,V_A\otimes V_B)`$ is, for $`v_A\in\mathfrak g_A`$ and $`v_B\in\mathfrak g_B`$,
+The irreducible representations of $`\mathfrak{su}(2)`$ are $`V_j`$, $`j=0,\tfrac12,1,\ldots`$, with $`\dim V_j=2j+1`$ and basis $`|j,m\rangle`$, $`m=-j,\ldots,j`$. Let $`-iS^i_{(j)}`$ be the representation on $`V_j`$, so that $`S^3_{(j)}|j,m\rangle=m|j,m\rangle`$. Up to a change of basis, every finite-dimensional irreducible representation of $`\mathfrak o(1,3)`$ is $`V_{j_1}\otimes V_{j_2}`$ with
 
 ```math
 \left.
-\begin{aligned}
-\rho(v_A+v_B)&:=\rho_A(v_A)\otimes I_{n_B}+I_{n_A}\otimes\rho_B(v_B),\\
-\rho(v_A+v_B)\bigl(|a\rangle\otimes|b\rangle\bigr)&=\rho_A(v_A)|a\rangle\otimes|b\rangle+|a\rangle\otimes\rho_B(v_B)|b\rangle.
-\end{aligned}
+A^i=S^i_{(j_1)}\otimes I_{2j_2+1},\qquad
+B^i=I_{2j_1+1}\otimes S^i_{(j_2)},
 \right.
-\tag{1.53}
+\tag{1.49}
 ```
 
-Exponentiating the two commuting terms gives
+and every finite-dimensional representation is a direct sum of these. For $`X=\sum_i\theta^iJ^i+\sum_ib^iK^i`$ as in (0.37), (1.48) gives $`\rho(X)=-\sum_i(b^i+i\theta^i)A^i+\sum_i(b^i-i\theta^i)B^i`$, where the two sums commute, so by (1.49)
 
 ```math
 \left.
-e^{\rho(v_A+v_B)}=e^{\rho_A(v_A)}\otimes e^{\rho_B(v_B)}.
+e^{\rho(X)}=e^{-\sum_i(b^i+i\theta^i)S^i_{(j_1)}}\otimes e^{\sum_i(b^i-i\theta^i)S^i_{(j_2)}}.
 \right.
-\tag{1.54}
+\tag{1.50}
 ```
 
-The exponential factorizes because the two terms in the generator commute.
-
-The irreducible representations of $`\mathfrak{su}(2)`$ are $`V_j`$ with basis $`|j,m\rangle`$, $`m=-j,\ldots,j`$, on which $`\rho_A(A^3)`$ (or $`\rho_B(B^3)`$) acts as $`m`$. Here $`j=0,\frac12,1,\ldots`$ and $`\dim V_j=2j+1`$. Every finite-dimensional irreducible representation of $`\mathfrak g_A\oplus\mathfrak g_B`$ is $`V_{j_1}\otimes V_{j_2}`$, and every finite-dimensional representation is a direct sum of these:
+The irreducible representation (1.49) is denoted
 
 ```math
 \left.
 (j_1,j_2),\qquad j_1,j_2\in\{0,\tfrac12,1,\tfrac32,\ldots\},\qquad\dim=(2j_1+1)(2j_2+1).
 \right.
-\tag{1.55}
+\tag{1.51}
 ```
 
 **Rotation by $`2\pi`$**
 
-Since $`A^3+B^3=iJ^3`$ by (1.50), on $`(j_1,j_2)`$
+By (1.48), $`\rho(J^3)=-i(A^3+B^3)`$, so on $`(j_1,j_2)`$
 
 ```math
 \left.
 e^{2\pi J^3}=I_4,\qquad
-e^{2\pi\rho(J^3)}=e^{-2\pi i\rho(A^3+B^3)}=(-1)^{2(j_1+j_2)}I_n.
+e^{2\pi\rho(J^3)}=e^{-2\pi i(A^3+B^3)}=(-1)^{2(j_1+j_2)}I_n.
+\right.
+\tag{1.52}
+```
+
+So $`D(e^X):=e^{\rho(X)}`$ is a representation of $`SO(1,3)^+`$ only for integer $`j_1+j_2`$. For half-integer $`j_1+j_2`$ it is defined only up to sign; for the Dirac field, $`\Lambda_{\frac12}=-I_4`$ at $`\theta^3=2\pi`$.
+
+**Projective Representations**
+
+- **Projective representation of $`SO(1,3)^+`$**: a map $`D:SO(1,3)^+\to GL(n,\mathbb C)`$ with
+
+```math
+\left.
+D(\Lambda_1)D(\Lambda_2)=c(\Lambda_1,\Lambda_2)\,D(\Lambda_1\Lambda_2),\qquad
+c(\Lambda_1,\Lambda_2)\in\mathbb C\setminus\{0\}.
+\right.
+\tag{1.53}
+```
+
+On $`(j_1,j_2)`$ with half-integer $`j_1+j_2`$, choose for each $`\Lambda`$ one $`X`$ with $`e^X=\Lambda`$ and let $`D(\Lambda):=e^{\rho(X)}`$. Then
+
+```math
+\left.
+D(\Lambda_1)D(\Lambda_2)=\pm D(\Lambda_1\Lambda_2),
+\right.
+\tag{1.54}
+```
+
+as shown after (1.61), so $`D`$ is a projective representation of $`SO(1,3)^+`$. No rescaling $`D(\Lambda)\to c(\Lambda)D(\Lambda)`$ with $`c(\Lambda)\in\mathbb C\setminus\{0\}`$ makes it a representation: $`e^{\pi J^1}`$ and $`e^{\pi J^2}`$ commute, while their images $`\pm e^{\pi\rho(J^1)}`$ and $`\pm e^{\pi\rho(J^2)}`$ anticommute,
+
+```math
+\left.
+e^{\pi\rho(J^1)}e^{\pi\rho(J^2)}=-\,e^{\pi\rho(J^2)}e^{\pi\rho(J^1)},
+\right.
+\tag{1.55}
+```
+
+which follows from $`e^{\pi J^1}J^2e^{-\pi J^1}=-J^2`$, (1.44), and (1.52) with $`J^3`$ replaced by $`J^2`$.
+
+**The Group $`SL(2,\mathbb C)`$**
+
+```math
+\left.
+SL(2,\mathbb C):=\{g\in GL(2,\mathbb C)\mid\det g=1\}.
 \right.
 \tag{1.56}
 ```
 
-So $`D(e^X):=e^{\rho(X)}`$ is a representation of $`SO(1,3)^+`$ only for integer $`j_1+j_2`$. For half-integer $`j_1+j_2`$ it is defined only up to sign; for the Dirac field, $`\Lambda_{\frac12}=-I_4`$ at $`\theta^3=2\pi`$.
+For $`x\in\mathbb R^4`$, the matrix $`x\cdot\sigma:=x_\mu\sigma^\mu=x^0I_2-\mathbf x\cdot\boldsymbol\sigma`$ is Hermitian with $`\det(x\cdot\sigma)=x_\mu x^\mu`$, and every Hermitian $`2\times2`$ matrix has this form. For $`g\in SL(2,\mathbb C)`$, the matrix $`g\,(x\cdot\sigma)\,g^\dagger`$ is Hermitian, linear in $`x`$, and has the same determinant, so
+
+```math
+\left.
+g\,(x\cdot\sigma)\,g^\dagger=:\bigl(\Lambda(g)x\bigr)\cdot\sigma
+\right.
+\tag{1.57}
+```
+
+defines $`\Lambda(g)\in O(1,3)`$. It satisfies
+
+```math
+\left.
+\Lambda(g_1g_2)=\Lambda(g_1)\Lambda(g_2),\qquad
+\Lambda(g_1)=\Lambda(g_2)\iff g_1=\pm g_2;
+\right.
+\tag{1.58}
+```
+
+the second relation holds because $`\Lambda(g)=I_4`$ requires $`gg^\dagger=I_2`$ and $`g\sigma^i=\sigma^ig`$, so $`g=\pm I_2`$.
+
+On $`(\tfrac12,0)`$, $`A^i=\sigma^i/2`$ and $`B^i=0`$, so by (1.48), for $`X=\sum_i\theta^iJ^i+\sum_ib^iK^i`$ as in (0.37), $`\rho(X)=-\tfrac12(\mathbf b+i\boldsymbol\theta)\cdot\boldsymbol\sigma`$. These are all the traceless matrices in $`M_2(\mathbb C)`$. By (0.10), $`\rho(X)\,(x\cdot\sigma)+(x\cdot\sigma)\,\rho(X)^\dagger=(Xx)\cdot\sigma`$, so
+
+```math
+\left.
+\Lambda\bigl(e^{-\frac12(\mathbf b+i\boldsymbol\theta)\cdot\boldsymbol\sigma}\bigr)=e^{X}.
+\right.
+\tag{1.59}
+```
+
+Since $`SL(2,\mathbb C)`$ and $`SO(1,3)^+`$ are connected, $`g\mapsto\Lambda(g)`$ maps $`SL(2,\mathbb C)`$ onto $`SO(1,3)^+`$, and by (1.58) it is two-to-one.
+
+$`SL(2,\mathbb C)`$ is simply connected, so every representation $`\rho`$ of $`\mathfrak o(1,3)`$ gives a representation $`D`$ of $`SL(2,\mathbb C)`$ with
+
+```math
+\left.
+D\bigl(e^{-\frac12(\mathbf b+i\boldsymbol\theta)\cdot\boldsymbol\sigma}\bigr)=e^{\rho(X)}.
+\right.
+\tag{1.60}
+```
+
+On $`(\tfrac12,0)`$, $`D(g)=g`$. On $`(j_1,j_2)`$, since $`-I_2=e^{-i\pi\sigma^3}`$, (1.52) gives
+
+```math
+\left.
+D(-I_2)=(-1)^{2(j_1+j_2)}I_n.
+\right.
+\tag{1.61}
+```
+
+For integer $`j_1+j_2`$, $`D(g)`$ depends only on $`\Lambda(g)`$, and $`D(\Lambda(g)):=D(g)`$ is a representation of $`SO(1,3)^+`$. For half-integer $`j_1+j_2`$, the $`D(\Lambda)`$ of (1.54) is $`D(g)`$ for one of the two $`g`$ with $`\Lambda(g)=\Lambda`$, and $`D(-g)=-D(g)`$, so $`D(\Lambda_1)D(\Lambda_2)=D(g_1g_2)=\pm D(\Lambda_1\Lambda_2)`$, which is (1.54).
+
+<br><br>
+
+<a id="field-definition"></a>
+#### Definition of Fields
+
+**Definition**
+
+```math
+\left.
+\text{Field}:\text{Spacetime}\longrightarrow\text{Vector Space},
+\right.
+\tag{1.62}
+```
+
+```math
+\left.
+\Psi:\mathbb R^4\longrightarrow\mathbb R^n\ \text{or}\ \mathbb C^n
+\right.
+\tag{1.63}
+```
+
+Additional regularity conditions, such as $`C^\infty`$ smoothness, may be imposed.
+
+Let $`D`$ be an $`n`$-dimensional representation of $`SL(2,\mathbb C)`$. For $`g\in SL(2,\mathbb C)`$ and $`a\in\mathbb R^4`$, write $`\Lambda:=\Lambda(g)`$, so that $`(\Lambda,a)\in ISO(1,3)^+`$. The space of fields $`\{\Psi\}`$ carries the representation
+
+```math
+\left.
+\Psi\xrightarrow{\;(g,a)\;}U(g,a)\Psi,
+\right.
+\tag{1.64}
+```
+
+where $`U`$ is an infinite-dimensional representation that can be constructed from the finite-dimensional representation $`D`$:
+
+```math
+\left.
+\begin{aligned}
+[U(g,a)\Psi]_\alpha(x)
+&:=D_{\alpha\beta}(g)
+[(\Lambda,a)_*\Psi]_\beta(x)\\
+&=D_{\alpha\beta}(g)
+\Psi_\beta(\Lambda^{-1}x-\Lambda^{-1}a).
+\end{aligned}
+\right.
+\tag{1.65}
+```
+
+It satisfies $`U(g_1,a_1)U(g_2,a_2)=U(g_1g_2,\Lambda(g_1)a_2+a_1)`$.
+
+If $`D(-I_2)=I_n`$, then $`D(g)`$ and $`U(g,a)`$ depend on $`g`$ only through $`\Lambda`$; they are written $`D(\Lambda)`$ and $`U(\Lambda,a)`$, and $`U`$ is a representation of $`ISO(1,3)^+`$. In general, $`D(\Lambda)`$ and $`U(\Lambda,a)`$ stand for $`D(g)`$ and $`U(g,a)`$ with either of the two $`g`$ such that $`\Lambda(g)=\Lambda`$; by (1.61), they are defined up to sign on the components with half-integer $`j_1+j_2`$.
+
+$`D`$ is recovered from $`U`$ through $`[U(g,0)\Psi](0)=D(g)\Psi(0)`$. Hence
+
+```math
+\left.
+\begin{aligned}
+\Psi_\alpha(x),\ \alpha=1,\ldots,n
+&\quad\Longleftrightarrow\quad\text{infinite-dimensional representation }U(g,a)\\
+&\quad\Longleftrightarrow\quad n\text{-dimensional representation }D(g)\text{ of }SL(2,\mathbb C).
+\end{aligned}
+\right.
+\tag{1.66}
+```
+
+By (1.51) and (1.60), $`D`$ is a direct sum of representations $`(j_1,j_2)`$.
 
 <br><br>
 
@@ -1739,7 +1852,7 @@ There are two ways to interpret $`x`$:
 (\Psi_\alpha,\partial_\mu\Psi_\alpha)&\mapsto\mathcal L(\Psi_\alpha,\partial_\mu\Psi_\alpha),
 \end{aligned}
 \right.
-\tag{1.57}
+\tag{1.67}
 ```
 
 in which $`\partial_\mu\Psi_\alpha`$ are independent variables, with no explicit dependence on $`x`$.
@@ -1750,7 +1863,7 @@ in which $`\partial_\mu\Psi_\alpha`$ are independent variables, with no explicit
 \left.
 S[\Psi]:=\int_\Omega d^4x\,\mathcal L\bigl(\Psi_\alpha(x),\partial_\mu\Psi_\alpha(x)\bigr).
 \right.
-\tag{1.58}
+\tag{1.68}
 ```
 
 - **Solutions**: fields $`\Psi`$ at which $`S`$ is stationary under variations vanishing on $`\partial\Omega`$,
@@ -1759,7 +1872,7 @@ S[\Psi]:=\int_\Omega d^4x\,\mathcal L\bigl(\Psi_\alpha(x),\partial_\mu\Psi_\alph
 \left.
 \frac{d}{ds}S[\Psi+s\eta]\Big|_{s=0}=0,
 \right.
-\tag{1.59}
+\tag{1.69}
 ```
 
 for every smooth $`\eta`$ with $`\eta|_{\partial\Omega}=0`$ and every $`\Omega`$.
@@ -1779,14 +1892,14 @@ Further mathematical restrictions may be imposed as conventional choices rather 
 
 **Euler–Lagrange Equations**
 
-As in (1.6), integrating by parts in (1.59) and using $`\eta|_{\partial\Omega}=0`$, $`\Psi`$ is a solution if and only if
+As in (1.6), integrating by parts in (1.69) and using $`\eta|_{\partial\Omega}=0`$, $`\Psi`$ is a solution if and only if
 
 ```math
 \left.
 \partial_\mu\frac{\partial\mathcal L}{\partial(\partial_\mu\Psi_\alpha)}
 -\frac{\partial\mathcal L}{\partial\Psi_\alpha}=0.
 \right.
-\tag{1.60}
+\tag{1.70}
 ```
 
 **Hamiltonian Formulation**
@@ -1797,7 +1910,7 @@ For a regular Legendre transformation,
 \left.
 \pi_\alpha:=\frac{\partial\mathcal L}{\partial\dot\Psi_\alpha}.
 \right.
-\tag{1.61}
+\tag{1.71}
 ```
 
 The Hamiltonian density and Hamiltonian are
@@ -1806,7 +1919,7 @@ The Hamiltonian density and Hamiltonian are
 \left.
 \mathcal H:=\pi_\alpha\dot\Psi_\alpha-\mathcal L,\qquad H=\int d^3x\,\mathcal H.
 \right.
-\tag{1.62}
+\tag{1.72}
 ```
 
 Hamilton’s equations read
@@ -1816,7 +1929,7 @@ Hamilton’s equations read
 \dot\Psi_\alpha(t,\mathbf x)=\frac{\delta H}{\delta\pi_\alpha(t,\mathbf x)}, \qquad
 \dot\pi_\alpha(t,\mathbf x)=-\frac{\delta H}{\delta\Psi_\alpha(t,\mathbf x)}.
 \right.
-\tag{1.63}
+\tag{1.73}
 ```
 
 <br><br>
@@ -1838,10 +1951,10 @@ x&\mapsto x'=\phi_\lambda(x),
 x'^\mu=:x^\mu+\delta x^\mu,\qquad
 \Psi\mapsto\Psi',
 \right.
-\tag{1.64}
+\tag{1.74}
 ```
 
-where the form of $`\Psi'`$ is given in (1.67) and (1.77): for $`\phi_\lambda=(\Lambda,a)`$ a Poincaré transformation, $`\Psi'=U(\Lambda,a)\Psi`$ of (1.44); for an internal transformation, $`x'=x`$ and $`\Psi'=g(\lambda)\Psi`$.
+where the form of $`\Psi'`$ is given in (1.77) and (1.87): for $`\phi_\lambda=(\Lambda,a)`$ a Poincaré transformation, $`\Psi'=U(\Lambda,a)\Psi`$ of (1.65); for an internal transformation, $`x'=x`$ and $`\Psi'=g(\lambda)\Psi`$.
 
 **Symmetry Transformations**
 
@@ -1851,10 +1964,10 @@ where the form of $`\Psi'`$ is given in (1.67) and (1.77): for $`\phi_\lambda=(\
 \left.
 S'=S\quad\text{for every }\Psi\text{ and every }\Omega,
 \right.
-\tag{1.65}
+\tag{1.75}
 ```
 
-with $`S'`$ the action of $`\Psi'`$ over $`\phi_\lambda(\Omega)`$, written out in (1.69).
+with $`S'`$ the action of $`\Psi'`$ over $`\phi_\lambda(\Omega)`$, written out in (1.79).
 
 **Conserved Quantities**
 
@@ -1875,10 +1988,10 @@ If $`\phi_\lambda`$ is a symmetry transformation, then
 -\mathcal L\frac{\partial\,\delta x^0}{\partial\lambda}
 \right)
 \right.
-\tag{1.66}
+\tag{1.76}
 ```
 
-is a conserved quantity, where $`\delta_0\Psi_\alpha`$ is defined in (1.67), the derivatives with respect to $`\lambda`$ are taken at $`\lambda=0`$, and the fall-off condition makes the integral converge and the surface term in (1.75) vanish.
+is a conserved quantity, where $`\delta_0\Psi_\alpha`$ is defined in (1.77), the derivatives with respect to $`\lambda`$ are taken at $`\lambda=0`$, and the fall-off condition makes the integral converge and the surface term in (1.85) vanish.
 
 **Proof**
 
@@ -1897,10 +2010,10 @@ Let $`x'=\phi_\lambda(x)`$, with $`\lambda`$ infinitesimal. Define two field var
 =[U(\Lambda,a)\Psi]_\alpha(x)-\Psi_\alpha(x).
 \end{aligned}
 \right.
-\tag{1.67}
+\tag{1.77}
 ```
 
-Here $`\Psi'`$ is the transformed field. Using the pushforward $`(\phi_\lambda)_*\Psi:=\Psi\circ\phi_\lambda^{-1}`$, we write $`\Psi'_\alpha=D_{\alpha\beta}(\Lambda)\,[(\phi_\lambda)_*\Psi]_\beta`$. Evaluating at $`x'`$ gives $`\Psi'_\alpha(x')=D_{\alpha\beta}(\Lambda)\Psi_\beta(x)`$, which is the last equality in the first line, so the first variation, $`\delta_0\Psi_\alpha`$, describes the transformation of the field itself. For $`\phi_\lambda=(\Lambda,a)`$, $`\Psi'=U(\Lambda,a)\Psi`$ by (1.44), which is the last equality in the second line. If $`\phi_\lambda`$ is not a Poincaré transformation, $`D(\Lambda)`$ is replaced by the identity and $`\delta_0\Psi_\alpha=0`$.
+Here $`\Psi'`$ is the transformed field. Using the pushforward $`(\phi_\lambda)_*\Psi:=\Psi\circ\phi_\lambda^{-1}`$, we write $`\Psi'_\alpha=D_{\alpha\beta}(\Lambda)\,[(\phi_\lambda)_*\Psi]_\beta`$. Evaluating at $`x'`$ gives $`\Psi'_\alpha(x')=D_{\alpha\beta}(\Lambda)\Psi_\beta(x)`$, which is the last equality in the first line, so the first variation, $`\delta_0\Psi_\alpha`$, describes the transformation of the field itself. For $`\phi_\lambda=(\Lambda,a)`$, $`\Psi'=U(\Lambda,a)\Psi`$ by (1.65), which is the last equality in the second line. If $`\phi_\lambda`$ is not a Poincaré transformation, $`D(\Lambda)`$ is replaced by the identity and $`\delta_0\Psi_\alpha=0`$.
 
 To first order in $`\lambda`$, the two variations are related by
 
@@ -1914,7 +2027,7 @@ To first order in $`\lambda`$, the two variations are related by
 &=\delta_0\Psi_\alpha(x)-\delta x^\mu\partial_\mu\Psi_\alpha(x),
 \end{aligned}
 \right.
-\tag{1.68}
+\tag{1.78}
 ```
 
 where the last step uses $`\Psi'_\alpha=\Psi_\alpha+O(\lambda)`$.
@@ -1930,7 +2043,7 @@ S'&=\int_{\phi_\lambda(\Omega)}d^4x'\,
 \mathcal L\bigl(\Psi'_\alpha(x'),\partial'_\mu\Psi'_\alpha(x')\bigr),
 \end{aligned}
 \right.
-\tag{1.69}
+\tag{1.79}
 ```
 
 where $`\partial'_\mu:=\partial/\partial x'^\mu`$. The same function $`\mathcal L`$ is used in $`S'`$: the transformation acts on the field configuration and on the region $`\Omega`$, not on the Lagrangian. No property of $`\mathcal L`$ is assumed here.
@@ -1943,7 +2056,7 @@ d^4x'
 =\det\!\left(\frac{\partial x'^\mu}{\partial x^\nu}\right)d^4x
 =\bigl(1+\partial_\mu\delta x^\mu\bigr)d^4x.
 \right.
-\tag{1.70}
+\tag{1.80}
 ```
 
 The derivative transforms as
@@ -1954,7 +2067,7 @@ The derivative transforms as
 =\frac{\partial x^\nu}{\partial x'^\mu}\partial_\nu
 =\partial_\mu-(\partial_\mu\delta x^\nu)\partial_\nu.
 \right.
-\tag{1.71}
+\tag{1.81}
 ```
 
 At corresponding points the field and its first derivative become
@@ -1970,10 +2083,10 @@ At corresponding points the field and its first derivative become
 -(\partial_\mu\delta x^\nu)\partial_\nu\Psi_\alpha(x),
 \end{aligned}
 \right.
-\tag{1.72}
+\tag{1.82}
 ```
 
-where the first line uses the field variation defined in (1.67). Hence
+where the first line uses the field variation defined in (1.77). Hence
 
 ```math
 \left.
@@ -1986,10 +2099,10 @@ S'=\int_\Omega d^4x\,
 -(\partial_\mu\delta x^\nu)\partial_\nu\Psi_\alpha
 \bigr).
 \right.
-\tag{1.73}
+\tag{1.83}
 ```
 
-Expanding (1.73) to first order in $`\lambda`$ gives the off-shell identity
+Expanding (1.83) to first order in $`\lambda`$ gives the off-shell identity
 
 ```math
 \left.
@@ -2015,12 +2128,12 @@ S'-S
 \biggr\}.
 \end{aligned}
 \right.
-\tag{1.74}
+\tag{1.84}
 ```
 
-The second equality substitutes $`\delta_0\Psi_\alpha=\delta\Psi_\alpha+\delta x^\nu\partial_\nu\Psi_\alpha`$ from (1.68) and uses the product rule together with $`\partial_\nu\mathcal L=\frac{\partial\mathcal L}{\partial\Psi_\alpha}\partial_\nu\Psi_\alpha+\frac{\partial\mathcal L}{\partial(\partial_\mu\Psi_\alpha)}\partial_\nu\partial_\mu\Psi_\alpha`$; the latter holds because $`\mathcal L`$ has no explicit $`x`$-dependence.
+The second equality substitutes $`\delta_0\Psi_\alpha=\delta\Psi_\alpha+\delta x^\nu\partial_\nu\Psi_\alpha`$ from (1.78) and uses the product rule together with $`\partial_\nu\mathcal L=\frac{\partial\mathcal L}{\partial\Psi_\alpha}\partial_\nu\Psi_\alpha+\frac{\partial\mathcal L}{\partial(\partial_\mu\Psi_\alpha)}\partial_\nu\partial_\mu\Psi_\alpha`$; the latter holds because $`\mathcal L`$ has no explicit $`x`$-dependence.
 
-By hypothesis, the action is invariant: $`S'=S`$. Take $`\Omega=[t_1,t_2]\times V`$ and let $`\Psi_\alpha`$ satisfy the Euler–Lagrange equations, so that the Euler–Lagrange term in (1.74) vanishes. Gauss's theorem then gives
+By hypothesis, the action is invariant: $`S'=S`$. Take $`\Omega=[t_1,t_2]\times V`$ and let $`\Psi_\alpha`$ satisfy the Euler–Lagrange equations, so that the Euler–Lagrange term in (1.84) vanishes. Gauss's theorem then gives
 
 ```math
 \left.
@@ -2041,7 +2154,7 @@ By hypothesis, the action is invariant: $`S'=S`$. Take $`\Omega=[t_1,t_2]\times 
 \biggr).
 \end{aligned}
 \right.
-\tag{1.75}
+\tag{1.85}
 ```
 
 By the fall-off condition, the surface term vanishes as $`V\to\mathbb R^3`$. Since $`t_1`$ and $`t_2`$ are arbitrary,
@@ -2053,10 +2166,10 @@ By the fall-off condition, the surface term vanishes as $`V\to\mathbb R^3`$. Sin
 +\frac{\partial\mathcal L}{\partial\dot\Psi_\alpha}\delta\Psi_\alpha
 \biggr)=\text{const}.
 \right.
-\tag{1.76}
+\tag{1.86}
 ```
 
-Substituting $`\delta\Psi_\alpha=\delta_0\Psi_\alpha-\delta x^\nu\partial_\nu\Psi_\alpha`$ from (1.68), differentiating with respect to $`\lambda`$, and reversing the overall sign gives (1.66) for coordinate transformations.
+Substituting $`\delta\Psi_\alpha=\delta_0\Psi_\alpha-\delta x^\nu\partial_\nu\Psi_\alpha`$ from (1.78), differentiating with respect to $`\lambda`$, and reversing the overall sign gives (1.76) for coordinate transformations.
 
 **(B) Internal Transformation**
 
@@ -2067,30 +2180,30 @@ Now $`\phi_\lambda`$ acts trivially on spacetime, and on the field by a constant
 x'^\mu=x^\mu,\qquad
 \Psi'_\alpha(x)=g_{\alpha\beta}(\lambda)\,\Psi_\beta(x).
 \right.
-\tag{1.77}
+\tag{1.87}
 ```
 
-Hence $`\delta x^\mu=0`$, and the two variations in (1.67) coincide: $`\delta\Psi_\alpha(x)=\delta_0\Psi_\alpha(x)=g_{\alpha\beta}(\lambda)\Psi_\beta(x)-\Psi_\alpha(x)`$. Repeating (1.69)–(1.76) with $`\delta x^\mu=0`$: in (1.70)–(1.71), $`d^4x'=d^4x`$ and $`\partial'_\mu=\partial_\mu`$; the terms containing $`\delta x^\mu`$ drop out of (1.73)–(1.75); and (1.76) becomes
+Hence $`\delta x^\mu=0`$, and the two variations in (1.77) coincide: $`\delta\Psi_\alpha(x)=\delta_0\Psi_\alpha(x)=g_{\alpha\beta}(\lambda)\Psi_\beta(x)-\Psi_\alpha(x)`$. Repeating (1.79)–(1.86) with $`\delta x^\mu=0`$: in (1.80)–(1.81), $`d^4x'=d^4x`$ and $`\partial'_\mu=\partial_\mu`$; the terms containing $`\delta x^\mu`$ drop out of (1.83)–(1.85); and (1.86) becomes
 
 ```math
 \left.
 \int d^3x\,\frac{\partial\mathcal L}{\partial\dot\Psi_\alpha}\,\delta_0\Psi_\alpha=\text{const}.
 \right.
-\tag{1.78}
+\tag{1.88}
 ```
 
-Differentiating with respect to $`\lambda`$ and reversing the overall sign gives (1.66) with $`\delta x^\mu=0`$. $`\square`$
+Differentiating with respect to $`\lambda`$ and reversing the overall sign gives (1.76) with $`\delta x^\mu=0`$. $`\square`$
 
 <a id="spacetime-conserved-quantities"></a>
 **(1) Spacetime Translations and Energy–Momentum**
 
-Take $`\phi_\lambda(x)=x+\lambda\epsilon`$ for a fixed $`\epsilon\in\mathbb R^4`$, so that $`\delta x^\mu=\lambda\epsilon^\mu`$, $`\Lambda=I_4`$ and $`\delta_0\Psi_\alpha=0`$. By (1.69)–(1.73), $`S'=S`$ holds because $`\mathcal L`$ has no explicit $`x`$-dependence, and (1.66) gives
+Take $`\phi_\lambda(x)=x+\lambda\epsilon`$ for a fixed $`\epsilon\in\mathbb R^4`$, so that $`\delta x^\mu=\lambda\epsilon^\mu`$, $`\Lambda=I_4`$ and $`\delta_0\Psi_\alpha=0`$. By (1.79)–(1.83), $`S'=S`$ holds because $`\mathcal L`$ has no explicit $`x`$-dependence, and (1.76) gives
 
 ```math
 \left.
 \mathcal Q=\epsilon^\nu\int d^3x\Bigl(\frac{\partial\mathcal L}{\partial\dot\Psi_\alpha}\partial_\nu\Psi_\alpha-\delta^0{}_\nu\mathcal L\Bigr)=\epsilon^\nu P_\nu,
 \right.
-\tag{1.79}
+\tag{1.89}
 ```
 
 with the canonical energy–momentum tensor and four-momentum
@@ -2101,7 +2214,7 @@ T^\mu{}_\nu:=\frac{\partial\mathcal L}{\partial(\partial_\mu\Psi_\alpha)}
 \,\partial_\nu\Psi_\alpha-\delta^\mu{}_\nu\mathcal L, \qquad
 \partial_\mu T^\mu{}_\nu=0.
 \right.
-\tag{1.80}
+\tag{1.90}
 ```
 
 ```math
@@ -2110,10 +2223,10 @@ P_\nu:=\int d^3x\,T^0{}_\nu, \qquad
 \frac{dP_\nu}{dt}=0, \qquad
 P_0=H.
 \right.
-\tag{1.81}
+\tag{1.91}
 ```
 
-Here $`\partial_\mu T^\mu{}_\nu=0`$ holds on shell by (1.60), and $`P_0=H`$ by (1.62).
+Here $`\partial_\mu T^\mu{}_\nu=0`$ holds on shell by (1.70), and $`P_0=H`$ by (1.72).
 
 <br><br>
 
@@ -2133,7 +2246,7 @@ Let $`L:\mathbb R^n\times\mathbb R^n\to\mathbb R`$ be a smooth Lagrangian as in 
 \left.
 p_a:=\frac{\partial L}{\partial\dot q_a}(q,\dot q),\qquad a=1,\ldots,n.
 \right.
-\tag{1.82}
+\tag{1.92}
 ```
 
 - **Hessian**: the symmetric matrix
@@ -2142,18 +2255,18 @@ p_a:=\frac{\partial L}{\partial\dot q_a}(q,\dot q),\qquad a=1,\ldots,n.
 \left.
 W_{ab}:=\frac{\partial^2L}{\partial\dot q_a\,\partial\dot q_b}(q,\dot q),\qquad a,b=1,\ldots,n.
 \right.
-\tag{1.83}
+\tag{1.93}
 ```
 
 - **Regular and singular Lagrangians**: $`L`$ is regular if $`\det W\neq0`$ on $`\mathrm{Conf}\times\mathbb R^n`$, and singular otherwise. For a singular $`L`$ we assume that $`\mathop{\rm rank}\nolimits\,W=r<n`$ is constant.
 
-If $`L`$ is regular, (1.82) can be solved for the velocities, $`\dot q=\dot q(q,p)`$, and
+If $`L`$ is regular, (1.92) can be solved for the velocities, $`\dot q=\dot q(q,p)`$, and
 
 ```math
 \left.
 H(q,p):=\sum_{a=1}^np_a\,\dot q_a(q,p)-L\bigl(q,\dot q(q,p)\bigr)
 \right.
-\tag{1.84}
+\tag{1.94}
 ```
 
 is the Hamiltonian (1.26) of [Section 1.2](#hamiltonian-formalism). In the rest of this section $`L`$ is singular.
@@ -2176,27 +2289,27 @@ Since $`W`$ is symmetric, its rank equals the order of its largest invertible pr
 \left.
 \det\bigl(W_{ab}\bigr)_{a,b=1}^{r}\neq0.
 \right.
-\tag{1.85}
+\tag{1.95}
 ```
 
-Indices $`\mu,\nu`$ run over the remaining values $`r+1,\ldots,n`$. By the implicit function theorem, the first $`r`$ equations of (1.82) can be solved locally for $`\dot q_1,\ldots,\dot q_r`$:
+Indices $`\mu,\nu`$ run over the remaining values $`r+1,\ldots,n`$. By the implicit function theorem, the first $`r`$ equations of (1.92) can be solved locally for $`\dot q_1,\ldots,\dot q_r`$:
 
 ```math
 \left.
 \dot q_a=\varphi_a(q,p_b,\dot q_\mu),\qquad a=1,\ldots,r,
 \right.
-\tag{1.86}
+\tag{1.96}
 ```
 
 where $`p_b`$ and $`\dot q_\mu`$ stand for $`(p_1,\ldots,p_r)`$ and $`(\dot q_{r+1},\ldots,\dot q_n)`$.
 
-Substituting (1.86) into the remaining equations of (1.82) gives
+Substituting (1.96) into the remaining equations of (1.92) gives
 
 ```math
 \left.
 p_\mu=\frac{\partial L}{\partial\dot q_\mu}\bigl(q,\varphi(q,p_b,\dot q_\nu),\dot q_\nu\bigr)=:g_\mu(q,p_b,\dot q_\nu),
 \right.
-\tag{1.87}
+\tag{1.97}
 ```
 
 and one can further show that $`g_\mu`$ does not depend on $`\dot q_\nu`$, as follows.
@@ -2209,10 +2322,10 @@ Differentiating the identity $`p_b=\frac{\partial L}{\partial\dot q_b}(q,\varphi
 =W_{\mu\nu}+\sum_{a=1}^rW_{\mu a}\frac{\partial\varphi_a}{\partial\dot q_\nu}
 =W_{\mu\nu}-\sum_{a,b=1}^rW_{\mu a}\bigl(W^{-1}\bigr)_{ab}W_{b\nu}=0,
 \right.
-\tag{1.88}
+\tag{1.98}
 ```
 
-with $`(W^{-1})_{ab}`$ the inverse of the block (1.85). The last expression is the Schur complement of that block in $`W`$, which vanishes since $`\mathop{\rm rank}\nolimits\,W=r`$.
+with $`(W^{-1})_{ab}`$ the inverse of the block (1.95). The last expression is the Schur complement of that block in $`W`$, which vanishes since $`\mathop{\rm rank}\nolimits\,W=r`$.
 
 - **Primary constraints**:
 
@@ -2220,10 +2333,10 @@ with $`(W^{-1})_{ab}`$ the inverse of the block (1.85). The last expression is t
 \left.
 \chi_\mu(q,p):=p_\mu-g_\mu(q,p_b)=0,\qquad\mu=r+1,\ldots,n.
 \right.
-\tag{1.89}
+\tag{1.99}
 ```
 
-The $`n`$ equations (1.82) are equivalent to (1.86) together with (1.89). The constraints (1.89) involve only $`(q,p)`$ and define the constraint surface in phase space, the image of the map $`(q,\dot q)\mapsto(q,p(q,\dot q))`$.
+The $`n`$ equations (1.92) are equivalent to (1.96) together with (1.99). The constraints (1.99) involve only $`(q,p)`$ and define the constraint surface in phase space, the image of the map $`(q,\dot q)\mapsto(q,p(q,\dot q))`$.
 
 - **Weak equality**: $`F\approx G`$ means that the phase-space functions $`F`$ and $`G`$ agree on the constraint surface.
 
@@ -2235,10 +2348,10 @@ Define
 \left.
 H_c:=\sum_{a=1}^np_a\dot q_a-L(q,\dot q),
 \right.
-\tag{1.90}
+\tag{1.100}
 ```
 
-with (1.86) substituted for $`\dot q_1,\ldots,\dot q_r`$, so that $`H_c`$ is a function of $`(q,p,\dot q_\mu)`$. By (1.86), (1.87) and (1.89),
+with (1.96) substituted for $`\dot q_1,\ldots,\dot q_r`$, so that $`H_c`$ is a function of $`(q,p,\dot q_\mu)`$. By (1.96), (1.97) and (1.99),
 
 ```math
 \left.
@@ -2247,12 +2360,12 @@ with (1.86) substituted for $`\dot q_1,\ldots,\dot q_r`$, so that $`H_c`$ is a f
 +p_\nu-\frac{\partial L}{\partial\dot q_\nu}
 =\chi_\nu(q,p),
 \right.
-\tag{1.91}
+\tag{1.101}
 ```
 
-which is independent of $`\dot q_\mu`$ and vanishes on the constraint surface. Hence $`H_c`$ is independent of $`\dot q_\mu`$ on the constraint surface, where by (1.89) it is a function of $`(q,p_1,\ldots,p_r)`$ alone.
+which is independent of $`\dot q_\mu`$ and vanishes on the constraint surface. Hence $`H_c`$ is independent of $`\dot q_\mu`$ on the constraint surface, where by (1.99) it is a function of $`(q,p_1,\ldots,p_r)`$ alone.
 
-By (1.89), every phase-space point obtained from $`(q,\dot q)`$ satisfies the primary constraints. Thus every physical trajectory must lie on the primary constraint surface.
+By (1.99), every phase-space point obtained from $`(q,\dot q)`$ satisfies the primary constraints. Thus every physical trajectory must lie on the primary constraint surface.
 
 Let $`H_0(q,p_1,\ldots,p_r)`$ denote the value of $`H_c`$ on this surface. If we use the same expression as a Hamiltonian on the full phase space, Hamilton's equations give
 
@@ -2261,20 +2374,20 @@ Let $`H_0(q,p_1,\ldots,p_r)`$ denote the value of $`H_c`$ on this surface. If we
 \dot q_\mu=\frac{\partial H_0}{\partial p_\mu}=0,
 \qquad \mu=r+1,\ldots,n.
 \right.
-\tag{1.92}
+\tag{1.102}
 ```
 
-Yet the momentum equations (1.82) leave these velocities undetermined. Using $`H_0`$ alone would therefore impose an extra condition on the motion. The values of $`H_c`$ on the primary constraint surface alone do not determine the Hamiltonian evolution.
+Yet the momentum equations (1.92) leave these velocities undetermined. Using $`H_0`$ alone would therefore impose an extra condition on the motion. The values of $`H_c`$ on the primary constraint surface alone do not determine the Hamiltonian evolution.
 
 **Total Hamiltonian and Consistency**
 
-Let $`H_c`$ be the canonical Hamiltonian and $`u^\mu(t)`$ the multipliers of the primary constraints $`\chi_\mu`$ in (1.89).
+Let $`H_c`$ be the canonical Hamiltonian and $`u^\mu(t)`$ the multipliers of the primary constraints $`\chi_\mu`$ in (1.99).
 
 ```math
 \left.
 H_T=H_c+\sum_{\mu=r+1}^{n}u^\mu(t)\chi_\mu.
 \right.
-\tag{1.93}
+\tag{1.103}
 ```
 
 Each constraint $`\chi`$ must be preserved in time. This requires
@@ -2284,7 +2397,7 @@ Each constraint $`\chi`$ must be preserved in time. This requires
 \dot\chi=\frac{\partial\chi}{\partial t}
 +\{\chi,H_T\}_{\mathrm{PB}}\approx0.
 \right.
-\tag{1.94}
+\tag{1.104}
 ```
 
 Consistency may yield secondary and higher constraints, fix multipliers, or hold identically. Iterate until closure.
@@ -2299,7 +2412,7 @@ Consistency may yield secondary and higher constraints, fix multipliers, or hold
 -\frac{\partial F}{\partial p_a}\frac{\partial G}{\partial q_a}
 \right).
 \right.
-\tag{1.95}
+\tag{1.105}
 ```
 
 In canonical coordinates this gives
@@ -2308,7 +2421,7 @@ In canonical coordinates this gives
 \left.
 \{q_a,p_b\}_{\mathrm{PB}}=\delta_{ab}.
 \right.
-\tag{1.96}
+\tag{1.106}
 ```
 
 Let $`\chi_A`$ run over all constraints, including primary, secondary and any higher constraints. Their common zero set is the final constraint surface. A constraint is first class if its Poisson bracket with each $`\chi_A`$ vanishes on this surface. After separating all first-class combinations, the remaining second-class constraints $`\chi_a^{\mathrm{sc}}`$ have an invertible bracket matrix:
@@ -2318,7 +2431,7 @@ Let $`\chi_A`$ run over all constraints, including primary, secondary and any hi
 \{\chi^{\mathrm{fc}},\chi_A\}_{\mathrm{PB}}\approx0
 \quad\text{for all }A.
 \right.
-\tag{1.97}
+\tag{1.107}
 ```
 
 The second-class constraints have the bracket matrix
@@ -2329,7 +2442,7 @@ C_{ab}:=\{\chi_a^{\mathrm{sc}},\chi_b^{\mathrm{sc}}\}_{\mathrm{PB}},
 \qquad
 \det C\ne0.
 \right.
-\tag{1.98}
+\tag{1.108}
 ```
 
 **Dirac Bracket**
@@ -2341,7 +2454,7 @@ C_{ab}:=\{\chi_a^{\mathrm{sc}},\chi_b^{\mathrm{sc}}\}_{\mathrm{PB}},
 -\sum_{a,b}\{F,\chi_a^{\mathrm{sc}}\}_{\mathrm{PB}}
 (C^{-1})_{ab}\{\chi_b^{\mathrm{sc}},G\}_{\mathrm{PB}}.
 \right.
-\tag{1.99}
+\tag{1.109}
 ```
 
 For each second-class constraint this gives
@@ -2350,7 +2463,7 @@ For each second-class constraint this gives
 \left.
 \{F,\chi_a^{\mathrm{sc}}\}_{\mathrm D}=0.
 \right.
-\tag{1.100}
+\tag{1.110}
 ```
 
 Second-class constraints may then be imposed strongly. For fields, use functional derivatives, spatial integrals, and inverse integral kernels.
@@ -2364,7 +2477,7 @@ For a regular system with independent constraints and gauge orbits of the expect
 N_{\mathrm{physical}}
 =n-N_{\mathrm{first}}-\frac12N_{\mathrm{second}}.
 \right.
-\tag{1.101}
+\tag{1.111}
 ```
 
 For fields, this counts local configuration degrees of freedom per spatial point, subject to boundary and zero-mode qualifications.
@@ -2383,7 +2496,7 @@ For fields, this counts local configuration degrees of freedom per spatial point
 \left.
 \mathcal L=\frac12\partial_\mu\phi\,\partial^\mu\phi-V(\phi).
 \right.
-\tag{1.102}
+\tag{1.112}
 ```
 
 The Euler–Lagrange equation is
@@ -2392,7 +2505,7 @@ The Euler–Lagrange equation is
 \left.
 \partial_\mu\partial^\mu\phi+V'(\phi)=0.
 \right.
-\tag{1.103}
+\tag{1.113}
 ```
 
 For a quadratic potential,
@@ -2403,14 +2516,14 @@ V(\phi)=\frac12m^2\phi^2
 \ \Longrightarrow\
 (\partial_\mu\partial^\mu+m^2)\phi=0.
 \right.
-\tag{1.104}
+\tag{1.114}
 ```
 
 ```math
 \left.
 \pi=\dot\phi.
 \right.
-\tag{1.105}
+\tag{1.115}
 ```
 
 The Hamiltonian is obtained from the density
@@ -2421,7 +2534,7 @@ The Hamiltonian is obtained from the density
 \qquad
 H=\int d^3x\,\mathcal H.
 \right.
-\tag{1.106}
+\tag{1.116}
 ```
 
 **Complex Scalar Field**
@@ -2432,7 +2545,7 @@ Treat $`\phi`$ and $`\phi^*`$ as independent variables:
 \left.
 \mathcal L=\partial_\mu\phi^*\partial^\mu\phi-m^2\phi^*\phi.
 \right.
-\tag{1.107}
+\tag{1.117}
 ```
 
 The field equations are
@@ -2442,7 +2555,7 @@ The field equations are
 (\partial_\mu\partial^\mu+m^2)\phi=0,\qquad
 (\partial_\mu\partial^\mu+m^2)\phi^*=0.
 \right.
-\tag{1.108}
+\tag{1.118}
 ```
 
 The conjugate momenta are
@@ -2451,7 +2564,7 @@ The conjugate momenta are
 \left.
 \pi_\phi=\dot\phi^*,\qquad \pi_{\phi^*}=\dot\phi.
 \right.
-\tag{1.109}
+\tag{1.119}
 ```
 
 The Hamiltonian density is
@@ -2461,12 +2574,12 @@ The Hamiltonian density is
 \mathcal H=\pi_\phi\pi_{\phi^*}
 +|\boldsymbol\nabla\phi|^2+m^2|\phi|^2.
 \right.
-\tag{1.110}
+\tag{1.120}
 ```
 
 **Conserved Quantities: Spacetime Symmetries**
 
-Translations give the canonical energy–momentum tensor in (1.80):
+Translations give the canonical energy–momentum tensor in (1.90):
 
 ```math
 \left.
@@ -2478,7 +2591,7 @@ T^\mu{}_\nu&=\partial^\mu\phi^*\,\partial_\nu\phi
 &&\text{(complex field)}.
 \end{aligned}
 \right.
-\tag{1.111}
+\tag{1.121}
 ```
 
 Conservation gives the four-momentum
@@ -2488,7 +2601,7 @@ Conservation gives the four-momentum
 \partial_\mu T^\mu{}_\nu=0,\qquad
 P_\nu=\int d^3x\,T^0{}_\nu,\qquad \frac{dP_\nu}{dt}=0.
 \right.
-\tag{1.112}
+\tag{1.122}
 ```
 
 For either field, $`T^{\mu\nu}:=T^\mu{}_\rho\eta^{\rho\nu}`$ is symmetric. Lorentz symmetry gives the rotation and boost charges
@@ -2500,20 +2613,20 @@ J^{\mu\nu}=\int d^3x\,
 \qquad
 \frac{dJ^{\mu\nu}}{dt}=0.
 \right.
-\tag{1.113}
+\tag{1.123}
 ```
 
 Here $`P_0`$ is the energy, $`P^i`$ are the spatial momenta, $`J^{ij}`$ generate rotations, and $`J^{0i}`$ generate boosts. These conservation laws hold on shell, with convergent integrals and vanishing boundary fluxes.
 
 **Conserved Quantities: Internal and Gauge Symmetries**
 
-The real scalar field has no $`U(1)`$ phase symmetry of the complex-field type. The complex Lagrangian (1.107) has a global $`U(1)`$ symmetry; it is not invariant under an arbitrary local phase $`\lambda(x)`$ without a gauge field. For constant $`\lambda`$, the conserved current and charge are
+The real scalar field has no $`U(1)`$ phase symmetry of the complex-field type. The complex Lagrangian (1.117) has a global $`U(1)`$ symmetry; it is not invariant under an arbitrary local phase $`\lambda(x)`$ without a gauge field. For constant $`\lambda`$, the conserved current and charge are
 
 ```math
 \left.
 \phi'=e^{i\lambda}\phi.
 \right.
-\tag{1.114}
+\tag{1.124}
 ```
 
 The corresponding current is
@@ -2524,7 +2637,7 @@ j^\mu=i\bigl(\phi^*\partial^\mu\phi-\phi\,\partial^\mu\phi^*\bigr),
 \qquad
 \partial_\mu j^\mu=0.
 \right.
-\tag{1.115}
+\tag{1.125}
 ```
 
 The conserved charge is
@@ -2533,7 +2646,7 @@ The conserved charge is
 \left.
 Q=\int d^3x\,j^0.
 \right.
-\tag{1.116}
+\tag{1.126}
 ```
 
 
@@ -2542,7 +2655,7 @@ Q=\int d^3x\,j^0.
 <a id="scalar-field-solutions"></a>
 #### Solutions of the Klein–Gordon Equation
 
-For the real field take $`V(\phi)=\tfrac12m^2\phi^2`$; the complex field in (1.107) is already free. Define $`\Box:=\partial_\mu\partial^\mu`$. A plane wave obeys
+For the real field take $`V(\phi)=\tfrac12m^2\phi^2`$; the complex field in (1.117) is already free. Define $`\Box:=\partial_\mu\partial^\mu`$. A plane wave obeys
 
 ```math
 \left.
@@ -2551,7 +2664,7 @@ For the real field take $`V(\phi)=\tfrac12m^2\phi^2`$; the complex field in (1.1
 p^2=m^2,\qquad
 p^0=E_{\mathbf p}:=\sqrt{\mathbf p^2+m^2}>0.
 \right.
-\tag{1.117}
+\tag{1.127}
 ```
 
 Using the Lorentz-invariant measure written explicitly below, a real wave packet has the expansion
@@ -2561,7 +2674,7 @@ Using the Lorentz-invariant measure written explicitly below, a real wave packet
 \phi(x)=\int\frac{d^3p}{(2\pi)^3\,2E_{\mathbf p}}
 \left[a(\mathbf p)e^{-ip\cdot x}+a^*(\mathbf p)e^{+ip\cdot x}\right].
 \right.
-\tag{1.118}
+\tag{1.128}
 ```
 
 For a complex field the two frequency amplitudes are independent:
@@ -2575,7 +2688,7 @@ For a complex field the two frequency amplitudes are independent:
 \left[a^*(\mathbf p)e^{+ip\cdot x}+b(\mathbf p)e^{-ip\cdot x}\right].
 \end{aligned}
 \right.
-\tag{1.119}
+\tag{1.129}
 ```
 
 The coefficients are classical complex amplitudes. The real-field condition is $`b=a`$. These free-field expansions do not apply to a general nonlinear potential $`V(\phi)`$.
@@ -2595,14 +2708,14 @@ In the notation of [Section 1.3](#lorentz-finite-representations), the left-hand
 D_{\mathrm{Dirac}}\simeq
 \bigl(\tfrac12,0\bigr)\oplus\bigl(0,\tfrac12\bigr).
 \right.
-\tag{1.120}
+\tag{1.130}
 ```
 
-By (1.56), a $`2\pi`$ rotation acts as $`-I_4`$ on the Dirac spinor. Its representation is single-valued on the double cover of $`SO(1,3)^+`$. On the four-vector representation $`(\tfrac12,\tfrac12)`$ the same rotation acts as $`+I_4`$.
+By (1.52), a $`2\pi`$ rotation acts as $`-I_4`$ on the Dirac spinor. Its representation is single-valued on the double cover of $`SO(1,3)^+`$. On the four-vector representation $`(\tfrac12,\tfrac12)`$ the same rotation acts as $`+I_4`$.
 
 **Weyl Basis**
 
-The generators (1.50) span the two commuting algebras in (1.52). On $`\psi_{\mathrm W}=(\psi_L,\psi_R)^T`$, $`A^i`$ acts on the left-handed component and $`B^i`$ on the right-handed component:
+The generators (1.46) span the two commuting algebras in (1.47). On $`\psi_{\mathrm W}=(\psi_L,\psi_R)^T`$, $`A^i`$ acts on the left-handed component and $`B^i`$ on the right-handed component:
 
 ```math
 \left.
@@ -2613,7 +2726,7 @@ B^i&=\frac12\Bigl(\frac12\epsilon_{ijk}J^{jk}-iJ^{0i}\Bigr),
 &\rho_{\mathrm W}(B^i)&=\frac12\begin{pmatrix}0&0\\0&\sigma^i\end{pmatrix}.
 \end{aligned}
 \right.
-\tag{1.121}
+\tag{1.131}
 ```
 
 Define the spinor generators by $`S^{\mu\nu}_{\mathrm W}:=\rho_{\mathrm W}(J^{\mu\nu})`$. Taking the sum and difference of the two generators gives
@@ -2627,7 +2740,7 @@ S^{0i}_{\mathrm W}&=-i\rho_{\mathrm W}(A^i-B^i)
 =-\frac i2\begin{pmatrix}\sigma^i&0\\0&-\sigma^i\end{pmatrix}.
 \end{aligned}
 \right.
-\tag{1.122}
+\tag{1.132}
 ```
 
 Introduce the Dirac matrices $`\gamma^\mu`$ satisfying the Clifford relation $`\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_4`$, and define $`\gamma^5:=i\gamma^0\gamma^1\gamma^2\gamma^3`$. In terms of these matrices the generators and the finite spinor transformation are
@@ -2639,7 +2752,7 @@ S^{\mu\nu}_{\mathrm W}=\frac i4[\gamma^\mu_{\mathrm W},\gamma^\nu_{\mathrm W}],
 D_{\mathrm W}(\Lambda)=\Lambda_{\frac12}
 =\exp\Bigl(-\frac i2\omega_{\mu\nu}S^{\mu\nu}_{\mathrm W}\Bigr),
 \right.
-\tag{1.123}
+\tag{1.133}
 ```
 
 where $`\omega_{\mu\nu}=-\omega_{\nu\mu}`$. The Weyl matrices in (0.11), (0.12) and (0.17) are explicitly
@@ -2653,12 +2766,12 @@ where $`\omega_{\mu\nu}=-\omega_{\nu\mu}`$. The Weyl matrices in (0.11), (0.12) 
 \gamma^5_{\mathrm W}=\begin{pmatrix}-I_2&0\\0&I_2\end{pmatrix}.
 \end{gathered}
 \right.
-\tag{1.124}
+\tag{1.134}
 ```
 
 The noncompact Lorentz group $`SO(1,3)^+`$ has no nontrivial finite-dimensional unitary representations; in the Weyl representation, $`(S^{0i})^\dagger=-S^{0i}`$, so the finite boost matrices for nonzero rapidity are not unitary.
 
-By (1.122), $`\Lambda_{\frac12}`$ is block diagonal: writing $`\psi=\begin{pmatrix}\psi_L\\\psi_R\end{pmatrix}`$, the left-handed and right-handed Weyl spinors $`\psi_L,\psi_R`$ transform independently. For an infinitesimal transformation, with $`\omega_{ij}=\epsilon_{ijk}\theta^k`$ and $`\omega_{0i}=b^i`$ as in (0.37),
+By (1.132), $`\Lambda_{\frac12}`$ is block diagonal: writing $`\psi=\begin{pmatrix}\psi_L\\\psi_R\end{pmatrix}`$, the left-handed and right-handed Weyl spinors $`\psi_L,\psi_R`$ transform independently. For an infinitesimal transformation, with $`\omega_{ij}=\epsilon_{ijk}\theta^k`$ and $`\omega_{0i}=b^i`$ as in (0.37),
 
 ```math
 \left.
@@ -2670,7 +2783,7 @@ By (1.122), $`\Lambda_{\frac12}`$ is block diagonal: writing $`\psi=\begin{pmatr
 &=\begin{pmatrix}I_2-i\boldsymbol\theta\cdot\frac{\boldsymbol\sigma}2-\mathbf b\cdot\frac{\boldsymbol\sigma}2&0\\0&I_2-i\boldsymbol\theta\cdot\frac{\boldsymbol\sigma}2+\mathbf b\cdot\frac{\boldsymbol\sigma}2\end{pmatrix},
 \end{aligned}
 \right.
-\tag{1.125}
+\tag{1.135}
 ```
 
 so that
@@ -2682,7 +2795,7 @@ so that
 \psi_R&\xrightarrow{\ \Lambda\ }\Bigl(I_2-i\boldsymbol\theta\cdot\frac{\boldsymbol\sigma}2+\mathbf b\cdot\frac{\boldsymbol\sigma}2\Bigr)\psi_R.
 \end{aligned}
 \right.
-\tag{1.126}
+\tag{1.136}
 ```
 
 **Dirac Basis**
@@ -2695,7 +2808,7 @@ Let $`\psi_{\mathrm D}=W_{\mathrm{DW}}\psi_{\mathrm W}`$ with $`W_{\mathrm{DW}}`
 \left.
 D_{\mathrm D}(\Lambda)=W_{\mathrm{DW}}D_{\mathrm W}(\Lambda)W_{\mathrm{DW}}^\dagger.
 \right.
-\tag{1.127}
+\tag{1.137}
 ```
 
 For the Dirac–Pauli basis choose
@@ -2708,10 +2821,10 @@ W_{\mathrm{DW}}:=\frac{1}{\sqrt2}
 \psi_{\mathrm D}=\frac{1}{\sqrt2}
 \begin{pmatrix}\psi_L+\psi_R\\\psi_R-\psi_L\end{pmatrix}.
 \right.
-\tag{1.128}
+\tag{1.138}
 ```
 
-Differentiating (1.127) at the identity gives $`S^{\mu\nu}_{\mathrm D}=W_{\mathrm{DW}}S^{\mu\nu}_{\mathrm W}W_{\mathrm{DW}}^\dagger`$. Applying this to (1.122) gives
+Differentiating (1.137) at the identity gives $`S^{\mu\nu}_{\mathrm D}=W_{\mathrm{DW}}S^{\mu\nu}_{\mathrm W}W_{\mathrm{DW}}^\dagger`$. Applying this to (1.132) gives
 
 ```math
 \left.
@@ -2722,10 +2835,10 @@ S^{0i}_{\mathrm D}
 &=\frac i2\begin{pmatrix}0&\sigma^i\\\sigma^i&0\end{pmatrix}.
 \end{aligned}
 \right.
-\tag{1.129}
+\tag{1.139}
 ```
 
-The same change of basis gives $`\gamma^\mu_{\mathrm D}=W_{\mathrm{DW}}\gamma^\mu_{\mathrm W}W_{\mathrm{DW}}^\dagger`$ and hence $`S^{\mu\nu}_{\mathrm D}=\tfrac i4[\gamma^\mu_{\mathrm D},\gamma^\nu_{\mathrm D}]`$. From (1.124),
+The same change of basis gives $`\gamma^\mu_{\mathrm D}=W_{\mathrm{DW}}\gamma^\mu_{\mathrm W}W_{\mathrm{DW}}^\dagger`$ and hence $`S^{\mu\nu}_{\mathrm D}=\tfrac i4[\gamma^\mu_{\mathrm D},\gamma^\nu_{\mathrm D}]`$. From (1.134),
 
 ```math
 \left.
@@ -2736,10 +2849,10 @@ The same change of basis gives $`\gamma^\mu_{\mathrm D}=W_{\mathrm{DW}}\gamma^\m
 \gamma^5_{\mathrm D}=\begin{pmatrix}0&I_2\\I_2&0\end{pmatrix}.
 \end{gathered}
 \right.
-\tag{1.130}
+\tag{1.140}
 ```
 
-For the same infinitesimal rotation $`\boldsymbol\theta`$ and boost $`\mathbf b`$ as in (1.125), the transformation $`\psi'_{\mathrm D}=\Lambda_{\frac12,\mathrm D}\psi_{\mathrm D}`$ is given by
+For the same infinitesimal rotation $`\boldsymbol\theta`$ and boost $`\mathbf b`$ as in (1.135), the transformation $`\psi'_{\mathrm D}=\Lambda_{\frac12,\mathrm D}\psi_{\mathrm D}`$ is given by
 
 ```math
 \left.
@@ -2751,7 +2864,7 @@ I_2-\frac i2\boldsymbol\theta\cdot\boldsymbol\sigma &
 I_2-\frac i2\boldsymbol\theta\cdot\boldsymbol\sigma
 \end{pmatrix}.
 \right.
-\tag{1.131}
+\tag{1.141}
 ```
 
 <br><br>
@@ -2765,7 +2878,7 @@ The Lagrangian of the Dirac Field has the following form:
 \left.
 \mathcal L=\bar\psi\bigl(i\gamma^\mu\partial_\mu-m\bigr)\psi,
 \right.
-\tag{1.132}
+\tag{1.142}
 ```
 
 where $`\psi:\mathbb R^4\to\mathbb C^4`$ is the Dirac field, $`\bar\psi:=\psi^\dagger\gamma^0`$ is its Dirac adjoint, the $`\gamma^\mu`$ are given by (0.12), and $`m`$ is the mass. 
@@ -2775,7 +2888,7 @@ where $`\psi:\mathbb R^4\to\mathbb C^4`$ is the Dirac field, $`\bar\psi:=\psi^\d
 \bar\psi'(x')=\psi^\dagger(x)\Lambda_{\frac12}^\dagger\gamma^0
 =\bar\psi(x)\Lambda_{\frac12}^{-1},\qquad x'=\Lambda x.
 \right.
-\tag{1.133}
+\tag{1.143}
 ```
 
 Treating $`\psi`$ and $`\bar\psi`$ as independent, the Euler–Lagrange equations give the Dirac equation and its adjoint:
@@ -2787,7 +2900,7 @@ Treating $`\psi`$ and $`\bar\psi`$ as independent, the Euler–Lagrange equation
 i(\partial_\mu\bar\psi)\gamma^\mu+m\bar\psi&=0.
 \end{aligned}
 \right.
-\tag{1.134}
+\tag{1.144}
 ```
 
 **Hamiltonian**
@@ -2802,10 +2915,10 @@ Treating $`\psi`$ and $`\bar\psi`$ as independent, their conjugate momenta are
 \pi_{\bar\psi}&:=\frac{\partial\mathcal L}{\partial\dot{\bar\psi}}=0.
 \end{aligned}
 \right.
-\tag{1.135}
+\tag{1.145}
 ```
 
-Since neither momentum in (1.135) depends on a velocity, the primary constraints at each spatial point are $`\pi_\psi-i\bar\psi\gamma^0\approx 0`$ and $`\pi_{\bar\psi}\approx 0`$.
+Since neither momentum in (1.145) depends on a velocity, the primary constraints at each spatial point are $`\pi_\psi-i\bar\psi\gamma^0\approx 0`$ and $`\pi_{\bar\psi}\approx 0`$.
 
 The canonical Hamiltonian is
 
@@ -2813,10 +2926,10 @@ The canonical Hamiltonian is
 \left.
 H_c=\int d^3x\,\bar\psi\bigl(-i\gamma^i\partial_i+m\bigr)\psi.
 \right.
-\tag{1.136}
+\tag{1.146}
 ```
 
-With a column multiplier $`u_\psi(x)`$ and a row multiplier $`u_{\bar\psi}(x)`$, (1.93) gives the total Hamiltonian
+With a column multiplier $`u_\psi(x)`$ and a row multiplier $`u_{\bar\psi}(x)`$, (1.103) gives the total Hamiltonian
 
 ```math
 \left.
@@ -2824,10 +2937,10 @@ H_T=H_c+\int d^3x\,\left[
 \bigl(\pi_\psi-i\bar\psi\gamma^0\bigr)u_\psi
 +u_{\bar\psi}\,\pi_{\bar\psi}\right].
 \right.
-\tag{1.137}
+\tag{1.147}
 ```
 
-Consistency requires $`\dot\chi\approx 0`$ for each primary constraint $`\chi`$ under the evolution generated by $`H_T`$. Using $`\dot\psi=u_\psi`$ and $`\dot{\bar\psi}=u_{\bar\psi}`$ from (1.137) and integrating by parts in space gives
+Consistency requires $`\dot\chi\approx 0`$ for each primary constraint $`\chi`$ under the evolution generated by $`H_T`$. Using $`\dot\psi=u_\psi`$ and $`\dot{\bar\psi}=u_{\bar\psi}`$ from (1.147) and integrating by parts in space gives
 
 ```math
 \left.
@@ -2838,7 +2951,7 @@ Consistency requires $`\dot\chi\approx 0`$ for each primary constraint $`\chi`$ 
 &=\bigl(i\gamma^i\partial_i-m\bigr)\psi+i\gamma^0u_\psi\approx 0.
 \end{aligned}
 \right.
-\tag{1.138}
+\tag{1.148}
 ```
 
 Since $`(\gamma^0)^2=I_4`$, the first condition uniquely determines $`u_{\bar\psi}`$ and the second uniquely determines $`u_\psi`$. With these multipliers, both consistency conditions hold at every point of the primary constraint surface. Hence no secondary constraints arise.
@@ -2852,7 +2965,7 @@ Write $`\chi_{1a}:=(\pi_\psi-i\bar\psi\gamma^0)_a`$ and $`\chi_{2a}:=(\pi_{\bar\
 C_{(A,a),(B,b)}(\mathbf x,\mathbf y)
 :=\{\chi_{Aa}(t,\mathbf x),\chi_{Bb}(t,\mathbf y)\}_{\mathrm{PB}}.
 \right.
-\tag{1.139}
+\tag{1.149}
 ```
 
 The brackets within each group vanish. The mixed bracket is
@@ -2862,7 +2975,7 @@ The brackets within each group vanish. The mixed bracket is
 \{\chi_{1a}(\mathbf x),\chi_{2b}(\mathbf y)\}_{\mathrm{PB}}
 =-i(\gamma^0)_{ba}\,\delta^{(3)}(\mathbf x-\mathbf y).
 \right.
-\tag{1.140}
+\tag{1.150}
 ```
 
 In the order $`(\chi_1,\chi_2)`$, the full constraint matrix is
@@ -2876,14 +2989,14 @@ C(\mathbf x,\mathbf y)
 \end{pmatrix}
 \delta^{(3)}(\mathbf x-\mathbf y).
 \right.
-\tag{1.141}
+\tag{1.151}
 ```
 
-Since $`(\gamma^0)^2=I_4`$, both off-diagonal blocks are invertible. Thus $`C`$ has no null direction and all eight primary constraint components are second class by (1.98).
+Since $`(\gamma^0)^2=I_4`$, both off-diagonal blocks are invertible. Thus $`C`$ has no null direction and all eight primary constraint components are second class by (1.108).
 
 **Dirac Brackets**
 
-In the Weyl representation $`(\gamma^0)^T=\gamma^0`$, so the matrix multiplying the delta function in (1.141) squares to $`I_8`$. The inverse kernel is therefore $`C^{-1}=C`$. The Dirac bracket (1.99) gives the following nonzero equal-time brackets among the canonical fields and momenta, up to antisymmetry.
+In the Weyl representation $`(\gamma^0)^T=\gamma^0`$, so the matrix multiplying the delta function in (1.151) squares to $`I_8`$. The inverse kernel is therefore $`C^{-1}=C`$. The Dirac bracket (1.109) gives the following nonzero equal-time brackets among the canonical fields and momenta, up to antisymmetry.
 
 ```math
 \left.
@@ -2894,20 +3007,20 @@ In the Weyl representation $`(\gamma^0)^T=\gamma^0`$, so the matrix multiplying 
 &=\delta_{ab}\,\delta^{(3)}(\mathbf x-\mathbf y).
 \end{aligned}
 \right.
-\tag{1.142}
+\tag{1.152}
 ```
 
 Equivalently, since $`\pi_\psi=i\psi^\dagger`$ on the constraint surface, $`\{\psi_a(t,\mathbf x),(\psi^\dagger)_b(t,\mathbf y)\}_{\mathrm D}=-i\delta_{ab}\delta^{(3)}(\mathbf x-\mathbf y)`$.
 
 **Physical Degrees of Freedom**
 
-At each spatial point, the four complex components of $`\psi`$ give eight real configuration variables. With no first-class constraints and eight second-class constraints, (1.101) gives
+At each spatial point, the four complex components of $`\psi`$ give eight real configuration variables. With no first-class constraints and eight second-class constraints, (1.111) gives
 
 ```math
 \left.
 N_{\mathrm{physical}}=n-N_{\mathrm{first}}-\frac12N_{\mathrm{second}}=8-0-\frac{8}{2}=4.
 \right.
-\tag{1.143}
+\tag{1.153}
 ```
 
 **Conserved Quantities: Spacetime Symmetries**
@@ -2918,7 +3031,7 @@ Translations give the canonical energy–momentum tensor
 \left.
 T^\mu{}_\nu=i\bar\psi\gamma^\mu\partial_\nu\psi-\delta^\mu{}_\nu\mathcal L, \qquad \partial_\mu T^\mu{}_\nu=0.
 \right.
-\tag{1.144}
+\tag{1.154}
 ```
 
 The conserved four-momentum is $`P_\nu=\int d^3x\,T^0{}_\nu`$, with $`dP_\nu/dt=0`$. Its spatial components are
@@ -2927,7 +3040,7 @@ The conserved four-momentum is $`P_\nu=\int d^3x\,T^0{}_\nu`$, with $`dP_\nu/dt=
 \left.
 P_i=\int d^3x\,T^0{}_i=i\int d^3x\,\psi^\dagger\partial_i\psi,\qquad i=1,2,3.
 \right.
-\tag{1.145}
+\tag{1.155}
 ```
 
 With the metric $`(+,-,-,-)`$, $`P_i=-P^i`$. The energy is
@@ -2937,7 +3050,7 @@ With the metric $`(+,-,-,-)`$, $`P_i=-P^i`$. The energy is
 P_0=\int d^3x\,\bigl(i\psi^\dagger\dot\psi-\mathcal L\bigr)
 =\int d^3x\,\bar\psi\bigl(-i\gamma^j\partial_j+m\bigr)\psi=H_c.
 \right.
-\tag{1.146}
+\tag{1.156}
 ```
 
 With $`T^{\mu\nu}:=T^\mu{}_\rho\eta^{\rho\nu}`$, the Lorentz charge decomposes as
@@ -2946,10 +3059,10 @@ With $`T^{\mu\nu}:=T^\mu{}_\rho\eta^{\rho\nu}`$, the Lorentz charge decomposes a
 \left.
 J^{\mu\nu}=L^{\mu\nu}+S^{\mu\nu}.
 \right.
-\tag{1.147}
+\tag{1.157}
 ```
 
-The orbital part is $`L^{\mu\nu}:=\int d^3x\,(x^\mu T^{0\nu}-x^\nu T^{0\mu})`$. Substituting (1.144) and writing $`x^0=t`$ gives
+The orbital part is $`L^{\mu\nu}:=\int d^3x\,(x^\mu T^{0\nu}-x^\nu T^{0\mu})`$. Substituting (1.154) and writing $`x^0=t`$ gives
 
 ```math
 \left.
@@ -2961,10 +3074,10 @@ L^{0i}
 -x^i\bar\psi\bigl(-i\gamma^j\partial_j+m\bigr)\psi\right].
 \end{aligned}
 \right.
-\tag{1.148}
+\tag{1.158}
 ```
 
-The spin angular momentum is $`S^{\mu\nu}:=\int d^3x\,\psi^\dagger\rho_{\mathrm W}(J^{\mu\nu})\psi`$. Here $`\rho_{\mathrm W}(J^{\mu\nu})=\tfrac{i}{4}[\gamma^\mu,\gamma^\nu]`$ acts on the spinor components. Using (1.122) gives
+The spin angular momentum is $`S^{\mu\nu}:=\int d^3x\,\psi^\dagger\rho_{\mathrm W}(J^{\mu\nu})\psi`$. Here $`\rho_{\mathrm W}(J^{\mu\nu})=\tfrac{i}{4}[\gamma^\mu,\gamma^\nu]`$ acts on the spinor components. Using (1.132) gives
 
 ```math
 \left.
@@ -2977,7 +3090,7 @@ S^{0i}
 \bigl(\psi_R^\dagger\sigma^i\psi_R-\psi_L^\dagger\sigma^i\psi_L\bigr).
 \end{aligned}
 \right.
-\tag{1.149}
+\tag{1.159}
 ```
 
 For spatial indices $`i,j`$, the two terms are the orbital and spin angular momenta. The components $`J^{0i}`$ are the boost charges. On shell, $`dJ^{\mu\nu}/dt=0`$ for convergent integrals with vanishing boundary fluxes.
@@ -2991,7 +3104,7 @@ The free Dirac Lagrangian has a global $`U(1)`$ symmetry. For constant $`\alpha`
 \psi'=e^{i\alpha}\psi,\qquad
 \bar\psi'=e^{-i\alpha}\bar\psi.
 \right.
-\tag{1.150}
+\tag{1.160}
 ```
 
 The associated current is
@@ -3000,7 +3113,7 @@ The associated current is
 \left.
 j^\mu=\bar\psi\gamma^\mu\psi,\qquad \partial_\mu j^\mu=0.
 \right.
-\tag{1.151}
+\tag{1.161}
 ```
 
 The conserved charge is
@@ -3010,7 +3123,7 @@ The conserved charge is
 Q=\int d^3x\,j^0=\int d^3x\,\psi^\dagger\psi,
 \qquad \frac{dQ}{dt}=0.
 \right.
-\tag{1.152}
+\tag{1.162}
 ```
 
 For a local phase $`\lambda(x)`$, $`\mathcal L'=\mathcal L-j^\mu\partial_\mu\lambda`$; local gauge invariance requires coupling to a gauge field.
@@ -3020,7 +3133,7 @@ For a local phase $`\lambda(x)`$, $`\mathcal L'=\mathcal L-j^\mu\partial_\mu\lam
 <a id="weyl-spinor-solutions"></a>
 #### Solutions of the Dirac Equation in the Weyl Representation
 
-In terms of $`\psi_L,\psi_R`$, the Dirac equation (1.134) reads
+In terms of $`\psi_L,\psi_R`$, the Dirac equation (1.144) reads
 
 ```math
 \left.
@@ -3032,7 +3145,7 @@ i\sigma^\mu\partial_\mu\psi_R-m\psi_L=0,\\
 i\bar\sigma^\mu\partial_\mu\psi_L-m\psi_R=0.
 \end{cases}
 \right.
-\tag{1.153}
+\tag{1.163}
 ```
 
 For $`m=0`$ it reduces to the Weyl equations
@@ -3044,60 +3157,74 @@ i\bigl(\partial_t-\boldsymbol\sigma\cdot\nabla\bigr)\psi_L=0,\\
 i\bigl(\partial_t+\boldsymbol\sigma\cdot\nabla\bigr)\psi_R=0.
 \end{cases}
 \right.
-\tag{1.154}
+\tag{1.164}
 ```
 
 **Plane-Wave Solutions of the Dirac Equation**
 
-Apply $`-i\gamma^\mu\partial_\mu-m`$ to the left-hand side of (1.134):
+<div style="margin-left: 2em;">
+
+In the labels $`\lvert p^0,\mathbf p\rangle`$, $`p^0`$ and $`\mathbf p`$ are the eigenvalues of $`i\partial_t`$ and $`-i\nabla`$, respectively. The spin label is suppressed.
+
+**Plane Waves**
+
+A simultaneous eigenmode has the form
 
 ```math
 \left.
 \begin{aligned}
-\bigl(-i\gamma^\mu\partial_\mu-m\bigr)\bigl(i\gamma^\nu\partial_\nu-m\bigr)\psi
-&=\bigl(\gamma^\mu\gamma^\nu\partial_\mu\partial_\nu+m^2\bigr)\psi\\
-&=\bigl(\eta^{\mu\nu}\partial_\mu\partial_\nu+m^2\bigr)\psi\\
-&=\bigl(\Box+m^2\bigr)\psi,
+i\partial_t\psi(x)&=p^0\psi(x), & -i\nabla\psi(x)&=\mathbf p\,\psi(x),\\
+\psi(x)&=w(p)e^{-ip\cdot x}, & w(p)&=\begin{pmatrix}w_L\\w_R\end{pmatrix},
 \end{aligned}
 \right.
-\tag{1.155}
+\tag{1.165}
 ```
 
-where $`\Box:=\eta^{\mu\nu}\partial_\mu\partial_\nu=\partial_t^2-\nabla^2`$. Since the left-hand side of (1.155) vanishes by (1.134), every component of $`\psi`$ satisfies the Klein–Gordon equation
+where $`w_L,w_R\in\mathbb C^2`$ are constant and $`p\cdot x=p^0t-\mathbf p\cdot\mathbf x`$.
+
+**Four-Momentum Eigenvalues**
+
+Apply $`i\gamma^\mu\partial_\mu+m`$ to the Dirac equation (1.144). With $`\Box:=\eta^{\mu\nu}\partial_\mu\partial_\nu=\partial_t^2-\nabla^2`$,
 
 ```math
 \left.
-\bigl(\Box+m^2\bigr)\psi=0.
+\begin{aligned}
+0&=\bigl(i\gamma^\mu\partial_\mu+m\bigr)\bigl(i\gamma^\nu\partial_\nu-m\bigr)\psi\\
+ &=-\bigl(\tfrac12\{\gamma^\mu,\gamma^\nu\}\partial_\mu\partial_\nu+m^2\bigr)\psi
+ =-\bigl(\Box+m^2\bigr)\psi.
+\end{aligned}
 \right.
-\tag{1.156}
+\tag{1.166}
 ```
 
-A plane wave $`e^{-ip\cdot x}`$ satisfies (1.156) only if $`p^2=m^2`$. In the Weyl representation (0.12), the plane-wave solutions of (1.134) therefore take the form
+Substituting the plane wave (1.165) gives
 
 ```math
 \left.
-\psi(x)=\begin{pmatrix}u_L\\u_R\end{pmatrix}e^{-ip\cdot x},
-\qquad
-p^0=\pm E_{\mathbf p},\quad
+p^2=(p^0)^2-\mathbf p^2=m^2
+\quad\Longrightarrow\quad
+p^0=\pm E_{\mathbf p},\qquad
 E_{\mathbf p}:=\sqrt{\mathbf p^2+m^2},
 \right.
-\tag{1.157}
+\tag{1.167}
 ```
 
-where $`u_L,u_R\in\mathbb C^2`$ are constant. Substituting (1.157) into (1.134) gives
+while the Dirac equation (1.144) fixes the spinor on each branch,
 
 ```math
 \left.
-\bigl(\not p-m\bigr)\begin{pmatrix}u_L\\u_R\end{pmatrix}=0,
+\bigl(\not p-m\bigr)w(p)=0,
 \qquad
-\not p:=\gamma\cdot p=p^\mu\gamma_\mu.
+\not p:=p^\mu\gamma_\mu=p^0\gamma^0-\boldsymbol\gamma\cdot\mathbf p.
 \right.
-\tag{1.158}
+\tag{1.168}
 ```
 
-**(1) Rest Frame**
+**Positive-Energy Solutions $`\lvert E_{\mathbf p},\mathbf p\rangle`$**
 
-Take $`m>0`$ and work in the rest frame, $`\mathbf p=\mathbf 0`$; there we denote the constants in (1.157) by $`u_L(\mathbf 0)`$ and $`u_R(\mathbf 0)`$. First consider $`p^0>0`$. Then $`p^\mu=(m,\mathbf 0)`$, $`e^{-ip\cdot x}=e^{-imt}`$ and $`\not p=m\gamma^0`$, so (1.158) becomes
+For $`p=(E_{\mathbf p},\mathbf p)`$, the plane wave is $`\psi_+(x)=u^s(p)e^{-iE_{\mathbf p}t+i\mathbf p\cdot\mathbf x}`$.
+
+*Rest frame.* Take $`m>0`$. At $`p=(m,\mathbf 0)`$ the phase is $`e^{-imt}`$. In the Weyl representation (0.12), (1.168) gives
 
 ```math
 \left.
@@ -3108,23 +3235,21 @@ Take $`m>0`$ and work in the rest frame, $`\mathbf p=\mathbf 0`$; there we denot
 \Longrightarrow\quad u_L(\mathbf 0)&=u_R(\mathbf 0).
 \end{aligned}
 \right.
-\tag{1.159}
+\tag{1.169}
 ```
 
-Writing $`u:=\begin{pmatrix}u_L\\u_R\end{pmatrix}`$, there are two independent solutions
+There are two independent solutions,
 
 ```math
 \left.
 u^s(\mathbf 0)=\sqrt m\begin{pmatrix}\xi^s\\\xi^s\end{pmatrix},\qquad s=1,2,
 \right.
-\tag{1.160}
+\tag{1.170}
 ```
 
 where $`\{\xi^s\}`$ is a basis of $`\mathbb C^2`$ with $`\xi^{r\dagger}\xi^s=\delta^{rs}`$.
 
-**(2) Boost**
-
-Boost along $`z`$ with rapidity $`\eta`$, i.e. $`\omega_{03}=\eta`$ in (1.123), so that $`\mathbf p=(0,0,p^3)`$ and $`\tanh\eta=v=p^3/E_{\mathbf p}`$. Then
+*Boost along $`z`$.* Take $`\omega_{03}=\eta`$ in (1.133), so that $`\mathbf p=(0,0,p^3)`$ and $`\tanh\eta=v=p^3/E_{\mathbf p}`$. Then
 
 ```math
 \left.
@@ -3135,7 +3260,7 @@ Boost along $`z`$ with rapidity $`\eta`$, i.e. $`\omega_{03}=\eta`$ in (1.123), 
 &=\mathop{\rm diag}\nolimits \bigl(e^{-\eta/2},\,e^{\eta/2},\,e^{\eta/2},\,e^{-\eta/2}\bigr),
 \end{aligned}
 \right.
-\tag{1.161}
+\tag{1.171}
 ```
 
 ```math
@@ -3146,7 +3271,7 @@ e^{\pm\eta}=\sqrt{\frac{1\pm v}{1\mp v}}=\frac{E_{\mathbf p}\pm p^3}{m},
 \qquad
 e^{\pm\eta/2}=\sqrt{\frac{E_{\mathbf p}\pm p^3}{m}}.
 \right.
-\tag{1.162}
+\tag{1.172}
 ```
 
 Hence
@@ -3157,31 +3282,30 @@ u^s(p)=\Lambda_{\frac12}u^s(\mathbf 0)
 =\mathop{\rm diag}\nolimits \Bigl(\sqrt{E_{\mathbf p}-p^3},\,\sqrt{E_{\mathbf p}+p^3},\,\sqrt{E_{\mathbf p}+p^3},\,\sqrt{E_{\mathbf p}-p^3}\Bigr)
 \begin{pmatrix}\xi^s\\\xi^s\end{pmatrix}.
 \right.
-\tag{1.163}
+\tag{1.173}
 ```
 
-With $`\xi^1=\begin{pmatrix}1\\0\end{pmatrix}`$ and $`\xi^2=\begin{pmatrix}0\\1\end{pmatrix}`$,
+With $`\xi^1=(1,0)^T`$ and $`\xi^2=(0,1)^T`$,
 
 ```math
 \left.
-u^1(p)=\begin{pmatrix}\sqrt{E_{\mathbf p}-p^3}\\0\\\sqrt{E_{\mathbf p}+p^3}\\0\end{pmatrix}
-\xrightarrow{\ \eta\to\infty\ }\sqrt{2E_{\mathbf p}}\begin{pmatrix}0\\0\\1\\0\end{pmatrix},
-\qquad
-u^2(p)=\begin{pmatrix}0\\\sqrt{E_{\mathbf p}+p^3}\\0\\\sqrt{E_{\mathbf p}-p^3}\end{pmatrix}
-\xrightarrow{\ \eta\to\infty\ }\sqrt{2E_{\mathbf p}}\begin{pmatrix}0\\1\\0\\0\end{pmatrix}.
+\begin{aligned}
+u^1(p)&=\bigl(\sqrt{E_{\mathbf p}-p^3},\,0,\,\sqrt{E_{\mathbf p}+p^3},\,0\bigr)^T,
+&\lim_{\eta\to\infty}\frac{u^1(p)}{\sqrt{2E_{\mathbf p}}}&=(0,0,1,0)^T,\\
+u^2(p)&=\bigl(0,\,\sqrt{E_{\mathbf p}+p^3},\,0,\,\sqrt{E_{\mathbf p}-p^3}\bigr)^T,
+&\lim_{\eta\to\infty}\frac{u^2(p)}{\sqrt{2E_{\mathbf p}}}&=(0,1,0,0)^T .
+\end{aligned}
 \right.
-\tag{1.164}
+\tag{1.174}
 ```
 
-**(3) Arbitrary Momentum**
-
-Since $`\mathop{\rm diag}\nolimits \bigl(\sqrt{E_{\mathbf p}-p^3},\sqrt{E_{\mathbf p}+p^3}\bigr)=\sqrt{E_{\mathbf p}-p^3\sigma^3}`$ and $`\mathop{\rm diag}\nolimits \bigl(\sqrt{E_{\mathbf p}+p^3},\sqrt{E_{\mathbf p}-p^3}\bigr)=\sqrt{E_{\mathbf p}+p^3\sigma^3}`$, for arbitrary $`\mathbf p`$
+*Arbitrary momentum.* For a boost along $`z`$, the two diagonal blocks of $`\sqrt m\,\Lambda_{\frac12}`$ are $`\sqrt{E_{\mathbf p}I_2\mp p^3\sigma^3}`$. Rotating the boost direction gives
 
 ```math
 \left.
 \sqrt m\,\Lambda_{\frac12}=\begin{pmatrix}\sqrt{p\cdot\sigma}&0\\0&\sqrt{p\cdot\bar\sigma}\end{pmatrix}.
 \right.
-\tag{1.165}
+\tag{1.175}
 ```
 
 Here
@@ -3192,32 +3316,41 @@ p\cdot\sigma:=p_\mu\sigma^\mu=p^0I_2-\mathbf p\cdot\boldsymbol\sigma,
 \quad
 p\cdot\bar\sigma:=p_\mu\bar\sigma^\mu=p^0I_2+\mathbf p\cdot\boldsymbol\sigma,
 \right.
-\tag{1.166}
+\tag{1.176}
 ```
 
 with positive square roots. The positive-energy solutions are
 
 ```math
 \left.
-\psi=u^s(p)\,e^{-ip\cdot x},\qquad
+\psi_+(x)=u^s(p)\,e^{-ip\cdot x},\qquad
 u^s(p)=\begin{pmatrix}\sqrt{p\cdot\sigma}\,\xi^s\\\sqrt{p\cdot\bar\sigma}\,\xi^s\end{pmatrix},\qquad
 p^\mu=(E_{\mathbf p},p^1,p^2,p^3).
 \right.
-\tag{1.167}
+\tag{1.177}
 ```
 
-**Verification**
+For $`p^0=E_{\mathbf p}`$, (1.168) reads
+
+```math
+\left.
+\bigl(\gamma^0E_{\mathbf p}-\boldsymbol\gamma\cdot\mathbf p-m\bigr)u^s(p)=0.
+\right.
+\tag{1.178}
+```
+
+*Verification.* The two Weyl blocks commute and satisfy
 
 ```math
 \left.
 \begin{aligned}
 (p\cdot\bar\sigma)(p\cdot\sigma)
 &=\bigl(p^0I_2+p^i\sigma^i\bigr)\bigl(p^0I_2-p^j\sigma^j\bigr)\\
-&=(p^0)^2-\frac12\{\sigma^i,\sigma^j\}p^ip^j\\
-&=(p^0)^2-\mathbf p^2=m^2.
+&=(p^0)^2 I_2-\frac12\{\sigma^i,\sigma^j\}p^ip^j\\
+&=\bigl((p^0)^2-\mathbf p^2\bigr)I_2=m^2I_2.
 \end{aligned}
 \right.
-\tag{1.168}
+\tag{1.179}
 ```
 
 ```math
@@ -3229,106 +3362,101 @@ p^\mu=(E_{\mathbf p},p^1,p^2,p^3).
 &=\begin{pmatrix}\sqrt{p\cdot\sigma}\,\bigl(\sqrt{(p\cdot\sigma)(p\cdot\bar\sigma)}-m\bigr)\xi^s\\\sqrt{p\cdot\bar\sigma}\,\bigl(\sqrt{(p\cdot\bar\sigma)(p\cdot\sigma)}-m\bigr)\xi^s\end{pmatrix}=0.
 \end{aligned}
 \right.
-\tag{1.169}
+\tag{1.180}
 ```
 
-**Negative-Energy Solutions**
+**Negative-Energy Solutions $`\lvert -E_{\mathbf p},\mathbf p\rangle`$**
 
-For $`p^0=-E_{\mathbf p}`$, (1.158) becomes
+For $`p=(-E_{\mathbf p},\mathbf p)`$, the plane wave is $`\psi_-(x)=\widetilde u^s(p)e^{iE_{\mathbf p}t+i\mathbf p\cdot\mathbf x}`$. Equation (1.168) gives
 
 ```math
 \left.
-\bigl(-\gamma^0E_{\mathbf p}-\boldsymbol\gamma\cdot\mathbf p-m\bigr)u(p)=0
+\bigl(-\gamma^0E_{\mathbf p}-\boldsymbol\gamma\cdot\mathbf p-m\bigr)\widetilde u^s(p)=0
 \quad\Longleftrightarrow\quad
-\bigl(\gamma^0E_{\mathbf p}-\boldsymbol\gamma\cdot(-\mathbf p)+m\bigr)u(p)=0,
+\bigl(\gamma^0E_{\mathbf p}-\boldsymbol\gamma\cdot(-\mathbf p)+m\bigr)\widetilde u^s(p)=0,
 \right.
-\tag{1.170}
+\tag{1.181}
 ```
 
-which is the positive-energy equation $`\bigl(\gamma^0E_{\mathbf p}-\boldsymbol\gamma\cdot\mathbf p-m\bigr)u=0`$ with $`\mathbf p\to-\mathbf p`$ and $`m\to-m`$. Hence
+which is (1.178) with $`\mathbf p\to-\mathbf p`$ and $`m\to-m`$. Hence
 
 ```math
 \left.
-u^s(p)=\begin{pmatrix}\sqrt{E_{\mathbf p}I_2+\mathbf p\cdot\boldsymbol\sigma}\,\xi^s\\-\sqrt{E_{\mathbf p}I_2-\mathbf p\cdot\boldsymbol\sigma}\,\xi^s\end{pmatrix}
+\widetilde u^s(p)=\begin{pmatrix}\sqrt{E_{\mathbf p}I_2+\mathbf p\cdot\boldsymbol\sigma}\,\xi^s\\-\sqrt{E_{\mathbf p}I_2-\mathbf p\cdot\boldsymbol\sigma}\,\xi^s\end{pmatrix}
 =\begin{pmatrix}\sqrt{-p\cdot\sigma}\,\xi^s\\-\sqrt{-p\cdot\bar\sigma}\,\xi^s\end{pmatrix},
 \qquad p^0=-E_{\mathbf p}.
 \right.
-\tag{1.171}
+\tag{1.182}
 ```
 
-For $`p=(-E_{\mathbf p},\mathbf p)`$, the negative-energy plane wave is
+Substituting the spinor gives
 
 ```math
 \left.
-\psi(x)=u^s(p)e^{-ip\cdot x}
+\psi_-(x)=\widetilde u^s(p)e^{-ip\cdot x}
 =\begin{pmatrix}
 \sqrt{-p\cdot\sigma}\,\xi^s\\
 -\sqrt{-p\cdot\bar\sigma}\,\xi^s
 \end{pmatrix}
 e^{\,iE_{\mathbf p}t+i\mathbf p\cdot\mathbf x}.
 \right.
-\tag{1.172}
+\tag{1.183}
 ```
 
-**Antiparticle Solutions**
+**Negative-Energy Solutions $`\lvert -E_{\mathbf k},-\mathbf k\rangle`$**
 
-Define
-
-```math
-\left.
-u^c(p):=\begin{pmatrix}i\sigma^2&0\\0&-i\sigma^2\end{pmatrix}\gamma^0\,u(p),
-\qquad
-i\sigma^2=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
-\right.
-\tag{1.173}
-```
-
-For $`\mathbf p=(0,0,p^3)`$,
-
-```math
-\left.
-i\sigma^2\sqrt{p\cdot\bar\sigma}
-=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\begin{pmatrix}\sqrt{E_{\mathbf p}+p^3}&0\\0&\sqrt{E_{\mathbf p}-p^3}\end{pmatrix}
-=\begin{pmatrix}0&\sqrt{E_{\mathbf p}-p^3}\\-\sqrt{E_{\mathbf p}+p^3}&0\end{pmatrix}
-=\sqrt{p\cdot\sigma}\;i\sigma^2,
-\right.
-\tag{1.174}
-```
-
-and likewise $`i\sigma^2\sqrt{p\cdot\sigma}=\sqrt{p\cdot\bar\sigma}\;i\sigma^2`$. Substituting (1.167) into (1.173) gives the first line below for any $`\mathbf p`$. For momentum along $`z`$, (1.174) gives the second line with $`\eta^s:=i\sigma^2\xi^s`$.
+We seek a four-momentum $`k`$ for which the negative-energy wave (1.183) has phase $`e^{+ik\cdot x}`$. Since $`E_{-\mathbf p}=E_{\mathbf p}`$, we can write
 
 ```math
 \left.
 \begin{aligned}
-u^c(p)&=\begin{pmatrix}i\sigma^2\sqrt{p\cdot\bar\sigma}\,\xi^s\\-i\sigma^2\sqrt{p\cdot\sigma}\,\xi^s\end{pmatrix},
-&p^\mu&=(E_{\mathbf p},\mathbf p),\\[3pt]
-&=\begin{pmatrix}\sqrt{p\cdot\sigma}\,\eta^s\\-\sqrt{p\cdot\bar\sigma}\,\eta^s\end{pmatrix},
-&p^\mu&=(E_{\mathbf p},0,0,p^3).
+\psi_-(x)
+&=\widetilde u^s(p)\,e^{\,iE_{\mathbf p}t-i(-\mathbf p)\cdot\mathbf x}\\
+&=\widetilde u^s(p)\,e^{\,iE_{-\mathbf p}t-i(-\mathbf p)\cdot\mathbf x}.
 \end{aligned}
 \right.
-\tag{1.175}
+\tag{1.184}
 ```
 
-For arbitrary $`\mathbf p`$, evaluate the negative-energy solution (1.171) at $`-p`$ and choose $`\eta^s`$ as the spin basis. With $`p^0=E_{\mathbf p}`$, this gives the antiparticle solutions
+Comparing the exponent with $`ik^0t-i\mathbf k\cdot\mathbf x`$ gives $`\mathbf k=-\mathbf p`$ and $`k^0=E_{-\mathbf p}`$. Since $`p^0=-E_{\mathbf p}`$, the two four-momenta satisfy
 
 ```math
 \left.
-\begin{aligned}
-\psi&=v^s(p)\,e^{+ip\cdot x}, & p^0&=E_{\mathbf p},\\[3pt]
-v^s(p)&:=\begin{pmatrix}
-\sqrt{p\cdot\sigma}\,\eta^s\\
--\sqrt{p\cdot\bar\sigma}\,\eta^s
-\end{pmatrix}, & \bigl(\not p+m\bigr)v^s(p)&=0.
-\end{aligned}
+k=(E_{\mathbf k},\mathbf k)=(E_{-\mathbf p},-\mathbf p)=-p.
 \right.
-\tag{1.176}
+\tag{1.185}
 ```
+
+The spinor in (1.183) is therefore evaluated at $`p=-k`$. Denoting this same spinor by $`v^s(k)`$, we obtain
+
+```math
+\left.
+\psi_-(x)=\widetilde u^s(-k)\,e^{ik\cdot x}=v^s(k)\,e^{ik\cdot x}.
+\right.
+\tag{1.186}
+```
+
+With the same spin basis $`\xi^s`$, (1.182) gives
+
+```math
+\left.
+v^s(k):=\widetilde u^s(-k)
+=\begin{pmatrix}\sqrt{k\cdot\sigma}\,\xi^s\\-\sqrt{k\cdot\bar\sigma}\,\xi^s\end{pmatrix}.
+\right.
+\tag{1.187}
+```
+
+At $`p=-k`$, the Dirac equation (1.168) becomes $`(\not k+m)v^s(k)=0`$. Acting with $`i\partial_\mu`$ on (1.186) gives the eigenvalue $`-k_\mu=p_\mu`$, so the energy of this mode is still $`-E_{\mathbf k}`$.
+
+</div>
 
 **Properties of the Solutions**
 
+For $`p=(E_{\mathbf p},\mathbf p)`$, the Weyl spinors are $`u^s(p)=\begin{pmatrix}\sqrt{p\cdot\sigma}\,\xi^s\\\sqrt{p\cdot\bar\sigma}\,\xi^s\end{pmatrix}`$ and $`v^s(p)=\begin{pmatrix}\sqrt{p\cdot\sigma}\,\xi^s\\-\sqrt{p\cdot\bar\sigma}\,\xi^s\end{pmatrix}`$.
+
 **(1) Orthonormality**
 
-From (1.167), $`u^\dagger u=2E_{\mathbf p}\,\xi^\dagger\xi`$ and $`\bar uu=2m\,\xi^\dagger\xi`$. With $`\xi^{r\dagger}\xi^s=\eta^{r\dagger}\eta^s=\delta^{rs}`$,
+From (1.177), $`u^\dagger u=2E_{\mathbf p}\,\xi^\dagger\xi`$ and $`\bar uu=2m\,\xi^\dagger\xi`$. With $`\xi^{r\dagger}\xi^s=\delta^{rs}`$,
 
 ```math
 \left.
@@ -3337,7 +3465,7 @@ u^{r\dagger}(p)\,u^s(p)&=2E_{\mathbf p}\,\delta^{rs}, &\qquad \bar u^r(p)\,u^s(p
 v^{r\dagger}(p)\,v^s(p)&=2E_{\mathbf p}\,\delta^{rs}, &\qquad \bar v^r(p)\,v^s(p)&=-2m\,\delta^{rs}.
 \end{aligned}
 \right.
-\tag{1.177}
+\tag{1.188}
 ```
 
 The particle and antiparticle spinors also satisfy
@@ -3346,7 +3474,7 @@ The particle and antiparticle spinors also satisfy
 \left.
 u^{r\dagger}(p)\,v^s(p')=v^{r\dagger}(p')\,u^s(p)=0, \qquad p':=(p^0,-\mathbf p).
 \right.
-\tag{1.178}
+\tag{1.189}
 ```
 
 **(2) Completeness (Spin Sums)**
@@ -3358,8 +3486,183 @@ With $`\sum_s\xi^s\xi^{s\dagger}=I_2`$,
 \sum_s u^s(p)\,\bar u^s(p)=\not p+m,\qquad
 \sum_s v^s(p)\,\bar v^s(p)=\not p-m.
 \right.
-\tag{1.179}
+\tag{1.190}
 ```
+
+<br><br>
+
+<a id="choice-of-index-s"></a>
+#### Choice of Index $`s`$
+
+The plane waves $`u^s(p)e^{-ip\cdot x}`$ and $`v^s(p)e^{+ip\cdot x}`$ are eigenfunctions of $`i\partial^\mu`$ with eigenvalues $`p^\mu`$ and $`-p^\mu`$, respectively, where $`p^0=E_{\mathbf p}`$. Each eigenvalue is twofold degenerate because the two independent choices of $`\xi^s`$ give modes with the same four-momentum. To distinguish them, we complete the set of commuting observables by choosing a spin component.
+
+<a id="choice-of-index-s-spin-z"></a>
+<div style="margin-left: 2em;">
+
+$`\circ`$ Spin Projection Along the $`z`$-Axis
+
+For a free Dirac mode of three-momentum $`\mathbf p`$, (1.144) gives $`H_{\mathbf p}=\boldsymbol\alpha\cdot\mathbf p+m\gamma^0`$, where $`\alpha^j:=\gamma^0\gamma^j`$. Equations (1.132) and (1.134) give the matrices in the Weyl representation. Their commutators follow from (0.8).
+
+```math
+\left.
+\begin{gathered}
+\begin{aligned}
+S^3=S^{12}
+&=\frac12\begin{pmatrix}
+1&0&0&0\\0&-1&0&0\\0&0&1&0\\0&0&0&-1
+\end{pmatrix},\\[5pt]
+H_{\mathbf p}
+&=\begin{pmatrix}
+-\boldsymbol\sigma\cdot\mathbf p&mI_2\\mI_2&\boldsymbol\sigma\cdot\mathbf p
+\end{pmatrix}
+=\begin{pmatrix}
+-p^3&-p^1+ip^2&m&0\\
+-p^1-ip^2&p^3&0&m\\
+m&0&p^3&p^1-ip^2\\
+0&m&p^1+ip^2&-p^3
+\end{pmatrix}.
+\end{aligned}\\[6pt]
+\begin{aligned}
+[S^3,\gamma^0]&=0, &
+[S^3,\alpha^j]&=\tfrac12\,\mathop{\rm diag}\nolimits \bigl(-[\sigma^3,\sigma^j],[\sigma^3,\sigma^j]\bigr)
+=i\sum_k\epsilon^{3jk}\alpha^k,\\
+[S^3,H_{\mathbf p}]&=i\bigl(p^1\alpha^2-p^2\alpha^1\bigr), &
+[S^3,H_{\mathbf 0}]&=m[S^3,\gamma^0]=0.
+\end{aligned}
+\end{gathered}
+\right.
+\tag{1.191}
+```
+
+Thus $`S^3`$ commutes with $`H_{\mathbf p}`$ only when $`p^1=p^2=0`$. For $`m>0`$ in the rest frame, $`H_{\mathbf 0}=m\gamma^0`$ and $`S^3`$ can be diagonalized together. On the two-component spinors, $`S^3`$ acts as $`\sigma^3/2`$. Its orthonormal eigenbasis is
+
+```math
+\left.
+\begin{aligned}
+\xi^1&=\begin{pmatrix}1\\0\end{pmatrix}, &
+\tfrac12\sigma^3\xi^1&=+\tfrac12\xi^1,\\
+\xi^2&=\begin{pmatrix}0\\1\end{pmatrix}, &
+\tfrac12\sigma^3\xi^2&=-\tfrac12\xi^2.
+\end{aligned}
+\right.
+\tag{1.192}
+```
+
+Let $`\lambda_s`$ denote the spin projection for the basis spinor $`\xi^s`$. Equation (1.192) gives $`\lambda_1=+\tfrac12`$ and $`\lambda_2=-\tfrac12`$. The rest spinors (1.170) and (1.187) form a simultaneous eigenbasis of $`H_{\mathbf 0}`$ and $`S^3`$.
+
+```math
+\left.
+\begin{aligned}
+u^s(\mathbf 0)&=\sqrt m\begin{pmatrix}\xi^s\\ \xi^s\end{pmatrix}, &
+H_{\mathbf 0}u^s(\mathbf 0)&=+m u^s(\mathbf 0), &
+S^3u^s(\mathbf 0)&=\lambda_s u^s(\mathbf 0),\\
+v^s(\mathbf 0)&=\sqrt m\begin{pmatrix}\xi^s\\-\xi^s\end{pmatrix}, &
+H_{\mathbf 0}v^s(\mathbf 0)&=-m v^s(\mathbf 0), &
+S^3v^s(\mathbf 0)&=\lambda_s v^s(\mathbf 0).
+\end{aligned}
+\right.
+\tag{1.193}
+```
+
+Each pair of eigenvalues $`(\pm m,\lambda_s)`$ selects one spin state at $`\mathbf p=\mathbf 0`$. Boosting these states gives the basis at momentum $`p`$ with the same rest-frame spin label $`s`$.
+
+</div>
+
+<a id="choice-of-index-s-helicity"></a>
+<div style="margin-left: 2em;">
+
+$`\circ`$ Helicity
+
+For a plane wave of three-momentum $`\mathbf p\neq\mathbf 0`$, helicity is the spin projection along $`\mathbf p`$. Write $`h_{\mathbf p}`$ for its matrix on that momentum eigenspace. In the Weyl representation (1.191),
+
+```math
+\left.
+\begin{aligned}
+h_{\mathbf p}
+&=\frac{\mathbf S\cdot\mathbf p}{|\mathbf p|}
+=\frac{1}{2|\mathbf p|}\begin{pmatrix}
+p^3&p^1-ip^2&0&0\\
+p^1+ip^2&-p^3&0&0\\
+0&0&p^3&p^1-ip^2\\
+0&0&p^1+ip^2&-p^3
+\end{pmatrix},\\[5pt]
+H_{\mathbf p}
+&=\begin{pmatrix}
+-\boldsymbol\sigma\cdot\mathbf p&mI_2\\mI_2&\boldsymbol\sigma\cdot\mathbf p
+\end{pmatrix}.
+\end{aligned}
+\right.
+\tag{1.194}
+```
+
+The two diagonal blocks of $`h_{\mathbf p}`$ are identical. Since $`(\boldsymbol\sigma\cdot\mathbf p)^2=|\mathbf p|^2 I_2`$ by (0.7), direct multiplication gives
+
+```math
+\left.
+h_{\mathbf p}H_{\mathbf p}=H_{\mathbf p}h_{\mathbf p}
+=\frac{1}{2|\mathbf p|}\begin{pmatrix}
+-|\mathbf p|^2 I_2&m\,\boldsymbol\sigma\cdot\mathbf p\\
+m\,\boldsymbol\sigma\cdot\mathbf p&|\mathbf p|^2 I_2
+\end{pmatrix},
+\qquad [h_{\mathbf p},H_{\mathbf p}]=0.
+\right.
+\tag{1.195}
+```
+
+Thus for any nonzero momentum we can choose a simultaneous eigenbasis of energy and helicity. Let $`\mathbf p/|\mathbf p|=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)`$. With $`\lambda_1=+\tfrac12`$ and $`\lambda_2=-\tfrac12`$, an orthonormal basis for spin along this direction is
+
+```math
+\left.
+\begin{gathered}
+\xi^1=\begin{pmatrix}\cos(\theta/2)\\ e^{i\varphi}\sin(\theta/2)\end{pmatrix},
+\qquad
+\xi^2=\begin{pmatrix}-e^{-i\varphi}\sin(\theta/2)\\ \cos(\theta/2)\end{pmatrix},\\[5pt]
+\frac{\boldsymbol\sigma\cdot\mathbf p}{2|\mathbf p|}\,\xi^s
+=\frac12\begin{pmatrix}
+\cos\theta&e^{-i\varphi}\sin\theta\\
+e^{i\varphi}\sin\theta&-\cos\theta
+\end{pmatrix}\xi^s
+=\lambda_s\xi^s.
+\end{gathered}
+\right.
+\tag{1.196}
+```
+
+For momentum along $`+z`$, $`\theta=0`$ and these spinors reduce to (1.192). At $`\mathbf p=\mathbf 0`$ the projection axis is undefined.
+
+Use the same $`\xi^s`$ from (1.196) in $`u^s(p)`$ and $`v^s(p)`$, with $`p=(E_{\mathbf p},\mathbf p)`$. Since $`\mathbf p\cdot\boldsymbol\sigma`$ acts on $`\xi^s`$ as $`2\lambda_s|\mathbf p|`$, (1.177) and (1.187) give
+
+```math
+\left.
+\begin{aligned}
+u^s(p)&=\begin{pmatrix}
+\sqrt{E_{\mathbf p}-2\lambda_s|\mathbf p|}\,\xi^s\\
+\sqrt{E_{\mathbf p}+2\lambda_s|\mathbf p|}\,\xi^s
+\end{pmatrix},
+& v^s(p)&=\begin{pmatrix}
+\sqrt{E_{\mathbf p}-2\lambda_s|\mathbf p|}\,\xi^s\\
+-\sqrt{E_{\mathbf p}+2\lambda_s|\mathbf p|}\,\xi^s
+\end{pmatrix}.
+\end{aligned}
+\right.
+\tag{1.197}
+```
+
+The phase $`e^{-ip\cdot x}`$ has momentum $`\mathbf p`$, while $`e^{+ip\cdot x}`$ has momentum $`-\mathbf p`$. Both spinors in (1.197) have spin projection $`\lambda_s`$ along $`\mathbf p`$. For the second wave, helicity is measured along $`-\mathbf p`$, so $`h_{-\mathbf p}=-h_{\mathbf p}`$. The joint eigenvalue equations are
+
+```math
+\left.
+\begin{aligned}
+H_{\mathbf p}u^s(p)&=+E_{\mathbf p}\,u^s(p), &
+h_{\mathbf p}u^s(p)&=+\lambda_s u^s(p),\\
+H_{-\mathbf p}v^s(p)&=-E_{\mathbf p}\,v^s(p), &
+h_{-\mathbf p}v^s(p)&=-\lambda_s v^s(p).
+\end{aligned}
+\right.
+\tag{1.198}
+```
+
+</div>
 
 <br><br>
 
@@ -3387,7 +3690,7 @@ where
 \gamma^5=\frac{i}{4!}\epsilon_{\mu\nu\rho\sigma}\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma,
 \qquad \epsilon_{0123}=+1,
 \right.
-\tag{1.180}
+\tag{1.199}
 ```
 
 which agrees with (0.17). Under $`\psi\to\Lambda_{\frac12}\psi`$, $`\bar\psi\to\bar\psi\Lambda_{\frac12}^{-1}`$,
@@ -3402,7 +3705,7 @@ which agrees with (0.17). Under $`\psi\to\Lambda_{\frac12}\psi`$, $`\bar\psi\to\
 \bar\psi\gamma^5\psi&\xrightarrow{\ \Lambda\ }\det[\Lambda]\,\bar\psi\gamma^5\psi\qquad\text{(pseudoscalar)}.
 \end{aligned}
 \right.
-\tag{1.181}
+\tag{1.200}
 ```
 
 **Proof** (for $`\gamma^5`$)
@@ -3416,7 +3719,7 @@ which agrees with (0.17). Under $`\psi\to\Lambda_{\frac12}\psi`$, $`\bar\psi\to\
 =\det[\Lambda]\,\gamma^5.
 \end{aligned}
 \right.
-\tag{1.182}
+\tag{1.201}
 ```
 
 **Chirality**
@@ -3427,7 +3730,7 @@ which agrees with (0.17). Under $`\psi\to\Lambda_{\frac12}\psi`$, $`\bar\psi\to\
 \qquad
 \gamma^5\begin{pmatrix}0\\\psi_R\end{pmatrix}=\begin{pmatrix}0\\\psi_R\end{pmatrix}.
 \right.
-\tag{1.183}
+\tag{1.202}
 ```
 
 The left- and right-handed projection operators are
@@ -3442,7 +3745,7 @@ P_LP_R=P_RP_L=0,\\
 P_L^n=P_L,\quad P_R^n=P_R.
 \end{cases}
 \right.
-\tag{1.184}
+\tag{1.203}
 ```
 
 **Vector and Axial Currents**
@@ -3452,10 +3755,10 @@ P_L^n=P_L,\quad P_R^n=P_R.
 j^\mu:=\bar\psi\gamma^\mu\psi,\qquad
 j^{\mu5}:=\bar\psi\gamma^\mu\gamma^5\psi.
 \right.
-\tag{1.185}
+\tag{1.204}
 ```
 
-The Euler–Lagrange equation of (1.132) for $`\psi`$ is $`-i\partial_\mu\bar\psi\gamma^\mu-m\bar\psi=0`$. Together with (1.134),
+The Euler–Lagrange equation of (1.142) for $`\psi`$ is $`-i\partial_\mu\bar\psi\gamma^\mu-m\bar\psi=0`$. Together with (1.144),
 
 ```math
 \left.
@@ -3464,7 +3767,7 @@ The Euler–Lagrange equation of (1.132) for $`\psi`$ is $`-i\partial_\mu\bar\ps
 \quad\Longrightarrow\quad
 \int d^3x\,\bar\psi\gamma^0\psi=\text{const}.
 \right.
-\tag{1.186}
+\tag{1.205}
 ```
 
 **Helicity**
@@ -3474,10 +3777,10 @@ The Euler–Lagrange equation of (1.132) for $`\psi`$ is $`-i\partial_\mu\bar\ps
 h:=\frac{\mathbf p}{|\mathbf p|}\cdot\mathbf S,\qquad
 \mathbf S:=\frac12\begin{pmatrix}\boldsymbol\sigma&0\\0&\boldsymbol\sigma\end{pmatrix}.
 \right.
-\tag{1.187}
+\tag{1.206}
 ```
 
-For $`\mathbf p=(0,0,p^3)`$ with $`p^3>0`$, the spinors (1.164) satisfy $`h\,u^1=\frac12u^1`$ and $`h\,u^2=-\frac12u^2`$.
+For $`\mathbf p=(0,0,p^3)`$ with $`p^3>0`$, the spinors (1.174) satisfy $`h\,u^1=\frac12u^1`$ and $`h\,u^2=-\frac12u^2`$.
 
 
 <br><br>
@@ -3494,7 +3797,7 @@ For a real vector field with $`m>0`$,
 \left.
 F_{\mu\nu}:=\partial_\mu A_\nu-\partial_\nu A_\mu.
 \right.
-\tag{1.188}
+\tag{1.207}
 ```
 
 The Proca Lagrangian is
@@ -3504,7 +3807,7 @@ The Proca Lagrangian is
 \mathcal L=-\frac14F_{\mu\nu}F^{\mu\nu}
 +\frac12m^2A_\mu A^\mu.
 \right.
-\tag{1.189}
+\tag{1.208}
 ```
 
 ```math
@@ -3515,7 +3818,7 @@ The Proca Lagrangian is
 \qquad
 (\partial_\mu\partial^\mu+m^2)A^\nu=0.
 \right.
-\tag{1.190}
+\tag{1.209}
 ```
 
 Here $`\partial_\mu A^\mu=0`$ follows from the equations of motion.
@@ -3532,7 +3835,7 @@ Choose $`A_\mu`$ as canonical coordinates. All brackets below are at equal time:
 \qquad
 \Pi^i=\dot A_i-\partial_iA_0.
 \right.
-\tag{1.191}
+\tag{1.210}
 ```
 
 The equal-time canonical bracket is
@@ -3542,7 +3845,7 @@ The equal-time canonical bracket is
 \{A_\mu(\mathbf x),\Pi^\nu(\mathbf y)\}_{\mathrm{PB}}
 =\delta_\mu{}^\nu\delta^{(3)}(\mathbf x-\mathbf y).
 \right.
-\tag{1.192}
+\tag{1.211}
 ```
 
 With vanishing spatial surface terms,
@@ -3557,7 +3860,7 @@ H_c&=\int d^3x\left[
 H_T&=H_c+\int d^3x\,u\,\Pi^0.
 \end{aligned}
 \right.
-\tag{1.193}
+\tag{1.212}
 ```
 
 **Second-Class Constraints**
@@ -3567,7 +3870,7 @@ H_T&=H_c+\int d^3x\,u\,\Pi^0.
 \chi_1:=\Pi^0\approx0, \qquad
 \chi_2:=\partial_i\Pi^i+m^2A_0\approx0.
 \right.
-\tag{1.194}
+\tag{1.213}
 ```
 
 Their equal-time bracket is
@@ -3577,7 +3880,7 @@ Their equal-time bracket is
 \{\chi_1(\mathbf x),\chi_2(\mathbf y)\}_{\mathrm{PB}}
 =-m^2\delta^{(3)}(\mathbf x-\mathbf y).
 \right.
-\tag{1.195}
+\tag{1.214}
 ```
 
 The number of physical degrees of freedom per point is
@@ -3586,7 +3889,7 @@ The number of physical degrees of freedom per point is
 \left.
 N_{\mathrm{physical}}=4-\frac22=3.
 \right.
-\tag{1.196}
+\tag{1.215}
 ```
 
 Preserving $`\chi_2`$ fixes $`u=\sum_i\partial_iA_i`$; there are no further constraints.
@@ -3601,7 +3904,7 @@ Eliminating $`\Pi^0`$ and $`A_0`$ gives
 \left.
 A_0=-\frac{\partial_i\Pi^i}{m^2}.
 \right.
-\tag{1.197}
+\tag{1.216}
 ```
 
 Substituting into the Hamiltonian yields
@@ -3614,7 +3917,7 @@ H_{\mathrm{red}}=\int d^3x\left[
 +\frac{(\partial_i\Pi^i)^2}{2m^2}
 \right]\ge0.
 \right.
-\tag{1.198}
+\tag{1.217}
 ```
 
 **Conserved Quantities: Spacetime Symmetries**
@@ -3625,14 +3928,14 @@ For the canonical variables $`A_\mu`$, translations give
 \left.
 T^\mu{}_\nu=-F^{\mu\rho}\partial_\nu A_\rho-\delta^\mu{}_\nu\mathcal L, \qquad \partial_\mu T^\mu{}_\nu=0.
 \right.
-\tag{1.199}
+\tag{1.218}
 ```
 
 ```math
 \left.
 P_\nu=\int d^3x\,T^0{}_\nu, \qquad \frac{dP_\nu}{dt}=0.
 \right.
-\tag{1.200}
+\tag{1.219}
 ```
 
 With $`T^{\mu\nu}:=T^\mu{}_\rho\eta^{\rho\nu}`$, the Lorentz charges include the vector spin contribution:
@@ -3646,14 +3949,14 @@ x^\mu T^{0\nu}-x^\nu T^{0\mu}
 \qquad
 \frac{dJ^{\mu\nu}}{dt}=0.
 \right.
-\tag{1.201}
+\tag{1.220}
 ```
 
 These are conserved on shell, with convergent integrals and vanishing boundary fluxes.
 
 **Conserved Quantities: Internal and Gauge Symmetries**
 
-For $`m>0`$, the mass term breaks the Maxwell gauge symmetry $`A_\mu\mapsto A_\mu+\partial_\mu\lambda(x)`$. The real Proca field has no complex $`U(1)`$ phase symmetry, so this model has no corresponding phase charge. Its constraint $`\partial_i\Pi^i+m^2A_0=0`$ is second class, as in (1.194)–(1.195).
+For $`m>0`$, the mass term breaks the Maxwell gauge symmetry $`A_\mu\mapsto A_\mu+\partial_\mu\lambda(x)`$. The real Proca field has no complex $`U(1)`$ phase symmetry, so this model has no corresponding phase charge. Its constraint $`\partial_i\Pi^i+m^2A_0=0`$ is second class, as in (1.213)–(1.214).
 
 <br><br>
 
@@ -3671,7 +3974,7 @@ m^2p_\mu\epsilon^\mu&=0.
 \quad\Longrightarrow\quad
 p^2=m^2,\qquad p_\mu\epsilon^\mu=0
 \right.
-\tag{1.202}
+\tag{1.221}
 ```
 
 for a nonzero mode with $`m>0`$.
@@ -3686,7 +3989,7 @@ p_\mu\epsilon_r^\mu(p)=0,
 \qquad
 \epsilon_{r\mu}^*(p)\epsilon_s^\mu(p)=-\delta_{rs}.
 \right.
-\tag{1.203}
+\tag{1.222}
 ```
 
 Their polarization sum is
@@ -3696,7 +3999,7 @@ Their polarization sum is
 \sum_{r=1}^3\epsilon_r^\mu(p)\epsilon_r^{\nu*}(p)
 =-\eta^{\mu\nu}+\frac{p^\mu p^\nu}{m^2}.
 \right.
-\tag{1.204}
+\tag{1.223}
 ```
 
 
@@ -3709,7 +4012,7 @@ At rest, one may take $`\epsilon_r^\mu=(0,\mathbf e_r)`$ for an orthonormal spat
 \epsilon_3^\mu(p)=\left(\frac{|\mathbf p|}{m},
 \frac{E_{\mathbf p}}{m}\frac{\mathbf p}{|\mathbf p|}\right).
 \right.
-\tag{1.205}
+\tag{1.224}
 ```
 
 The real field is a superposition of these three modes, with $`p^0=E_{\mathbf p}`$:
@@ -3722,7 +4025,7 @@ a_r(\mathbf p)\epsilon_r^\mu(p)e^{-ip\cdot x}
 +a_r^*(\mathbf p)\epsilon_r^{\mu*}(p)e^{+ip\cdot x}
 \right].
 \right.
-\tag{1.206}
+\tag{1.225}
 ```
 
 Here $`a_r(\mathbf p)`$ are classical complex amplitudes; the transversality condition is imposed by the field equation, not by a gauge choice.
@@ -3739,7 +4042,7 @@ Here $`a_r(\mathbf p)`$ are classical complex amplitudes; the transversality con
 \left.
 \mathcal L=-\frac14F_{\mu\nu}F^{\mu\nu}.
 \right.
-\tag{1.207}
+\tag{1.226}
 ```
 
 The field equation is
@@ -3748,7 +4051,7 @@ The field equation is
 \left.
 \partial_\mu F^{\mu\nu}=0.
 \right.
-\tag{1.208}
+\tag{1.227}
 ```
 
 The local gauge transformation is
@@ -3757,7 +4060,7 @@ The local gauge transformation is
 \left.
 A_\mu'=A_\mu+\partial_\mu\lambda(x).
 \right.
-\tag{1.209}
+\tag{1.228}
 ```
 
 **Hamiltonian and First-Class Constraints**
@@ -3766,7 +4069,7 @@ A_\mu'=A_\mu+\partial_\mu\lambda(x).
 \left.
 \Pi^\mu=F^{\mu0}.
 \right.
-\tag{1.210}
+\tag{1.229}
 ```
 
 The canonical and total Hamiltonians are
@@ -3780,7 +4083,7 @@ H_c&=\int d^3x\left[
 H_T&=H_c+\int d^3x\,u\,\Pi^0.
 \end{aligned}
 \right.
-\tag{1.211}
+\tag{1.230}
 ```
 
 The primary and secondary constraints are
@@ -3790,7 +4093,7 @@ The primary and secondary constraints are
 \chi_1:=\Pi^0\approx0, \qquad
 \chi_2:=\partial_i\Pi^i\approx0.
 \right.
-\tag{1.212}
+\tag{1.231}
 ```
 
 Both constraints are first class:
@@ -3801,7 +4104,7 @@ Both constraints are first class:
 \qquad
 a,b=1,2.
 \right.
-\tag{1.213}
+\tag{1.232}
 ```
 
 The number of physical degrees of freedom per point is
@@ -3810,7 +4113,7 @@ The number of physical degrees of freedom per point is
 \left.
 N_{\mathrm{physical}}=4-2=2.
 \right.
-\tag{1.214}
+\tag{1.233}
 ```
 
 **Coulomb Gauge and Physical Hamiltonian**
@@ -3825,7 +4128,7 @@ A_0=0,
 \qquad
 \partial_i\Pi^i=0.
 \right.
-\tag{1.215}
+\tag{1.234}
 ```
 
 The Hamiltonian for the transverse field is
@@ -3837,7 +4140,7 @@ H_{\mathrm{physical}}
 \frac12\sum_i(\Pi^i)^2+\frac14\sum_{i,j}(F_{ij})^2
 \right]\ge0.
 \right.
-\tag{1.216}
+\tag{1.235}
 ```
 
 The remaining canonical variables are transverse.
@@ -3850,14 +4153,14 @@ The canonical energy–momentum tensor and four-momentum are
 \left.
 T^\mu{}_\nu=-F^{\mu\rho}\partial_\nu A_\rho-\delta^\mu{}_\nu\mathcal L, \qquad \partial_\mu T^\mu{}_\nu=0.
 \right.
-\tag{1.217}
+\tag{1.236}
 ```
 
 ```math
 \left.
 P_\nu=\int d^3x\,T^0{}_\nu, \qquad \frac{dP_\nu}{dt}=0.
 \right.
-\tag{1.218}
+\tag{1.237}
 ```
 
 With $`T^{\mu\nu}:=T^\mu{}_\rho\eta^{\rho\nu}`$, the rotation and boost charges are
@@ -3871,20 +4174,20 @@ x^\mu T^{0\nu}-x^\nu T^{0\mu}
 \qquad
 \frac{dJ^{\mu\nu}}{dt}=0.
 \right.
-\tag{1.219}
+\tag{1.238}
 ```
 
 These charges are conserved on shell when the integrals converge and boundary fluxes vanish. The canonical densities depend on the gauge; the integrated charges are invariant under gauge transformations whose boundary terms vanish.
 
 **Conserved Quantities: Internal and Gauge Symmetries**
 
-The local transformation in (1.209) gives a Noether identity and the Gauss constraint. For smooth source-free fields on all of $`\mathbb R^3`$,
+The local transformation in (1.228) gives a Noether identity and the Gauss constraint. For smooth source-free fields on all of $`\mathbb R^3`$,
 
 ```math
 \left.
 \partial_\nu\partial_\mu F^{\mu\nu}\equiv0.
 \right.
-\tag{1.220}
+\tag{1.239}
 ```
 
 The Gauss constraint reads
@@ -3893,7 +4196,7 @@ The Gauss constraint reads
 \left.
 \partial_i\Pi^i=0.
 \right.
-\tag{1.221}
+\tag{1.240}
 ```
 
 The electric flux through a sphere at infinity is
@@ -3902,7 +4205,7 @@ The electric flux through a sphere at infinity is
 \left.
 Q_{\mathrm{el}}:=\lim_{R\to\infty}\oint_{|\mathbf x|=R}\Pi^i\,dS_i=0.
 \right.
-\tag{1.222}
+\tag{1.241}
 ```
 
 There is no independent matter $`U(1)`$ number in this free-field model. Nonzero electric flux requires sources, singularities, or different boundary conditions.
@@ -3920,7 +4223,7 @@ There is no independent matter $`U(1)`$ number in this free-field model. Nonzero
 \quad\Longrightarrow\quad
 \partial_\mu\partial^\mu A^\nu=0.
 \right.
-\tag{1.223}
+\tag{1.242}
 ```
 
 The residual gauge freedom is
@@ -3932,7 +4235,7 @@ A_\mu\mapsto A_\mu+\partial_\mu\lambda,
 \partial_\mu\partial^\mu\lambda=0
 \quad\text{(residual gauge freedom).}
 \right.
-\tag{1.224}
+\tag{1.243}
 ```
 
 
@@ -3946,7 +4249,7 @@ p^2=0,
 \qquad
 p^0=|\mathbf p|>0.
 \right.
-\tag{1.225}
+\tag{1.244}
 ```
 
 The polarization obeys
@@ -3955,7 +4258,7 @@ The polarization obeys
 \left.
 p_\mu\epsilon^\mu=0.
 \right.
-\tag{1.226}
+\tag{1.245}
 ```
 
 Residual gauge transformations identify
@@ -3964,7 +4267,7 @@ Residual gauge transformations identify
 \left.
 \epsilon^\mu\sim\epsilon^\mu+\lambda p^\mu.
 \right.
-\tag{1.227}
+\tag{1.246}
 ```
 
 In the last expression, $`\lambda`$ is an arbitrary complex coefficient of a residual plane-wave gauge transformation. The constraint and this equivalence leave two physical polarizations. A Coulomb-gauge basis satisfies
@@ -3976,7 +4279,7 @@ In the last expression, $`\lambda`$ is an arbitrary complex coefficient of a res
 \boldsymbol\epsilon_r^*(p)\cdot\boldsymbol\epsilon_s(p)=\delta_{rs},
 \qquad r,s=1,2.
 \right.
-\tag{1.228}
+\tag{1.247}
 ```
 
 Their spatial polarization sum is
@@ -3986,7 +4289,7 @@ Their spatial polarization sum is
 \sum_{r=1}^2\epsilon_r^i(p)\epsilon_r^{j*}(p)
 =\delta^{ij}-\frac{p^ip^j}{|\mathbf p|^2}.
 \right.
-\tag{1.229}
+\tag{1.248}
 ```
 
 For source-free wave packets, the real field in this gauge is, with $`p^0=|\mathbf p|`$,
@@ -3999,7 +4302,7 @@ a_r(\mathbf p)\epsilon_r^\mu(p)e^{-ip\cdot x}
 +a_r^*(\mathbf p)\epsilon_r^{\mu*}(p)e^{+ip\cdot x}
 \right].
 \right.
-\tag{1.230}
+\tag{1.249}
 ```
 
 The $`a_r(\mathbf p)`$ are classical complex amplitudes. Other gauge representatives follow by adding $`\partial^\mu\lambda(x)`$.
@@ -5006,7 +5309,7 @@ S:\{\text{paths}\}&\to\mathbb R,\\
 \tag{3.31}
 ```
 
-In the path integral the field takes the place of the path: a path (3.30) is a classical field (1.42) restricted to $`[t_i,t_f]\times\mathbb R^3`$. Paths are therefore denoted by $`\Psi`$, and the integrals below are over field configurations.
+In the path integral the field takes the place of the path: a path (3.30) is a classical field (1.63) restricted to $`[t_i,t_f]\times\mathbb R^3`$. Paths are therefore denoted by $`\Psi`$, and the integrals below are over field configurations.
 
 Below, $`\int d^4x:=\int_{t_i}^{t_f}dt\int_{\mathbb R^3}d^3x`$.
 
@@ -5272,7 +5575,7 @@ For a translation-invariant scalar functional measure, with functional boundary 
 
 **Action**
 
-Take $`n=1`$, $`\mathrm{Conf}=\mathbb R`$ and $`V(\phi)=\frac12m^2\phi^2+\frac1{3!}\lambda\phi^3`$ in (3.29), and denote the path $`\Psi`$ of (3.30) by $`\phi`$. With $`\Box:=\partial_\mu\partial^\mu`$ as in (1.117),
+Take $`n=1`$, $`\mathrm{Conf}=\mathbb R`$ and $`V(\phi)=\frac12m^2\phi^2+\frac1{3!}\lambda\phi^3`$ in (3.29), and denote the path $`\Psi`$ of (3.30) by $`\phi`$. With $`\Box:=\partial_\mu\partial^\mu`$ as in (1.127),
 
 ```math
 \left.
@@ -5360,7 +5663,7 @@ Let $`\mathcal E:=(-\nabla^2+m^2)^{1/2}`$, i.e. $`\mathcal E\,e^{i\mathbf p\cdot
 
 so $`\chi`$ has only positive frequencies at $`t_f`$ and only negative frequencies at $`t_i`$.
 
-For $`S_0`$ the vacuum is $`|0\rangle`$ of (2.36). At $`t=0`$ the Schrödinger-picture operators are $`\hat\phi(\mathbf x)=\hat\phi_I(0,\mathbf x)`$ and $`\hat\pi(\mathbf x)=\partial_0\hat\phi_I(0,\mathbf x)`$ by (4.2) and (1.105). Inverting (2.34), and acting with $`\hat\pi(\mathbf x)`$ as $`-i\,\delta/\delta\Phi(\mathbf x)`$ on $`\langle\Phi|0\rangle`$,
+For $`S_0`$ the vacuum is $`|0\rangle`$ of (2.36). At $`t=0`$ the Schrödinger-picture operators are $`\hat\phi(\mathbf x)=\hat\phi_I(0,\mathbf x)`$ and $`\hat\pi(\mathbf x)=\partial_0\hat\phi_I(0,\mathbf x)`$ by (4.2) and (1.115). Inverting (2.34), and acting with $`\hat\pi(\mathbf x)`$ as $`-i\,\delta/\delta\Phi(\mathbf x)`$ on $`\langle\Phi|0\rangle`$,
 
 ```math
 \left.
@@ -5525,11 +5828,11 @@ For $`r=3`$ the lowest order is $`m=1`$. Of the $`15`$ pairings of $`z_1,z_2,z_3
 <a id="path-integral-second-class"></a>
 #### Path Integrals with Second-Class Constraints: The Proca Field
 
-The Proca Lagrangian (1.189) is singular, $`\Pi^0=0`$ in (1.191), and its constraints (1.194) are second class (1.195).
+The Proca Lagrangian (1.208) is singular, $`\Pi^0=0`$ in (1.210), and its constraints (1.213) are second class (1.214).
 
 **Reduced Phase Space**
 
-By (1.192), $`\{\chi_1(\mathbf x),\chi_1(\mathbf y)\}_{\mathrm{PB}}=\{\chi_2(\mathbf x),\chi_2(\mathbf y)\}_{\mathrm{PB}}=0`$, so with (1.195), $`(C^{-1})_{11}=(C^{-1})_{22}=0`$. Among $`\{A_j,\chi_a\}_{\mathrm{PB}}`$ and $`\{\Pi^j,\chi_a\}_{\mathrm{PB}}`$, only $`\{A_j,\chi_2\}_{\mathrm{PB}}\neq0`$. Hence (1.99) gives
+By (1.211), $`\{\chi_1(\mathbf x),\chi_1(\mathbf y)\}_{\mathrm{PB}}=\{\chi_2(\mathbf x),\chi_2(\mathbf y)\}_{\mathrm{PB}}=0`$, so with (1.214), $`(C^{-1})_{11}=(C^{-1})_{22}=0`$. Among $`\{A_j,\chi_a\}_{\mathrm{PB}}`$ and $`\{\Pi^j,\chi_a\}_{\mathrm{PB}}`$, only $`\{A_j,\chi_2\}_{\mathrm{PB}}\neq0`$. Hence (1.109) gives
 
 ```math
 \left.
@@ -5539,7 +5842,7 @@ By (1.192), $`\{\chi_1(\mathbf x),\chi_1(\mathbf y)\}_{\mathrm{PB}}=\{\chi_2(\ma
 \tag{3.71}
 ```
 
-With (1.194) imposed strongly, $`\Pi^0=0`$ and $`A_0`$ is given by (1.197). The canonical variables are $`A_j,\Pi^j`$, and the Hamiltonian (1.198) splits as $`H_{\mathrm{red}}=H_\Pi+H_A`$:
+With (1.213) imposed strongly, $`\Pi^0=0`$ and $`A_0`$ is given by (1.216). The canonical variables are $`A_j,\Pi^j`$, and the Hamiltonian (1.217) splits as $`H_{\mathrm{red}}=H_\Pi+H_A`$:
 
 ```math
 \left.
@@ -5591,11 +5894,11 @@ K(\Phi_f,\Phi_i)&:={}_S\langle\Phi_f|\hat U_S(t_f,t_i)|\Phi_i\rangle_S\\
 \tag{3.75}
 ```
 
-with $`\mathcal H_{\mathrm{red}}`$ the integrand of (1.198).
+with $`\mathcal H_{\mathrm{red}}`$ the integrand of (1.217).
 
 **Constraints in the Measure**
 
-At each $`t_k`$, $`0\le k\le N`$, insert $`1=\int\mathcal D\Pi^0\,\delta[\Pi^0]\int\mathcal DA_0\,\delta[A_0+\partial_j\Pi^j/m^2]`$, where $`\mathcal DA_0\,\mathcal D\Pi^0:=\prod_{\mathbf x}dA_0(\mathbf x)\,d\Pi^0(\mathbf x)`$ and $`\delta[f]:=\prod_{\mathbf x}\delta(f(\mathbf x))`$. On the support, $`\Pi^0\dot A_0=0`$, and the integrand $`\mathcal H_c`$ of $`H_c`$ in (1.193) equals $`\mathcal H_{\mathrm{red}}`$. Pointwise, $`\delta(A_0+\partial_j\Pi^j/m^2)=m^2\delta(\chi_2)`$, and by (1.195), $`|\det C|^{1/2}=\prod_{\mathbf x}m^2`$. Hence
+At each $`t_k`$, $`0\le k\le N`$, insert $`1=\int\mathcal D\Pi^0\,\delta[\Pi^0]\int\mathcal DA_0\,\delta[A_0+\partial_j\Pi^j/m^2]`$, where $`\mathcal DA_0\,\mathcal D\Pi^0:=\prod_{\mathbf x}dA_0(\mathbf x)\,d\Pi^0(\mathbf x)`$ and $`\delta[f]:=\prod_{\mathbf x}\delta(f(\mathbf x))`$. On the support, $`\Pi^0\dot A_0=0`$, and the integrand $`\mathcal H_c`$ of $`H_c`$ in (1.212) equals $`\mathcal H_{\mathrm{red}}`$. Pointwise, $`\delta(A_0+\partial_j\Pi^j/m^2)=m^2\delta(\chi_2)`$, and by (1.214), $`|\det C|^{1/2}=\prod_{\mathbf x}m^2`$. Hence
 
 ```math
 \left.
@@ -5605,7 +5908,7 @@ K(\Phi_f,\Phi_i)=\int_{\Phi_i}^{\Phi_f}\mathcal DA_\mu\,\mathcal D\Pi^\mu\,|\det
 \tag{3.76}
 ```
 
-with only $`A_j`$ fixed at $`t_i`$ and $`t_f`$. For general second-class constraints, (3.76) holds with $`\chi_1,\chi_2`$ replaced by the $`\chi_a^{\mathrm{sc}}`$ and $`C`$ by (1.98).
+with only $`A_j`$ fixed at $`t_i`$ and $`t_f`$. For general second-class constraints, (3.76) holds with $`\chi_1,\chi_2`$ replaced by the $`\chi_a^{\mathrm{sc}}`$ and $`C`$ by (1.108).
 
 **Lagrangian Path Integral**
 
@@ -5633,7 +5936,7 @@ Substitute (3.77) into (3.75) and integrate $`A_0\partial_j\Pi^j`$ by parts in s
 \tag{3.78}
 ```
 
-The $`\Pi^j`$ integrals are Gaussian with field-independent coefficients, as in (3.24). By (1.189),
+The $`\Pi^j`$ integrals are Gaussian with field-independent coefficients, as in (3.24). By (1.208),
 
 ```math
 \left.
@@ -7666,7 +7969,7 @@ g_2W_\mu^aT^a+g_1YB_\mu
 
 Write $`\ell_L=(\nu_L,l_L)^T`$ and $`Q_L=(u_L,d_L)^T`$ in the index $`i`$. Then $`\overline{\ell_L}\gamma^\mu T^+\ell_L=\overline{\nu_L}\gamma^\mu l_L`$ and $`\overline{Q_L}\gamma^\mu T^+Q_L=\overline{u_L}\gamma^\mu d_L`$, while $`T^\pm=T^3=0`$ on $`E_R`$, $`u_R`$, $`d_R`$. 
 
-Since $`\bar\psi_1\gamma^\mu\psi_2=\overline{P_L\psi_1}\gamma^\mu P_L\psi_2+\overline{P_R\psi_1}\gamma^\mu P_R\psi_2`$ by (1.184), the $`A_\mu^{\mathrm{em}}`$ terms combine into the Dirac fields $`l:=l_L+E_R`$, $`u:=u_L+u_R`$ and $`d:=d_L+d_R`$. 
+Since $`\bar\psi_1\gamma^\mu\psi_2=\overline{P_L\psi_1}\gamma^\mu P_L\psi_2+\overline{P_R\psi_1}\gamma^\mu P_R\psi_2`$ by (1.203), the $`A_\mu^{\mathrm{em}}`$ terms combine into the Dirac fields $`l:=l_L+E_R`$, $`u:=u_L+u_R`$ and $`d:=d_L+d_R`$. 
 
 Substituting (5.88) into (5.87), the lepton terms are
 
@@ -7788,7 +8091,7 @@ g(x):=e^{i\theta^a(x)T^a}\in SU(3).
 \tag{5.96}
 ```
 
-This is the internal transformation (1.77) with $`g`$ now depending on $`x`$. The quark fields transform as
+This is the internal transformation (1.87) with $`g`$ now depending on $`x`$. The quark fields transform as
 
 ```math
 \left.
