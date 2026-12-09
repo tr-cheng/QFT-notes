@@ -1010,63 +1010,77 @@ Since $`\eta`$ is arbitrary, the solutions are the paths $`\bar C`$ with
 <a id="lagrangian-symmetry"></a>
 #### Symmetry Transformations and Noether's Theorem
 
+A general transformation is a map on paths, $`C\mapsto C'`$, where $`C'(t')`$ may depend on the entire path $`C`$. Here we restrict to pointwise transformations of the form (1.8)–(1.9). Within this class, the correspondence between $`\Phi=(\phi,\theta)`$ and the induced map $`C\mapsto C'`$ is one-to-one: since $`\dot\theta>0`$, the domains $`[\theta(t_0),\theta(t_f)]`$ of the transformed paths determine $`\theta`$, and evaluating on the constant path $`C_q(t)=q`$ recovers $`\phi(q,t)=C_q'\bigl(\theta(t)\bigr)`$.
 
 **Transformations**
 
-- **Transformation**: a map on paths that applies the same diffeomorphism of $`\mathrm{Conf}`$ to $`C(t)`$ at each time $`t`$,
+- **Transformation**: a smooth map $`\Phi=(\phi,\theta)`$,
 
 ```math
 \left.
 \begin{aligned}
-\Phi:\{\text{paths}\}&\to\{\text{paths}\},\\
-C&\mapsto C'=\Phi(C).
+\Phi:\mathrm{Conf}\times\mathbb R&\to\mathrm{Conf}\times\mathbb R,\\
+(q,t)&\mapsto\bigl(\phi(q,t),\,\theta(t)\bigr),
 \end{aligned}
 \right.
 \tag{1.8}
 ```
 
-For a general map on paths, $`\Phi(C)(t)`$ may depend on the entire path $`C`$. Here we consider only pointwise transformations for which a single diffeomorphism $`\phi:\mathrm{Conf}\to\mathrm{Conf}`$ gives $`\Phi(C)(t)=\phi(C(t))`$ for every path $`C`$ and every time $`t`$. Within this class, the correspondence is one-to-one because evaluating $`\Phi`$ on the constant path $`C_q(t)=q`$ recovers $`\phi(q)=\Phi(C_q)(t)`$.
+where $`\theta:\mathbb R\to\mathbb R`$ is a diffeomorphism with $`\dot\theta(t)>0`$ for all $`t\in\mathbb R`$, $`q\mapsto\phi(q,t)`$ is a diffeomorphism $`\mathrm{Conf}\to\mathrm{Conf}`$ for every $`t\in\mathbb R`$, and $`\phi_a(q,t)`$ denotes the $`a`$-th coordinate of $`\phi(q,t)`$.
 
-In coordinates, $`C'_a(t)=\phi_a(C(t))`$, so the velocities transform as
+- **Action on paths**: a path $`C:[t_0,t_f]\to\mathrm{Conf}`$ is mapped to the path
 
 ```math
 \left.
-\dot C'_a(t)=\sum_{b=1}^n\frac{\partial\phi_a}{\partial q_b}\bigl(C(t)\bigr)\,\dot C_b(t).
+\begin{aligned}
+C':\bigl[\theta(t_0),\theta(t_f)\bigr]&\to\mathrm{Conf},\\
+t'&\mapsto\phi\bigl(C(\theta^{-1}(t')),\,\theta^{-1}(t')\bigr),
+\end{aligned}
 \right.
 \tag{1.9}
 ```
 
+with velocity $`\dot C'(t'):=dC'/dt'`$. Equivalently, $`C'\bigl(\theta(t)\bigr)=\phi\bigl(C(t),t\bigr)`$ for $`t\in[t_0,t_f]`$, with $`\dot C'_a\bigl(\theta(t)\bigr)=\frac{1}{\dot\theta(t)}\bigl(\sum_{b=1}^n\frac{\partial\phi_a}{\partial q_b}\bigl(C(t),t\bigr)\,\dot C_b(t)+\frac{\partial\phi_a}{\partial t}\bigl(C(t),t\bigr)\bigr)`$.
+
 **Symmetry Transformations**
 
-- **Symmetry transformation**: an  transformation $`\Phi`$ under which the action of every path is invariant,
+- **Symmetry transformation**: a transformation $`\Phi=(\phi,\theta)`$ for which there exists a smooth function $`F:\mathrm{Conf}\times\mathbb R\to\mathbb R`$ such that
 
 ```math
 \left.
-S[\Phi(C)]=S[C]\quad\text{for every path }C.
+S[C']=S[C]+F\bigl(C(t_f),t_f\bigr)-F\bigl(C(t_0),t_0\bigr)\quad\text{for every path }C,
 \right.
 \tag{1.10}
 ```
 
-Substituting the transformed path into the action gives
+with $`C'`$ given by (1.9).
+
+Write $`\frac{\partial\phi}{\partial q}(q,t)`$ for the Jacobian matrix with entries $`\frac{\partial\phi_a}{\partial q_b}(q,t)`$, so that $`\dot C'\bigl(\theta(t)\bigr)=\frac{1}{\dot\theta(t)}\bigl(\frac{\partial\phi}{\partial q}\bigl(C(t),t\bigr)\,\dot C(t)+\frac{\partial\phi}{\partial t}\bigl(C(t),t\bigr)\bigr)`$. Substituting (1.9) into (1.3) and changing variable $`t'=\theta(t)`$,
 
 ```math
 \left.
-S[\Phi(C)]=\int_{t_0}^{t_f}dt\,L\bigl(C'(t),\dot C'(t),t\bigr).
+\begin{aligned}
+S[C']
+&=\int_{\theta(t_0)}^{\theta(t_f)}dt'\,L\bigl(C'(t'),\dot C'(t'),t'\bigr)\\
+&=\int_{t_0}^{t_f}dt\,\dot\theta(t)\,L\biggl(\phi\bigl(C(t),t\bigr),\ \frac{1}{\dot\theta(t)}\Bigl(\frac{\partial\phi}{\partial q}\bigl(C(t),t\bigr)\,\dot C(t)+\frac{\partial\phi}{\partial t}\bigl(C(t),t\bigr)\Bigr),\ \theta(t)\biggr),
+\end{aligned}
 \right.
 \tag{1.11}
 ```
 
-Using the velocity transformation (1.9), we can write the symmetry condition (1.10) as
+while $`F\bigl(C(t_f),t_f\bigr)-F\bigl(C(t_0),t_0\bigr)=\int_{t_0}^{t_f}dt\,\bigl(\sum_{a=1}^n\frac{\partial F}{\partial q_a}\bigl(C(t),t\bigr)\,\dot C_a(t)+\frac{\partial F}{\partial t}\bigl(C(t),t\bigr)\bigr)`$. 
+
+Hence $`\Phi=(\phi,\theta)`$ is a symmetry transformation with boundary function $`F`$ if and only if
 
 ```math
 \left.
-L\!\left(\phi(x),\frac{\partial\phi}{\partial q}(x)\,y,t\right)=L(x,y,t)
-\qquad\text{for all }(x,y,t)\in\mathrm{Conf}\times\mathbb R^n\times\mathbb R.
+\dot\theta(t)\,L\biggl(\phi(x,t),\ \frac{1}{\dot\theta(t)}\Bigl(\frac{\partial\phi}{\partial q}(x,t)\,y+\frac{\partial\phi}{\partial t}(x,t)\Bigr),\ \theta(t)\biggr)
+=L(x,y,t)+\frac{d}{dt}F(x,t)
 \right.
 \tag{1.12}
 ```
 
-Thus invariance of the action under $`\Phi`$ for every path on every time interval is equivalent to pointwise invariance of the Lagrangian under $`\phi`$.
+for all $`(x,y,t)\in\mathrm{Conf}\times\mathbb R^n\times\mathbb R`$, where $`\frac{d}{dt}F(x,t):=\sum_{a=1}^n\frac{\partial F}{\partial q_a}(x,t)\,y_a+\frac{\partial F}{\partial t}(x,t)`$.
 
 **Conserved Quantities**
 
@@ -1086,109 +1100,125 @@ such that $`\mathcal Q\bigl(\bar C(t),\dot{\bar C}(t),t\bigr)`$ is independent o
 
 **Noether's Theorem**
 
-**[Theorem]**
-Suppose a Lie group $`G`$ acts smoothly on paths by internal transformations that preserve the action $`S`$. For each one-parameter subgroup of $`G`$ with infinitesimal generator $`X`$ on $`\mathrm{Conf}`$, the quantity $`\mathcal Q(x,y,t)=\sum_{a=1}^n\frac{\partial L}{\partial y_a}(x,y,t)\,X_a(x)`$ is constant along every solution of the Euler–Lagrange equations.
+Let $`\Phi_\lambda=(\phi_\lambda,\theta_\lambda)`$, $`\lambda\in\mathbb R`$, be a one-parameter subgroup of symmetry transformations with boundary functions $`F_\lambda`$:
 
+- $`\Phi_\lambda\circ\Phi_\mu=\Phi_{\lambda+\mu}`$ for all $`\lambda,\mu\in\mathbb R`$; in particular $`\Phi_0=\mathrm{id}`$, i.e. $`\phi_0(q,t)=q`$ and $`\theta_0(t)=t`$;
+- $`(\lambda,q,t)\mapsto\Phi_\lambda(q,t)`$ and $`(\lambda,q,t)\mapsto F_\lambda(q,t)`$ are smooth.
 
-**[Proof]**
-
-Fix a one-parameter subgroup $`g(\lambda)`$ of $`G`$. Its action on $`\mathrm{Conf}`$ sends $`x`$ to $`x'=\phi_\lambda(x)`$ and induces the path transformation $`\Phi_\lambda : C\mapsto\phi_\lambda\circ C`$. 
-
-
-
-
-
-At $`\lambda=0`$, $`\phi_0=\mathrm{id}`$, and the generator has components
-
-```math
-\left.
-\left.\frac{\partial(\phi_\lambda)_a(x)}{\partial\lambda}\right|_{\lambda=0}
-=:X_a(x).
-\right.
-\tag{1.14}
-```
-
-
-By (1.12), the corresponding velocity variation is
-
-```math
-\left.
-\left.\frac{\partial y'_a}{\partial\lambda}\right|_{\lambda=0}
-=\sum_{b=1}^n\frac{\partial X_a}{\partial q_b}(x)\,y_b.
-\right.
-\tag{1.15}
-```
-
-Near $`\lambda=0`$, the transformed position is $`x'=x+\lambda X(x)+O(\lambda^2)`$, with components $`x'_a=x_a+\lambda X_a(x)+O(\lambda^2)`$ ;
-the transformed velocity has components $`y'_a=y_a+\lambda\sum_{b=1}^n\frac{\partial X_a}{\partial q_b}(x)\,y_b+O(\lambda^2)`$.
-
-Substituting the expansions for $`x'`$ and $`y'`$ into (1.12) gives
-
-```math
-\left.
-L\!\left(x+\lambda X(x)+O(\lambda^2),\,
-y+\lambda\frac{\partial X}{\partial q}(x)\,y+O(\lambda^2),\,t\right)
-=L(x,y,t).
-\right.
-\tag{1.16a}
-```
-
-Then the coefficient of $`\lambda`$ must vanish, giving
-
-```math
-\left.
-\sum_{a=1}^n\left[
-\frac{\partial L}{\partial x_a}(x,y,t)\,X_a(x)
-+\frac{\partial L}{\partial y_a}(x,y,t)
-\sum_{b=1}^n\frac{\partial X_a}{\partial q_b}(x)\,y_b
-\right]=0
-\right.
-\tag{1.16b}
-```
-
-for every $`(x,y,t)\in\mathrm{Conf}\times\mathbb R^n\times\mathbb R`$.
-
-Along a solution $`\bar C`$, the product rule and the Euler–Lagrange equations (1.7) give
+Define
 
 ```math
 \left.
 \begin{aligned}
-\frac{d}{dt}\mathcal Q\bigl(\bar C(t),\dot{\bar C}(t),t\bigr)
-&=\sum_{a=1}^n\biggl[
-\frac{d}{dt}\Bigl(\frac{\partial L}{\partial y_a}\Big|_{\bar C}\Bigr)X_a\bigl(\bar C(t)\bigr)
-+\frac{\partial L}{\partial y_a}\Big|_{\bar C}\frac{d}{dt}X_a\bigl(\bar C(t)\bigr)\biggr]\\
-&=\sum_{a=1}^n\biggl[
-\frac{\partial L}{\partial x_a}\Big|_{\bar C}\,X_a\bigl(\bar C(t)\bigr)
-+\frac{\partial L}{\partial y_a}\Big|_{\bar C}\sum_{b=1}^n\frac{\partial X_a}{\partial q_b}\bigl(\bar C(t)\bigr)\,\dot{\bar C}_b(t)\biggr]\\
-&=0,
+X:\mathrm{Conf}\times\mathbb R&\to\mathbb R^n,\\
+(q,t)&\mapsto\frac{\partial\phi_\lambda(q,t)}{\partial\lambda}\Big|_{\lambda=0},
+\end{aligned}
+\qquad
+\begin{aligned}
+\zeta:\mathbb R&\to\mathbb R,\\
+t&\mapsto\frac{\partial\theta_\lambda(t)}{\partial\lambda}\Big|_{\lambda=0},
+\end{aligned}
+\qquad
+\begin{aligned}
+K:\mathrm{Conf}\times\mathbb R&\to\mathbb R,\\
+(q,t)&\mapsto\frac{\partial F_\lambda(q,t)}{\partial\lambda}\Big|_{\lambda=0}.
+\end{aligned}
+\right.
+\tag{1.14}
+```
+
+$`(X,\zeta)`$ is the generator of the subgroup, with $`\Phi_\lambda`$ its flow:
+
+- $`\partial_\lambda\phi_\lambda(q,t)=X\bigl(\phi_\lambda(q,t),\,\theta_\lambda(t)\bigr)`$;
+- $`\partial_\lambda\theta_\lambda(t)=\zeta\bigl(\theta_\lambda(t)\bigr)`$.
+
+Then
+
+```math
+\left.
+\mathcal Q(x,y,t):=\sum_{a=1}^n\frac{\partial L}{\partial y_a}(x,y,t)\,X_a(x,t)
+-\zeta(t)\Bigl(\sum_{a=1}^n\frac{\partial L}{\partial y_a}(x,y,t)\,y_a-L(x,y,t)\Bigr)
+-K(x,t)
+\right.
+\tag{1.15}
+```
+
+is a conserved quantity.
+
+**Proof**
+
+Each $`(\phi_\lambda,\theta_\lambda)`$ satisfies (1.12) with $`F_\lambda`$. Differentiating (1.12) with respect to $`\lambda`$ at $`\lambda=0`$ gives, for all $`(x,y,t)`$,
+
+```math
+\left.
+\sum_{a=1}^n\biggl[\frac{\partial L}{\partial x_a}\,X_a
++\frac{\partial L}{\partial y_a}\Bigl(\sum_{b=1}^n\frac{\partial X_a}{\partial q_b}\,y_b+\frac{\partial X_a}{\partial t}\Bigr)\biggr]
+-\dot\zeta\Bigl(\sum_{a=1}^n\frac{\partial L}{\partial y_a}\,y_a-L\Bigr)
++\frac{\partial L}{\partial t}\,\zeta
+=\sum_{a=1}^n\frac{\partial K}{\partial q_a}\,y_a+\frac{\partial K}{\partial t},
+\right.
+\tag{1.16}
+```
+
+with $`L`$ and its partial derivatives evaluated at $`(x,y,t)`$, $`X,K`$ at $`(x,t)`$, and $`\zeta`$ at $`t`$. Let $`\bar C`$ be a solution and write $`L\big|_{\bar C}:=L\bigl(\bar C(t),\dot{\bar C}(t),t\bigr)`$, and likewise $`\frac{\partial L}{\partial t}\big|_{\bar C}`$. Evaluating (1.16) at $`\bigl(\bar C(t),\dot{\bar C}(t),t\bigr)`$, and applying the chain rule and (1.7) also to $`L\big|_{\bar C}`$,
+
+```math
+\left.
+\begin{aligned}
+\frac{d}{dt}\Bigl(\sum_{a=1}^n\frac{\partial L}{\partial y_a}\Big|_{\bar C}\,X_a\bigl(\bar C(t),t\bigr)-K\bigl(\bar C(t),t\bigr)\Bigr)
+&=\dot\zeta(t)\Bigl(\sum_{a=1}^n\frac{\partial L}{\partial y_a}\Big|_{\bar C}\,\dot{\bar C}_a(t)-L\big|_{\bar C}\Bigr)-\zeta(t)\,\frac{\partial L}{\partial t}\Big|_{\bar C},\\
+\frac{d}{dt}\Bigl(\sum_{a=1}^n\frac{\partial L}{\partial y_a}\Big|_{\bar C}\,\dot{\bar C}_a(t)-L\big|_{\bar C}\Bigr)
+&=-\frac{\partial L}{\partial t}\Big|_{\bar C}.
 \end{aligned}
 \right.
 \tag{1.17}
 ```
 
-where the last equality is (1.16b) evaluated at $`x=\bar C(t)`$ and $`y=\dot{\bar C}(t)`$. $`\square`$
+Substituting the second line into the first gives $`\frac{d}{dt}\mathcal Q\bigl(\bar C(t),\dot{\bar C}(t),t\bigr)=0`$. $`\square`$
 
-**Example. Spatial translations and momentum**
+**(1) Time Translation and Energy**
 
-If $`L`$ is independent of the Cartesian coordinate $`x_b`$, translations along $`\mathbf e_b`$ are a symmetry.
+Take $`\phi_\lambda(q,t)=q`$ and $`\theta_\lambda(t)=t+\lambda`$, so that $`X=0`$ and $`\zeta=1`$. If $`\partial L/\partial t=0`$, then (1.12) holds with $`F_\lambda=0`$ (hence $`K=0`$), and (1.15) gives $`\mathcal Q=-E`$, with the energy
 
 ```math
 \left.
-T_\lambda(q)=q+\lambda\mathbf e_b,\qquad
-T_\lambda\circ T_h=T_{\lambda+h},\qquad X_a=\delta_{ab}.
+E(x,y,t):=\sum_{a=1}^n\frac{\partial L}{\partial y_a}(x,y,t)\,y_a-L(x,y,t),
 \right.
 \tag{1.18}
 ```
 
+so $`E`$ is a conserved quantity. More generally, by the second line of (1.17), $`\frac{d}{dt}E\bigl(\bar C(t),\dot{\bar C}(t),t\bigr)=-\frac{\partial L}{\partial t}\big|_{\bar C}`$ along every solution $`\bar C`$.
+
+**(2) Translations and Momentum**
+
+Let $`\mathrm{Conf}=\mathbb R^n`$ and fix $`k\in\mathbb R^n`$. Take $`\phi_\lambda(q,t)=q+\lambda k`$ and $`\theta_\lambda(t)=t`$, so that $`X=k`$ and $`\zeta=0`$. If $`\sum_ak_a\,\partial L/\partial x_a=0`$, then (1.12) holds with $`F_\lambda=0`$ (hence $`K=0`$), and (1.15) gives the conserved quantity
+
 ```math
 \left.
-\mathcal Q=\sum_a\frac{\partial L}{\partial y_a}\delta_{ab}
-=\frac{\partial L}{\partial y_b}=p_b,\qquad
-\frac{dp_b}{dt}\Big|_{\bar C}=0.
+\mathcal Q(x,y,t)=\sum_{a=1}^nk_a\,\frac{\partial L}{\partial y_a}(x,y,t).
 \right.
 \tag{1.19}
 ```
 
+- For $`k`$ the $`b`$-th unit vector, the condition is $`\partial L/\partial x_b=0`$, and $`\partial L/\partial y_b`$ is conserved.
+- For $`N`$ particles in space, $`q=(\mathbf x_1,\ldots,\mathbf x_N)`$ with $`\mathbf x_A\in\mathbb R^3`$, and correspondingly $`y=(\mathbf y_1,\ldots,\mathbf y_N)`$, take $`k=(\mathbf e,\ldots,\mathbf e)`$ for a fixed $`\mathbf e\in\mathbb R^3`$. Then $`\phi_\lambda`$ translates every particle by $`\lambda\mathbf e`$, and the conserved quantity is $`\sum_{A=1}^N\mathbf e\cdot\frac{\partial L}{\partial\mathbf y_A}`$, the component of the total momentum along $`\mathbf e`$.
+
+**(3) Galilean Boosts**
+
+Let $`\mathrm{Conf}=\mathbb R^n`$, $`L(x,y,t)=\frac m2\sum_{a=1}^ny_a^2`$ ($`m>0`$), and fix $`k\in\mathbb R^n`$. Take $`\phi_\lambda(q,t)=q+\lambda t\,k`$ and $`\theta_\lambda(t)=t`$, so that $`X(q,t)=t\,k`$ and $`\zeta=0`$. Expanding the left side of (1.12) gives $`\frac m2\sum_{a=1}^n(y_a+\lambda k_a)^2=L(x,y,t)+m\lambda\sum_{a=1}^nk_a\,y_a+\frac m2\lambda^2\sum_{a=1}^nk_a^2`$, so (1.12) holds with $`F_\lambda`$ below, and (1.15) gives the conserved quantity $`\mathcal Q`$:
+
+```math
+\left.
+\begin{aligned}
+F_\lambda(q,t)&=m\lambda\sum_{a=1}^nk_a\,q_a+\frac m2\lambda^2t\sum_{a=1}^nk_a^2,\qquad
+K(q,t)=m\sum_{a=1}^nk_a\,q_a,\\
+\mathcal Q(x,y,t)&=m\sum_{a=1}^nk_a\,(t\,y_a-x_a).
+\end{aligned}
+\right.
+\tag{1.20}
+```
+
+Here $`F_\lambda\neq0`$, and $`\mathcal Q`$ depends explicitly on $`t`$. Along a solution $`\bar C`$, $`\sum_ak_a\,\dot{\bar C}_a`$ is constant by (2), and conservation of $`\mathcal Q`$ reads $`\sum_ak_a\,\bar C_a(t)=\sum_ak_a\,\bar C_a(0)+t\sum_ak_a\,\dot{\bar C}_a(0)`$.
 
 <br><br>
 
@@ -1215,7 +1245,7 @@ F:M&\to\mathbb R^N,\\
 z&\mapsto F(z).
 \end{aligned}
 \right.
-\tag{1.20}
+\tag{1.21}
 ```
 
 - **Solutions**: smooth curves $`C:I\to M`$, with $`I\subset\mathbb R`$ an open interval, such that
@@ -1224,7 +1254,7 @@ z&\mapsto F(z).
 \left.
 \dot C_A(t)=F_A\bigl(C(t)\bigr),\qquad A=1,\ldots,N.
 \right.
-\tag{1.21}
+\tag{1.22}
 ```
 
 **(1) Determinism**
@@ -1240,7 +1270,7 @@ Assume every maximal solution is defined on all of $`\mathbb R`$. The flow of $`
 z^{(0)}&\mapsto C(t),
 \end{aligned}
 \right.
-\tag{1.22}
+\tag{1.23}
 ```
 
 where $`C`$ is the solution with $`C(0)=z^{(0)}`$. It satisfies
@@ -1258,7 +1288,7 @@ For a region $`D\subset M`$, write $`\mathrm{vol}(D):=\int_Dd^Nz`$ and $`J_t:=\f
 \qquad
 \partial_t\det J_t=\Bigl(\sum_{A=1}^N\frac{\partial F_A}{\partial z_A}\circ\Phi_t\Bigr)\det J_t.
 \right.
-\tag{1.23}
+\tag{1.24}
 ```
 
 The volume of the image evolves according to
@@ -1269,7 +1299,7 @@ The volume of the image evolves according to
 =\frac{d}{dt}\int_Dd^Nz\,\det J_t
 =\int_{\Phi_t(D)}d^Nz\,\sum_{A=1}^N\frac{\partial F_A}{\partial z_A}.
 \right.
-\tag{1.24}
+\tag{1.25}
 ```
 
 Hence $`\mathrm{vol}(\Phi_t(D))`$ is constant for every $`D`$ if and only if $`\sum_A\partial F_A/\partial z_A=0`$.
@@ -1292,45 +1322,55 @@ Consider a system with $`n`$ degrees of freedom.
 ```math
 \left.
 \begin{aligned}
-f:M&\to\mathbb R,\\
-z&\mapsto f(z).
-\end{aligned}
-\right.
-\tag{1.25}
-```
-
-The canonical coordinates $`q_a,p_a:M\to\mathbb R`$ are themselves observables.
-
-- **Dynamical structure**:
-  - the Poisson bracket of two observables $`f,g:M\to\mathbb R`$, defined in canonical coordinates by
-
-    $`\displaystyle \{f,g\}_{\mathrm{PB}}:=\sum_{a=1}^{n}\left(\frac{\partial f}{\partial q_a}\frac{\partial g}{\partial p_a}-\frac{\partial f}{\partial p_a}\frac{\partial g}{\partial q_a}\right).`$
-
-  - the Hamiltonian, a smooth function
-
-```math
-\left.
-\begin{aligned}
-H:M&\to\mathbb R,\\
-z&\mapsto H(z),
+f:M\times\mathbb R&\to\mathbb R,\\
+(z,t)&\mapsto f(z,t).
 \end{aligned}
 \right.
 \tag{1.26}
 ```
 
-with no explicit time dependence.
+The canonical coordinates $`q_a,p_a`$ are observables with no explicit time dependence.
 
-- **Solutions**: smooth curves $`C:I\to M`$, with $`I\subset\mathbb R`$ an open interval, such that
+- **Dynamical structure**:
+  - The Poisson bracket of two observables $`f,g`$ at fixed $`t`$ is
 
 ```math
 \left.
-\frac{d}{dt}q_a\bigl(C(t)\bigr)=\frac{\partial H}{\partial p_a}\bigl(C(t)\bigr),\quad
-\frac{d}{dt}p_a\bigl(C(t)\bigr)=-\frac{\partial H}{\partial q_a}\bigl(C(t)\bigr)
-\qquad\Longleftrightarrow\qquad
-\frac{d}{dt}f\bigl(C(t)\bigr)=\{f,H\}_{\mathrm{PB}}\bigl(C(t)\bigr)\quad\text{for all }f.
+\{f,g\}_{\mathrm{PB}}:=\sum_{a=1}^n\left(
+\frac{\partial f}{\partial q_a}\frac{\partial g}{\partial p_a}
+-\frac{\partial f}{\partial p_a}\frac{\partial g}{\partial q_a}\right).
 \right.
 \tag{1.27}
 ```
+
+  - The Hamiltonian is a smooth function
+
+```math
+\left.
+\begin{aligned}
+H:M\times\mathbb R&\to\mathbb R,\\
+(z,t)&\mapsto H(z,t).
+\end{aligned}
+\right.
+\tag{1.28}
+```
+
+- **Solutions**: smooth curves $`C:I\to M`$, with $`I\subset\mathbb R`$ an open interval, satisfying Hamilton's equations,
+
+```math
+\left.
+\begin{gathered}
+\frac{d}{dt}q_a\bigl(C(t)\bigr)=\frac{\partial H}{\partial p_a}\bigl(C(t),t\bigr),\qquad
+\frac{d}{dt}p_a\bigl(C(t)\bigr)=-\frac{\partial H}{\partial q_a}\bigl(C(t),t\bigr),\\
+\Longleftrightarrow\qquad
+\frac{d}{dt}f\bigl(C(t),t\bigr)=\frac{\partial f}{\partial t}\bigl(C(t),t\bigr)
++\{f,H\}_{\mathrm{PB}}\bigl(C(t),t\bigr)\quad\text{for every observable }f.
+\end{gathered}
+\right.
+\tag{1.29}
+```
+
+The chain rule gives the second line, and taking $`f=q_a,p_a`$ recovers the first. The right-hand sides of (1.29) are smooth, so for every $`t_0\in\mathbb R`$ and $`z^{(0)}\in M`$ there is a unique maximal solution with $`C(t_0)=z^{(0)}`$. If $`H`$ has no explicit time dependence, (1.29) is (1.22) with $`N=2n`$ and $`F_A=\{z_A,H\}_{\mathrm{PB}}`$. Under the completeness assumption of (1.23), $`C(t)=\Phi_{t-t_0}(z^{(0)})`$.
 
 <br><br>
 
@@ -1339,182 +1379,402 @@ with no explicit time dependence.
 
 **Transformations**
 
-- **Transformation**: a diffeomorphism with no explicit time dependence,
+- **Transformation**: a pair $`(\phi_t,\sigma)`$ with $`\sigma\in\{+1,-1\}`$ and
 
 ```math
 \left.
 \begin{aligned}
-\phi:M&\to M,\\
-z&\mapsto\phi(z).
+\phi_t:M&\to M,\\
+z&\mapsto\phi_t(z).
 \end{aligned}
-\right.
-\tag{1.28}
-```
-
-The transformed canonical coordinates are
-
-```math
-\left.
-Q_a:=q_a\circ\phi,\quad P_a:=p_a\circ\phi.
-\right.
-\tag{1.29}
-```
-
-For any observable $`f:M\to\mathbb R`$, its value at the transformed state is
-
-```math
-\left.
-(f\circ\phi)(z)=f\bigl(\phi(z)\bigr)
-=f\bigl(Q_1(z),\ldots,Q_n(z),P_1(z),\ldots,P_n(z)\bigr).
 \right.
 \tag{1.30}
 ```
 
+Each $`\phi_t`$ is a diffeomorphism and $`(z,t)\mapsto\phi_t(z)`$ is smooth. The transformation has no explicit time dependence if $`\phi_t`$ is independent of $`t`$.
 
-**Symmetry Transformations**
-
-- **Symmetry transformation**: a transformation $`\phi`$ that preserves both the Poisson bracket and the Hamiltonian,
+- **Action on curves**: the image of $`C:I\to M`$ is
 
 ```math
 \left.
 \begin{aligned}
-&\text{(i)}\quad\{f\circ\phi,\,g\circ\phi\}_{\mathrm{PB}}=\{f,g\}_{\mathrm{PB}}\circ\phi\quad\text{for all }f,g,\\
-&\text{(ii)}\quad H\circ\phi=H.
+C':\sigma I&\to M,\\
+t&\mapsto C'(t):=\phi_t\bigl(C(\sigma t)\bigr),
 \end{aligned}
+\qquad \sigma I:=\{\sigma t\mid t\in I\}.
 \right.
 \tag{1.31}
 ```
 
-A transformation satisfying (i) is a canonical transformation. Replacing $`f,g`$ by $`f\circ\phi^{-1},g\circ\phi^{-1}`$ shows that (i) is equivalent to $`\{\phi_*f,\phi_*g\}_{\mathrm{PB}}=\phi_*\{f,g\}_{\mathrm{PB}}`$; (ii) is equivalent to $`\phi_*H=H`$, i.e. $`H(\phi(z))=H(z)`$ for all $`z\in M`$.
-
-Write $`z_A`$, $`A=1,\ldots,2n`$, for all phase-space coordinates and $`Z_A:=z_A\circ\phi`$. By the chain rule,
+The sign $`\sigma=+1`$ preserves the direction of time and $`\sigma=-1`$ reverses it. At each $`t`$ the transformed canonical coordinates are
 
 ```math
 \left.
-\begin{aligned}
-\{f\circ\phi,\,g\circ\phi\}_{\mathrm{PB}}
-&=\sum_{A,B}\Bigl(\frac{\partial f}{\partial z_A}\circ\phi\Bigr)\Bigl(\frac{\partial g}{\partial z_B}\circ\phi\Bigr)\{Z_A,Z_B\}_{\mathrm{PB}},\\
-\{f,g\}_{\mathrm{PB}}\circ\phi
-&=\sum_{A,B}\Bigl(\frac{\partial f}{\partial z_A}\circ\phi\Bigr)\Bigl(\frac{\partial g}{\partial z_B}\circ\phi\Bigr)\{z_A,z_B\}_{\mathrm{PB}}.
-\end{aligned}
+Q_a:=q_a\circ\phi_t,\qquad P_a:=p_a\circ\phi_t.
 \right.
 \tag{1.32}
 ```
 
-The brackets $`\{z_A,z_B\}_{\mathrm{PB}}`$ are constants, and $`f=z_A`$, $`g=z_B`$ pick out a single term, so (i) holds if and only if $`\{Z_A,Z_B\}_{\mathrm{PB}}=\{z_A,z_B\}_{\mathrm{PB}}`$. By (1.106), (i) is equivalent to
+For an observable $`f`$ write $`f\circ\phi_t`$ for composition in the state variable at fixed $`t`$. Its value at the transformed state is
 
 ```math
 \left.
-\{Q_a,Q_b\}_{\mathrm{PB}}=\{P_a,P_b\}_{\mathrm{PB}}=0,\qquad
-\{Q_a,P_b\}_{\mathrm{PB}}=\delta_{ab}.
+(f\circ\phi_t)(z,t)=f\bigl(\phi_t(z),t\bigr)
+=f\bigl(Q_1(z),\ldots,Q_n(z),P_1(z),\ldots,P_n(z),t\bigr),
 \right.
 \tag{1.33}
 ```
 
-A symmetry transformation maps solutions to solutions. Let $`C`$ be a solution and $`C':=\phi\circ C`$. Applying (1.27) to $`f\circ\phi`$, then (ii) and (i),
+where $`Q_a,P_a`$ on the right are taken at this $`t`$.
+
+- **Canonical and anticanonical transformations**: a transformation satisfying
 
 ```math
 \left.
-\begin{aligned}
-\frac{d}{dt}f\bigl(C'(t)\bigr)
-&=\{f\circ\phi,\,H\}_{\mathrm{PB}}\bigl(C(t)\bigr)\\
-&=\{f\circ\phi,\,H\circ\phi\}_{\mathrm{PB}}\bigl(C(t)\bigr)
-=\{f,H\}_{\mathrm{PB}}\bigl(C'(t)\bigr)
-\end{aligned}
+\text{(i)}\qquad
+\{f\circ\phi_t,\,g\circ\phi_t\}_{\mathrm{PB}}
+=\sigma\,\{f,g\}_{\mathrm{PB}}\circ\phi_t
 \right.
 \tag{1.34}
 ```
 
-for every $`f`$, so $`C'`$ is a solution by (1.27).
+for each $`t`$ and all time-independent $`f,g`$ is called canonical for $`\sigma=+1`$ and anticanonical for $`\sigma=-1`$.
 
-**Conserved Quantities**
-
-- **Conserved quantity**: an observable $`f`$ such that $`f\bigl(C(t)\bigr)`$ is independent of $`t`$ for every solution $`C`$.
-
-(1.27) is (1.21) with $`N=2n`$ and $`F_A=\{z_A,H\}_{\mathrm{PB}}`$. Since a solution passes through each point of $`M`$, (1.27) shows that $`f`$ is a conserved quantity if and only if
-
-```math
-\left.
-\{f,H\}_{\mathrm{PB}}=0.
-\right.
-\tag{1.35}
-```
-
-**Noether's Theorem**
-
-Let $`\phi_\lambda`$, $`\lambda\in\mathbb R`$, be a one-parameter subgroup of symmetry transformations:
-
-- $`\phi_\lambda\circ\phi_\mu=\phi_{\lambda+\mu}`$ for all $`\lambda,\mu\in\mathbb R`$; in particular $`\phi_0=\mathrm{id}`$;
-- $`(\lambda,z)\mapsto\phi_\lambda(z)`$ is smooth.
-
-Define the generator
+Write $`z_A`$, $`A=1,\ldots,2n`$, for all phase-space coordinates, $`Z_A:=z_A\circ\phi_t`$, and $`\omega_{AB}:=\{z_A,z_B\}_{\mathrm{PB}}`$. The matrix $`\omega`$ is constant, antisymmetric and invertible by (1.27). The chain rule gives
 
 ```math
 \left.
 \begin{aligned}
-X:M&\to\mathbb R^{2n},\\
-z&\mapsto\frac{\partial\phi_\lambda(z)}{\partial\lambda}\Big|_{\lambda=0},
+\{f\circ\phi_t,\,g\circ\phi_t\}_{\mathrm{PB}}
+&=\sum_{A,B}\Bigl(\frac{\partial f}{\partial z_A}\circ\phi_t\Bigr)
+\Bigl(\frac{\partial g}{\partial z_B}\circ\phi_t\Bigr)\{Z_A,Z_B\}_{\mathrm{PB}},\\
+\{f,g\}_{\mathrm{PB}}\circ\phi_t
+&=\sum_{A,B}\Bigl(\frac{\partial f}{\partial z_A}\circ\phi_t\Bigr)
+\Bigl(\frac{\partial g}{\partial z_B}\circ\phi_t\Bigr)\omega_{AB}.
+\end{aligned}
+\right.
+\tag{1.35}
+```
+
+Taking $`f=z_A`$, $`g=z_B`$ gives the necessary coordinate conditions. By (1.35) these also suffice,
+
+```math
+\left.
+\begin{aligned}
+\{Q_a,Q_b\}_{\mathrm{PB}}=\{P_a,P_b\}_{\mathrm{PB}}=0,\qquad
+\{Q_a,P_b\}_{\mathrm{PB}}=\sigma\delta_{ab}
+\quad\Longleftrightarrow\quad
+\{Z_A,Z_B\}_{\mathrm{PB}}=\sigma\omega_{AB}.
 \end{aligned}
 \right.
 \tag{1.36}
 ```
 
-so that $`\phi_\lambda`$ is the flow of $`X`$. If $`M`$ is simply connected, there is a smooth function $`G:M\to\mathbb R`$, unique up to an additive constant, with
-
-```math
-\left.
-X_A=\{z_A,G\}_{\mathrm{PB}},\qquad A=1,\ldots,2n,
-\right.
-\tag{1.37}
-```
-
-and
-
-```math
-\left.
-\{G,H\}_{\mathrm{PB}}=0,
-\right.
-\tag{1.38}
-```
-
-so $`G`$ is a conserved quantity.
-
-**Proof**
-
-Write $`\omega_{AB}:=\{z_A,z_B\}_{\mathrm{PB}}`$. By (1.105)–(1.106) it is constant and invertible, and $`\{f,g\}_{\mathrm{PB}}=\sum_{A,B}\omega_{AB}\frac{\partial f}{\partial z_A}\frac{\partial g}{\partial z_B}`$. Define $`Y`$ by $`X_A=\sum_B\omega_{AB}Y_B`$. Differentiate (i) with $`f=z_A`$, $`g=z_B`$, and (ii), with respect to $`\lambda`$ at $`\lambda=0`$:
+- **Compensating function**: for a transformation satisfying (i), let $`v`$ denote its drift. A compensating function is a smooth function $`K`$ satisfying
 
 ```math
 \left.
 \begin{aligned}
-0&=\{X_A,z_B\}_{\mathrm{PB}}+\{z_A,X_B\}_{\mathrm{PB}}
-=\sum_{C,D}\omega_{AC}\,\omega_{BD}\Bigl(\frac{\partial Y_D}{\partial z_C}-\frac{\partial Y_C}{\partial z_D}\Bigr),\\
-0&=\sum_A\frac{\partial H}{\partial z_A}\,X_A.
+K:M\times\mathbb R&\to\mathbb R,\\
+(z,t)&\mapsto K(z,t),
 \end{aligned}
+\qquad
+\begin{aligned}
+v_A(z,t)&:=\left(\frac{\partial(\phi_t)_A}{\partial t}\right)\bigl(\phi_t^{-1}(z)\bigr),\\
+v_A(z,t)&=\{z_A,K\}_{\mathrm{PB}}(z,t),\qquad A=1,\ldots,2n.
+\end{aligned}
+\right.
+\tag{1.37}
+```
+
+Two such functions have the same gradient in $`z`$. On connected $`M`$ they therefore differ by a function of $`t`$ alone. For a time-independent transformation $`v=0`$ and one can take $`K=0`$.
+
+If $`M`$ is simply connected, every transformation satisfying (i) has a compensating function. Fix $`t_0`$ and set $`\psi_s:=\phi_{t_0+s}\circ\phi_{t_0}^{-1}`$. Substitution of $`f\circ\phi_{t_0}^{-1},g\circ\phi_{t_0}^{-1}`$ in (i) gives the same sign $`\sigma`$ for the inverse, so $`\psi_s`$ has sign $`\sigma^2=1`$. Also $`\psi_0=\mathrm{id}`$ and $`\partial_s\psi_s|_{s=0}=v(\cdot,t_0)`$. Write $`v_A=\sum_B\omega_{AB}Y_B`$. Differentiation of $`\{(\psi_s)_A,(\psi_s)_B\}_{\mathrm{PB}}=\omega_{AB}`$ at $`s=0`$ gives
+
+```math
+\left.
+0=\{v_A,z_B\}_{\mathrm{PB}}+\{z_A,v_B\}_{\mathrm{PB}}
+=\sum_{C,D}\omega_{AC}\omega_{BD}
+\left(\frac{\partial Y_D}{\partial z_C}-\frac{\partial Y_C}{\partial z_D}\right).
+\right.
+\tag{1.38}
+```
+
+Since $`\omega`$ is invertible, $`\partial Y_D/\partial z_C=\partial Y_C/\partial z_D`$. On simply connected $`M`$, the integral $`\int_0^1\sum_B Y_B(\gamma(u),t_0)\dot\gamma_B(u)\,du`$ has the same value for every piecewise smooth path $`\gamma`$ from a fixed $`z_0`$ to $`z`$. Its value $`K(z,t_0)`$ has $`\partial K/\partial z_B=Y_B`$. Normalize $`K(z_0,t)=0`$ for all $`t`$. Near any endpoint the integral may be taken along a fixed path followed by a straight segment to $`z`$, so it is smooth in $`(z,t)`$. This proves (1.37). On a multiply connected $`M`$ a global $`K`$ can fail to exist.
+
+**Symmetry Transformations**
+
+- **Symmetry transformation**: a transformation satisfying (i) for which there exist a compensating function $`K`$ and a function $`c`$ of $`t`$ alone such that
+
+```math
+\left.
+\text{(ii)}\qquad
+H\bigl(\phi_t^{-1}(z),\sigma t\bigr)+K(z,t)=H(z,t)+c(t)
+\qquad\text{for all }(z,t)\in M\times\mathbb R.
 \right.
 \tag{1.39}
 ```
 
-Since $`\omega`$ is invertible, $`\partial Y_D/\partial z_C=\partial Y_C/\partial z_D`$. On a simply connected $`M`$ this gives $`Y_B=\partial G/\partial z_B`$ for a smooth $`G`$, unique up to a constant, i.e. (1.37). The second line of (1.39) is then $`\sum_A\frac{\partial H}{\partial z_A}\{z_A,G\}_{\mathrm{PB}}=\{H,G\}_{\mathrm{PB}}=0`$, which is (1.38). $`\square`$
+The freedom to add a function of $`t`$ to $`K`$ shifts $`c`$ by the same function. Thus (ii) is independent of this choice, and replacing $`K`$ by $`K-c`$ sets $`c=0`$.
 
-**(1) Time Evolution and Energy**
-
-Taking $`f=H`$ in (1.35), $`\{H,H\}_{\mathrm{PB}}=0`$, so $`H`$ is a conserved quantity. With $`G=H`$, (1.37) gives $`X_A=\{z_A,H\}_{\mathrm{PB}}=F_A`$, so the subgroup generated by $`H`$ is the time evolution $`\Phi_t`$ of (1.22).
-
-**(2) Translations and Momentum**
-
-Let $`M=\mathbb R^{2n}`$ and fix $`k\in\mathbb R^n`$. Take $`\phi_\lambda(q,p)=(q+\lambda k,\,p)`$. Then $`Q_a=q_a+\lambda k_a`$ and $`P_a=p_a`$ satisfy (1.33), and $`\phi_\lambda`$ is a symmetry transformation if and only if $`H(q+\lambda k,p)=H(q,p)`$ for all $`\lambda`$, i.e. $`\sum_ak_a\,\partial H/\partial q_a=0`$. Here $`X=(k,0)`$, and (1.37) holds with
+Let $`(\phi_t,\sigma)`$ satisfy (i), $`C`$ be a solution, and $`f`$ have no explicit time dependence. Write $`x=C(\sigma t)`$, $`z=C'(t)=\phi_t(x)`$ for this calculation. Differentiation of (1.31) gives
 
 ```math
 \left.
-G=\sum_{a=1}^nk_a\,p_a,
+\begin{aligned}
+\frac{d}{dt}f(C'(t))
+&=\sum_A\frac{\partial f}{\partial z_A}(z)v_A(z,t)
++\sigma\{f\circ\phi_t,H(\cdot,\sigma t)\}_{\mathrm{PB}}(x)\\
+&=\sum_A\frac{\partial f}{\partial z_A}(z)v_A(z,t)
++\{f,H(\phi_t^{-1}(\cdot),\sigma t)\}_{\mathrm{PB}}(z),
+\end{aligned}
 \right.
 \tag{1.40}
 ```
 
-which is therefore conserved.
+where the second line uses (i) and $`\sigma^2=1`$. If $`K`$ exists, (1.37) then gives
+
+```math
+\left.
+\frac{d}{dt}f(C'(t))
+=\bigl\{f,H(\phi_t^{-1}(\cdot),\sigma t)+K(\cdot,t)\bigr\}_{\mathrm{PB}}(C'(t)).
+\right.
+\tag{1.41}
+```
+
+Under (ii), taking $`f=z_A`$ gives Hamilton's equations for $`C'`$. Conversely, suppose every solution maps to a solution. For any $`(z,t)`$ there is a solution through $`\phi_t^{-1}(z)`$ at time $`\sigma t`$. Taking $`f=z_A`$ in (1.40) on this solution gives
+
+```math
+\left.
+v_A(z,t)=\bigl\{z_A,H(\cdot,t)-H(\phi_t^{-1}(\cdot),\sigma t)\bigr\}_{\mathrm{PB}}(z).
+\right.
+\tag{1.42}
+```
+
+The difference of the two Hamiltonians is itself a compensating function with $`c=0`$, on any $`M`$. In particular, on connected $`M`$ a transformation satisfying (i) maps every solution to a solution if and only if (ii) holds, with any compensating function and the corresponding $`c(t)`$.
+
+For a time-independent transformation take $`K=0`$. If $`\sigma=+1`$ and $`c=0`$, (ii) reduces to $`H\circ\phi=H`$ at fixed $`t`$. If $`\sigma=-1`$, it reads $`H(\phi^{-1}(z),-t)=H(z,t)+c(t)`$. Example (4) gives a time-dependent transformation with $`\sigma=+1`$.
+
+**Conserved Quantities**
+
+- **Conserved quantity**: an observable $`f`$ such that $`f(C(t),t)`$ is independent of $`t`$ for every solution $`C`$.
+
+By (1.29) and existence of a solution through each $`(z,t)`$, this is equivalent to
+
+```math
+\left.
+\frac{\partial f}{\partial t}+\{f,H\}_{\mathrm{PB}}=0.
+\right.
+\tag{1.43}
+```
+
+**Noether's Theorem**
+
+Let $`(\phi_{\lambda,t},+1)`$, $`\lambda\in\mathbb R`$, be a one-parameter subgroup of symmetry transformations. The sign is $`+1`$ throughout since $`\sigma_\lambda`$ is continuous and $`\sigma_0=+1`$. Assume that
+
+- $`\phi_{\lambda,t}\circ\phi_{\mu,t}=\phi_{\lambda+\mu,t}`$ and $`\phi_{0,t}=\mathrm{id}`$ for each $`t`$;
+- $`(\lambda,z,t)\mapsto\phi_{\lambda,t}(z)`$ is smooth, and the compensating functions $`K_\lambda`$ and shifts $`c_\lambda`$ in (ii) depend smoothly on $`\lambda`$.
+
+The generator is
+
+```math
+\left.
+\begin{aligned}
+X:M\times\mathbb R&\to\mathbb R^{2n},\\
+(z,t)&\mapsto X(z,t):=\left.\frac{\partial\phi_{\lambda,t}(z)}{\partial\lambda}\right|_{\lambda=0}.
+\end{aligned}
+\right.
+\tag{1.44}
+```
+
+For fixed $`t`$ the subgroup law gives $`\partial_\lambda\phi_{\lambda,t}=X(\cdot,t)\circ\phi_{\lambda,t}`$.
+
+If $`M`$ is simply connected, there is a smooth $`G:M\times\mathbb R\to\mathbb R`$, unique up to addition of a function of $`t`$, such that
+
+```math
+\left.
+X_A=\{z_A,G\}_{\mathrm{PB}},\qquad A=1,\ldots,2n.
+\right.
+\tag{1.45}
+```
+
+The function of $`t`$ may be chosen so that $`G`$ is conserved,
+
+```math
+\left.
+\frac{\partial G}{\partial t}+\{G,H\}_{\mathrm{PB}}=0.
+\right.
+\tag{1.46}
+```
+
+Together (1.45) and (1.46) determine $`G`$ up to an additive constant.
+
+**Proof**
+
+At fixed $`t`$, differentiate (i) at $`\lambda=0`$. The calculation (1.38) with $`X`$ in place of $`v`$ shows that $`Y=\omega^{-1}X`$ is a gradient. The same base-point normalization gives a smooth $`G(z,t)`$ satisfying (1.45). Its gradient in $`z`$ fixes it up to a function of $`t`$.
+
+Since $`\phi_{0,t}=\mathrm{id}`$, the derivatives of $`\phi_{\lambda,t}`$ and $`\phi_{\lambda,t}^{-1}`$ at $`\lambda=0`$ are $`X`$ and $`-X`$, respectively. The drift of $`\phi_{\lambda,t}`$ and its compensating function satisfy
+
+```math
+\left.
+\begin{aligned}
+v^{(\lambda)}_A(z,t)
+&=\left(\partial_t(\phi_{\lambda,t})_A\right)(\phi_{\lambda,t}^{-1}(z))
+=\lambda\,\partial_t X_A(z,t)+O(\lambda^2),\\
+\left\{z_A,\left.\partial_\lambda K_\lambda\right|_{\lambda=0}\right\}_{\mathrm{PB}}
+&=\partial_t X_A=\{z_A,\partial_t G\}_{\mathrm{PB}}.
+\end{aligned}
+\right.
+\tag{1.47}
+```
+
+Thus $`\left.\partial_\lambda K_\lambda\right|_{\lambda=0}-\partial_t G`$ depends only on $`t`$. Differentiating (ii) at $`\lambda=0`$ gives
+
+```math
+\left.
+-\sum_A\frac{\partial H}{\partial z_A}X_A
++\left.\partial_\lambda K_\lambda\right|_{\lambda=0}
+=\{G,H\}_{\mathrm{PB}}+\left.\partial_\lambda K_\lambda\right|_{\lambda=0}
+=\left.\partial_\lambda c_\lambda\right|_{\lambda=0}.
+\right.
+\tag{1.48}
+```
+
+Hence $`\partial_tG+\{G,H\}_{\mathrm{PB}}`$ depends only on $`t`$. Subtracting its time integral from $`G`$ gives (1.46) and leaves (1.45) intact. Two conserved choices differ by a function of $`t`$ with zero derivative. $`\square`$
+
+For a time-independent family take $`K_\lambda=0`$. If $`H`$ is also time independent and $`c_\lambda=0`$, the base-point normalized $`G`$ is time independent and (1.46) reduces to $`\{G,H\}_{\mathrm{PB}}=0`$. With nonzero $`c_\lambda`$ the conserved $`G`$ can depend explicitly on $`t`$.
+
+**Lemma** (Hamiltonian flows are canonical). Let $`G`$ be smooth on $`M\times\mathbb R`$. If at each fixed $`t`$ the flow $`\phi_{\lambda,t}`$ of $`X_A=\{z_A,G\}_{\mathrm{PB}}`$ exists for all $`\lambda`$, then $`(\phi_{\lambda,t},+1)`$ satisfies (i).
+
+**Proof**
+
+Set $`J_\lambda:=\partial\phi_{\lambda,t}/\partial z`$ and $`(\partial^2G)_{AB}:=\partial^2G/\partial z_A\partial z_B`$. At fixed $`t`$, differentiating the flow equation in $`z`$ gives
+
+```math
+\left.
+\begin{aligned}
+\partial_\lambda J_\lambda
+&=\omega\bigl(\partial^2G\circ\phi_{\lambda,t}\bigr)J_\lambda,\qquad J_0=I_{2n},\\
+\partial_\lambda(J_\lambda^T\omega^{-1}J_\lambda)
+&=J_\lambda^T\left[
+  \bigl(\omega(\partial^2G\circ\phi_{\lambda,t})\bigr)^T\omega^{-1}
+  +\omega^{-1}\omega(\partial^2G\circ\phi_{\lambda,t})\right]J_\lambda=0.
+\end{aligned}
+\right.
+\tag{1.49}
+```
+
+The Hessian is symmetric and $`\omega^T=-\omega`$, so $`J_\lambda^T\omega^{-1}J_\lambda=\omega^{-1}`$. Inverting gives $`J_\lambda\omega J_\lambda^T=\omega`$, which is (1.36) with $`\sigma=+1`$. Also $`\sum_A\partial X_A/\partial z_A=\sum_{A,B}\omega_{AB}(\partial^2G)_{AB}=0`$, so (1.25) gives preservation of phase-space volume. $`\square`$
+
+**Converse**. Let $`G`$ satisfy (1.46). If at each fixed $`t`$ the flow of $`X_A=\{z_A,G\}_{\mathrm{PB}}`$ exists for every $`\lambda`$, it forms a one-parameter subgroup of symmetry transformations $`(\phi_{\lambda,t},+1)`$ with generator $`X`$ and
+
+```math
+\left.
+K_\lambda(z,t)=H(z,t)-H(\phi_{\lambda,t}^{-1}(z),t),\qquad c_\lambda(t)=0.
+\right.
+\tag{1.50}
+```
+
+This implication holds without a simple-connectivity assumption.
+
+**Proof**
+
+The lemma gives (i). Let $`C`$ be a solution, put $`C_\lambda(t):=\phi_{\lambda,t}(C(t))`$ and write $`X^H_A:=\{z_A,H\}_{\mathrm{PB}}`$. Define $`D_\lambda(t):=\partial_t C_\lambda(t)-X^H(C_\lambda(t),t)`$. Differentiating $`\partial_\lambda C_\lambda=X(C_\lambda,t)`$ gives
+
+```math
+\left.
+\partial_\lambda D_{\lambda,A}=\sum_B\frac{\partial X_A}{\partial z_B}D_{\lambda,B}
++\left[\frac{\partial X_A}{\partial t}
++\sum_B\left(X^H_B\frac{\partial X_A}{\partial z_B}
+-X_B\frac{\partial X^H_A}{\partial z_B}\right)\right],
+\right.
+\tag{1.51}
+```
+
+where the fields and their derivatives are evaluated at $`(C_\lambda(t),t)`$. Write $`\partial_B:=\partial/\partial z_B`$. Since $`\omega`$ is constant, $`\omega_{BD}=-\omega_{DB}`$ and the partial derivatives in $`z`$ commute,
+
+```math
+\left.
+\begin{aligned}
+\sum_B\left(X^H_B\,\partial_B X_A-X_B\,\partial_B X^H_A\right)
+&=\sum_{B,C,D}\omega_{AC}\omega_{BD}
+\left[(\partial_D H)\,\partial_B\partial_C G-(\partial_D G)\,\partial_B\partial_C H\right]\\
+&=\sum_C\omega_{AC}\partial_C
+\left(\sum_{B,D}\omega_{BD}(\partial_B G)(\partial_D H)\right)
+=\{z_A,\{G,H\}_{\mathrm{PB}}\}_{\mathrm{PB}}.
+\end{aligned}
+\right.
+\tag{1.52}
+```
+
+The square bracket in (1.51) is therefore $`\{z_A,\partial_tG+\{G,H\}_{\mathrm{PB}}\}_{\mathrm{PB}}=0`$. At each $`t`$, (1.51) is a homogeneous linear equation in $`\lambda`$ with $`D_0(t)=0`$, hence $`D_\lambda(t)=0`$. Each $`C_\lambda`$ solves Hamilton's equations, and (1.42) gives (ii) with (1.50). The subgroup law and generator follow from the flow equation. $`\square`$
+
+**(1) Time Evolution and Energy**
+
+If $`H`$ has no explicit time dependence, then $`G=H`$ satisfies (1.46), and $`X_A=\{z_A,H\}_{\mathrm{PB}}=F_A`$. If its flow is complete as in (1.23), it is $`\Phi_\lambda`$, independent of $`t`$, and the lemma and the converse give a symmetry transformation for every $`\lambda`$. For general $`H`$, (1.29) gives
+
+```math
+\left.
+\frac{d}{dt}H(C(t),t)=\frac{\partial H}{\partial t}(C(t),t).
+\right.
+\tag{1.53}
+```
+
+**(2) Translations and Momentum**
+
+Let $`M=\mathbb R^{2n}`$ and fix $`k\in\mathbb R^n`$. The time-independent translation $`\phi_\lambda(q,p)=(q+\lambda k,p)`$ satisfies (1.36) with $`\sigma=+1`$, and we take $`K_\lambda=0`$. If $`\sum_ak_a\,\partial H/\partial q_a=0`$ everywhere, then $`H(q-\lambda k,p,t)=H(q,p,t)`$ for all $`\lambda`$, so (ii) holds with $`c_\lambda=0`$. The generator is $`X=(k,0)`$ and the conserved quantity is
+
+```math
+\left.
+G=\sum_{a=1}^nk_a\,p_a.
+\right.
+\tag{1.54}
+```
 
 - For $`k`$ the $`b`$-th unit vector, the condition is $`\partial H/\partial q_b=0`$, and $`p_b`$ is conserved. For example, for $`H=\sum_ap_a^2/2m`$ every $`p_a`$ is conserved.
 - For $`N`$ particles, $`q=(\mathbf x_1,\ldots,\mathbf x_N)`$ and $`p=(\mathbf p_1,\ldots,\mathbf p_N)`$, take $`k=(\mathbf e,\ldots,\mathbf e)`$. The conserved quantity is then $`\sum_{A=1}^N\mathbf e\cdot\mathbf p_A`$, the component of the total momentum along $`\mathbf e`$.
+
+**(3) Time Reversal**
+
+Let $`M=\mathbb R^{2n}`$. Take $`\phi_T(q,p):=(q,-p)`$, where the fixed label $`T`$ stands for time reversal. The transformation is time independent with $`\sigma=-1`$. Its coordinate brackets satisfy (1.36), with $`\{Q_a,P_b\}_{\mathrm{PB}}=-\delta_{ab}`$, so it is anticanonical. Taking $`K=0`$, (ii) reads
+
+```math
+\left.
+H(q,-p,-t)=H(q,p,t)+c(t).
+\right.
+\tag{1.55}
+```
+
+If $`H`$ is time independent, the difference in (1.55) is constant. Applying $`\phi_T`$ twice gives $`2c=0`$. If $`H(q,-p)=H(q,p)`$, as for $`H=\sum_ap_a^2/2m+V(q)`$, then time reversal maps each solution to $`C'(t)=\phi_T(C(-t))`$.
+
+**(4) Galilean Boosts**
+
+Let $`M=\mathbb R^{2n}`$, $`H=\sum_ap_a^2/2m`$ with $`m>0`$, and fix $`k\in\mathbb R^n`$. Take $`\phi_{\lambda,t}(q,p):=(q+\lambda t\,k,p+m\lambda k)`$ and $`\sigma=+1`$. At fixed $`t`$ this translation satisfies (1.36). Its drift and the two sides of (ii) are related by
+
+```math
+\left.
+\begin{aligned}
+v&=(\lambda k,0),\qquad K_\lambda(q,p,t)=\lambda\sum_a k_a p_a,\\
+H(\phi_{\lambda,t}^{-1}(z))+K_\lambda(z,t)
+&=\sum_a\frac{(p_a-m\lambda k_a)^2}{2m}+\lambda\sum_a k_a p_a
+=H(z)+\frac{m}{2}\lambda^2\sum_a k_a^2 .
+\end{aligned}
+\right.
+\tag{1.56}
+```
+
+Thus (ii) holds with $`c_\lambda=\frac m2\lambda^2\sum_a k_a^2`$. The generator is $`X=(t\,k,m\,k)`$, with conserved quantity
+
+```math
+\left.
+G(q,p,t)=\sum_a k_a(t\,p_a-m\,q_a),\qquad
+\frac{\partial G}{\partial t}+\{G,H\}_{\mathrm{PB}}
+=\sum_a k_a p_a-\sum_a k_a p_a=0.
+\right.
+\tag{1.57}
+```
+
+With $`p_a=my_a`$, this $`G`$ agrees with $`\mathcal Q`$ in (1.20).
 
 <br><br>
 
@@ -1535,7 +1795,7 @@ D:SO(1,3)^+&\to GL(n,\mathbb C),\\
 \Lambda&\mapsto D(\Lambda),
 \end{aligned}
 \right.
-\tag{1.41}
+\tag{1.58}
 ```
 
 with $`D(\Lambda_1)D(\Lambda_2)=D(\Lambda_1\Lambda_2)`$ for all $`\Lambda_1,\Lambda_2\in SO(1,3)^+`$.
@@ -1548,7 +1808,7 @@ For $`X,Y\in\mathfrak o(1,3)`$,
 \left.
 \rho(X):=\frac{d}{dt}D(e^{tX})\Big|_{t=0}.
 \right.
-\tag{1.42}
+\tag{1.59}
 ```
 
 Exponentiating gives
@@ -1557,7 +1817,7 @@ Exponentiating gives
 \left.
 D(e^{X})=e^{\rho(X)}.
 \right.
-\tag{1.43}
+\tag{1.60}
 ```
 
 The differential preserves the Lie bracket,
@@ -1566,12 +1826,12 @@ The differential preserves the Lie bracket,
 \left.
 \rho([X,Y])=[\rho(X),\rho(Y)].
 \right.
-\tag{1.44}
+\tag{1.61}
 ```
 
-(1.42)–(1.44) hold with any Lie group $`G`$ and its Lie algebra $`\mathfrak g`$ in place of $`SO(1,3)^+`$ and $`\mathfrak o(1,3)`$: a representation $`D`$ of $`G`$ induces a representation $`\rho`$ of $`\mathfrak g`$, a linear map $`\rho:\mathfrak g\to M_n(\mathbb C)`$ satisfying (1.44). This defines a map $`D\mapsto\rho`$ from the representations of $`G`$ to the representations of $`\mathfrak g`$.
+(1.59)–(1.61) hold with any Lie group $`G`$ and its Lie algebra $`\mathfrak g`$ in place of $`SO(1,3)^+`$ and $`\mathfrak o(1,3)`$: a representation $`D`$ of $`G`$ induces a representation $`\rho`$ of $`\mathfrak g`$, a linear map $`\rho:\mathfrak g\to M_n(\mathbb C)`$ satisfying (1.61). This defines a map $`D\mapsto\rho`$ from the representations of $`G`$ to the representations of $`\mathfrak g`$.
 
-- If $`G`$ is connected, the map is injective: every element of $`G`$ is a finite product of exponentials $`e^X`$, $`X\in\mathfrak g`$, so by (1.43) $`D`$ is determined by $`\rho`$.
+- If $`G`$ is connected, the map is injective: every element of $`G`$ is a finite product of exponentials $`e^X`$, $`X\in\mathfrak g`$, so by (1.60) $`D`$ is determined by $`\rho`$.
 - If $`G`$ is simply connected, the map is bijective: every representation of $`\mathfrak g`$ is induced by exactly one representation of $`G`$.
 
 **Representations of $`\mathfrak o(1,3)`$**
@@ -1584,7 +1844,7 @@ By (0.37), $`J^i`$ and $`K^i`$ form a basis of $`\mathfrak o(1,3)`$, with commut
 [J^i,K^j]=\epsilon_{ijk}K^k,\qquad
 [K^i,K^j]=-\epsilon_{ijk}J^k.
 \right.
-\tag{1.45}
+\tag{1.62}
 ```
 
 Let $`\rho`$ be a representation of $`\mathfrak o(1,3)`$, and define
@@ -1596,10 +1856,10 @@ A^i&:=\frac i2\bigl(\rho(J^i)+i\rho(K^i)\bigr),\\
 B^i&:=\frac i2\bigl(\rho(J^i)-i\rho(K^i)\bigr).
 \end{aligned}
 \right.
-\tag{1.46}
+\tag{1.63}
 ```
 
-By (1.44) and (1.45),
+By (1.61) and (1.62),
 
 ```math
 \left.
@@ -1607,22 +1867,22 @@ By (1.44) and (1.45),
 [B^i,B^j]=i\epsilon_{ijk}B^k,\qquad
 [A^i,B^j]=0.
 \right.
-\tag{1.47}
+\tag{1.64}
 ```
 
-Conversely, (1.46) gives
+Conversely, (1.63) gives
 
 ```math
 \left.
 \rho(J^i)=-i\bigl(A^i+B^i\bigr),\qquad
 \rho(K^i)=B^i-A^i,
 \right.
-\tag{1.48}
+\tag{1.65}
 ```
 
-and for any matrices $`A^i`$, $`B^i`$ satisfying (1.47), (1.48) defines a representation $`\rho`$ of $`\mathfrak o(1,3)`$. 
+and for any matrices $`A^i`$, $`B^i`$ satisfying (1.64), (1.65) defines a representation $`\rho`$ of $`\mathfrak o(1,3)`$. 
 
-By (1.47), $`-iA^i`$ and $`-iB^i`$ are two commuting representations of $`\mathfrak o(3)\cong\mathfrak{su}(2)`$, the Lie algebra spanned by the $`J^i`$ with the first relation in (1.45). A representation of $`\mathfrak o(1,3)`$ is therefore the same as two commuting representations of $`\mathfrak{su}(2)`$ on the same space.
+By (1.64), $`-iA^i`$ and $`-iB^i`$ are two commuting representations of $`\mathfrak o(3)\cong\mathfrak{su}(2)`$, the Lie algebra spanned by the $`J^i`$ with the first relation in (1.62). A representation of $`\mathfrak o(1,3)`$ is therefore the same as two commuting representations of $`\mathfrak{su}(2)`$ on the same space.
 
 The irreducible representations of $`\mathfrak{su}(2)`$ are $`V_j`$, $`j=0,\tfrac12,1,\ldots`$, with $`\dim V_j=2j+1`$ and basis $`|j,m\rangle`$, $`m=-j,\ldots,j`$. Let $`-iS^i_{(j)}`$ be the representation on $`V_j`$, so that $`S^3_{(j)}|j,m\rangle=m|j,m\rangle`$. Up to a change of basis, every finite-dimensional irreducible representation of $`\mathfrak o(1,3)`$ is $`V_{j_1}\otimes V_{j_2}`$ with
 
@@ -1631,37 +1891,37 @@ The irreducible representations of $`\mathfrak{su}(2)`$ are $`V_j`$, $`j=0,\tfra
 A^i=S^i_{(j_1)}\otimes I_{2j_2+1},\qquad
 B^i=I_{2j_1+1}\otimes S^i_{(j_2)},
 \right.
-\tag{1.49}
+\tag{1.66}
 ```
 
-and every finite-dimensional representation is a direct sum of these. For $`X=\sum_i\theta^iJ^i+\sum_ib^iK^i`$ as in (0.37), (1.48) gives $`\rho(X)=-\sum_i(b^i+i\theta^i)A^i+\sum_i(b^i-i\theta^i)B^i`$, where the two sums commute, so by (1.49)
+and every finite-dimensional representation is a direct sum of these. For $`X=\sum_i\theta^iJ^i+\sum_ib^iK^i`$ as in (0.37), (1.65) gives $`\rho(X)=-\sum_i(b^i+i\theta^i)A^i+\sum_i(b^i-i\theta^i)B^i`$, where the two sums commute, so by (1.66)
 
 ```math
 \left.
 e^{\rho(X)}=e^{-\sum_i(b^i+i\theta^i)S^i_{(j_1)}}\otimes e^{\sum_i(b^i-i\theta^i)S^i_{(j_2)}}.
 \right.
-\tag{1.50}
+\tag{1.67}
 ```
 
-The irreducible representation (1.49) is denoted
+The irreducible representation (1.66) is denoted
 
 ```math
 \left.
 (j_1,j_2),\qquad j_1,j_2\in\{0,\tfrac12,1,\tfrac32,\ldots\},\qquad\dim=(2j_1+1)(2j_2+1).
 \right.
-\tag{1.51}
+\tag{1.68}
 ```
 
 **Rotation by $`2\pi`$**
 
-By (1.48), $`\rho(J^3)=-i(A^3+B^3)`$, so on $`(j_1,j_2)`$
+By (1.65), $`\rho(J^3)=-i(A^3+B^3)`$, so on $`(j_1,j_2)`$
 
 ```math
 \left.
 e^{2\pi J^3}=I_4,\qquad
 e^{2\pi\rho(J^3)}=e^{-2\pi i(A^3+B^3)}=(-1)^{2(j_1+j_2)}I_n.
 \right.
-\tag{1.52}
+\tag{1.69}
 ```
 
 So $`D(e^X):=e^{\rho(X)}`$ is a representation of $`SO(1,3)^+`$ only for integer $`j_1+j_2`$. For half-integer $`j_1+j_2`$ it is defined only up to sign; for the Dirac field, $`\Lambda_{\frac12}=-I_4`$ at $`\theta^3=2\pi`$.
@@ -1675,7 +1935,7 @@ So $`D(e^X):=e^{\rho(X)}`$ is a representation of $`SO(1,3)^+`$ only for integer
 D(\Lambda_1)D(\Lambda_2)=c(\Lambda_1,\Lambda_2)\,D(\Lambda_1\Lambda_2),\qquad
 c(\Lambda_1,\Lambda_2)\in\mathbb C\setminus\{0\}.
 \right.
-\tag{1.53}
+\tag{1.70}
 ```
 
 On $`(j_1,j_2)`$ with half-integer $`j_1+j_2`$, choose for each $`\Lambda`$ one $`X`$ with $`e^X=\Lambda`$ and let $`D(\Lambda):=e^{\rho(X)}`$. Then
@@ -1684,19 +1944,19 @@ On $`(j_1,j_2)`$ with half-integer $`j_1+j_2`$, choose for each $`\Lambda`$ one 
 \left.
 D(\Lambda_1)D(\Lambda_2)=\pm D(\Lambda_1\Lambda_2),
 \right.
-\tag{1.54}
+\tag{1.71}
 ```
 
-as shown after (1.61), so $`D`$ is a projective representation of $`SO(1,3)^+`$. No rescaling $`D(\Lambda)\to c(\Lambda)D(\Lambda)`$ with $`c(\Lambda)\in\mathbb C\setminus\{0\}`$ makes it a representation: $`e^{\pi J^1}`$ and $`e^{\pi J^2}`$ commute, while their images $`\pm e^{\pi\rho(J^1)}`$ and $`\pm e^{\pi\rho(J^2)}`$ anticommute,
+as shown after (1.78), so $`D`$ is a projective representation of $`SO(1,3)^+`$. No rescaling $`D(\Lambda)\to c(\Lambda)D(\Lambda)`$ with $`c(\Lambda)\in\mathbb C\setminus\{0\}`$ makes it a representation: $`e^{\pi J^1}`$ and $`e^{\pi J^2}`$ commute, while their images $`\pm e^{\pi\rho(J^1)}`$ and $`\pm e^{\pi\rho(J^2)}`$ anticommute,
 
 ```math
 \left.
 e^{\pi\rho(J^1)}e^{\pi\rho(J^2)}=-\,e^{\pi\rho(J^2)}e^{\pi\rho(J^1)},
 \right.
-\tag{1.55}
+\tag{1.72}
 ```
 
-which follows from $`e^{\pi J^1}J^2e^{-\pi J^1}=-J^2`$, (1.44), and (1.52) with $`J^3`$ replaced by $`J^2`$.
+which follows from $`e^{\pi J^1}J^2e^{-\pi J^1}=-J^2`$, (1.61), and (1.69) with $`J^3`$ replaced by $`J^2`$.
 
 **The Group $`SL(2,\mathbb C)`$**
 
@@ -1704,7 +1964,7 @@ which follows from $`e^{\pi J^1}J^2e^{-\pi J^1}=-J^2`$, (1.44), and (1.52) with 
 \left.
 SL(2,\mathbb C):=\{g\in GL(2,\mathbb C)\mid\det g=1\}.
 \right.
-\tag{1.56}
+\tag{1.73}
 ```
 
 For $`x\in\mathbb R^4`$, the matrix $`x\cdot\sigma:=x_\mu\sigma^\mu=x^0I_2-\mathbf x\cdot\boldsymbol\sigma`$ is Hermitian with $`\det(x\cdot\sigma)=x_\mu x^\mu`$, and every Hermitian $`2\times2`$ matrix has this form. For $`g\in SL(2,\mathbb C)`$, the matrix $`g\,(x\cdot\sigma)\,g^\dagger`$ is Hermitian, linear in $`x`$, and has the same determinant, so
@@ -1713,7 +1973,7 @@ For $`x\in\mathbb R^4`$, the matrix $`x\cdot\sigma:=x_\mu\sigma^\mu=x^0I_2-\math
 \left.
 g\,(x\cdot\sigma)\,g^\dagger=:\bigl(\Lambda(g)x\bigr)\cdot\sigma
 \right.
-\tag{1.57}
+\tag{1.74}
 ```
 
 defines $`\Lambda(g)\in O(1,3)`$. It satisfies
@@ -1723,21 +1983,21 @@ defines $`\Lambda(g)\in O(1,3)`$. It satisfies
 \Lambda(g_1g_2)=\Lambda(g_1)\Lambda(g_2),\qquad
 \Lambda(g_1)=\Lambda(g_2)\iff g_1=\pm g_2;
 \right.
-\tag{1.58}
+\tag{1.75}
 ```
 
 the second relation holds because $`\Lambda(g)=I_4`$ requires $`gg^\dagger=I_2`$ and $`g\sigma^i=\sigma^ig`$, so $`g=\pm I_2`$.
 
-On $`(\tfrac12,0)`$, $`A^i=\sigma^i/2`$ and $`B^i=0`$, so by (1.48), for $`X=\sum_i\theta^iJ^i+\sum_ib^iK^i`$ as in (0.37), $`\rho(X)=-\tfrac12(\mathbf b+i\boldsymbol\theta)\cdot\boldsymbol\sigma`$. These are all the traceless matrices in $`M_2(\mathbb C)`$. By (0.10), $`\rho(X)\,(x\cdot\sigma)+(x\cdot\sigma)\,\rho(X)^\dagger=(Xx)\cdot\sigma`$, so
+On $`(\tfrac12,0)`$, $`A^i=\sigma^i/2`$ and $`B^i=0`$, so by (1.65), for $`X=\sum_i\theta^iJ^i+\sum_ib^iK^i`$ as in (0.37), $`\rho(X)=-\tfrac12(\mathbf b+i\boldsymbol\theta)\cdot\boldsymbol\sigma`$. These are all the traceless matrices in $`M_2(\mathbb C)`$. By (0.10), $`\rho(X)\,(x\cdot\sigma)+(x\cdot\sigma)\,\rho(X)^\dagger=(Xx)\cdot\sigma`$, so
 
 ```math
 \left.
 \Lambda\bigl(e^{-\frac12(\mathbf b+i\boldsymbol\theta)\cdot\boldsymbol\sigma}\bigr)=e^{X}.
 \right.
-\tag{1.59}
+\tag{1.76}
 ```
 
-Since $`SL(2,\mathbb C)`$ and $`SO(1,3)^+`$ are connected, $`g\mapsto\Lambda(g)`$ maps $`SL(2,\mathbb C)`$ onto $`SO(1,3)^+`$, and by (1.58) it is two-to-one.
+Since $`SL(2,\mathbb C)`$ and $`SO(1,3)^+`$ are connected, $`g\mapsto\Lambda(g)`$ maps $`SL(2,\mathbb C)`$ onto $`SO(1,3)^+`$, and by (1.75) it is two-to-one.
 
 $`SL(2,\mathbb C)`$ is simply connected, so every representation $`\rho`$ of $`\mathfrak o(1,3)`$ gives a representation $`D`$ of $`SL(2,\mathbb C)`$ with
 
@@ -1745,19 +2005,19 @@ $`SL(2,\mathbb C)`$ is simply connected, so every representation $`\rho`$ of $`\
 \left.
 D\bigl(e^{-\frac12(\mathbf b+i\boldsymbol\theta)\cdot\boldsymbol\sigma}\bigr)=e^{\rho(X)}.
 \right.
-\tag{1.60}
+\tag{1.77}
 ```
 
-On $`(\tfrac12,0)`$, $`D(g)=g`$. On $`(j_1,j_2)`$, since $`-I_2=e^{-i\pi\sigma^3}`$, (1.52) gives
+On $`(\tfrac12,0)`$, $`D(g)=g`$. On $`(j_1,j_2)`$, since $`-I_2=e^{-i\pi\sigma^3}`$, (1.69) gives
 
 ```math
 \left.
 D(-I_2)=(-1)^{2(j_1+j_2)}I_n.
 \right.
-\tag{1.61}
+\tag{1.78}
 ```
 
-For integer $`j_1+j_2`$, $`D(g)`$ depends only on $`\Lambda(g)`$, and $`D(\Lambda(g)):=D(g)`$ is a representation of $`SO(1,3)^+`$. For half-integer $`j_1+j_2`$, the $`D(\Lambda)`$ of (1.54) is $`D(g)`$ for one of the two $`g`$ with $`\Lambda(g)=\Lambda`$, and $`D(-g)=-D(g)`$, so $`D(\Lambda_1)D(\Lambda_2)=D(g_1g_2)=\pm D(\Lambda_1\Lambda_2)`$, which is (1.54).
+For integer $`j_1+j_2`$, $`D(g)`$ depends only on $`\Lambda(g)`$, and $`D(\Lambda(g)):=D(g)`$ is a representation of $`SO(1,3)^+`$. For half-integer $`j_1+j_2`$, the $`D(\Lambda)`$ of (1.71) is $`D(g)`$ for one of the two $`g`$ with $`\Lambda(g)=\Lambda`$, and $`D(-g)=-D(g)`$, so $`D(\Lambda_1)D(\Lambda_2)=D(g_1g_2)=\pm D(\Lambda_1\Lambda_2)`$, which is (1.71).
 
 <br><br>
 
@@ -1770,14 +2030,14 @@ For integer $`j_1+j_2`$, $`D(g)`$ depends only on $`\Lambda(g)`$, and $`D(\Lambd
 \left.
 \text{Field}:\text{Spacetime}\longrightarrow\text{Vector Space},
 \right.
-\tag{1.62}
+\tag{1.79}
 ```
 
 ```math
 \left.
 \Psi:\mathbb R^4\longrightarrow\mathbb R^n\ \text{or}\ \mathbb C^n
 \right.
-\tag{1.63}
+\tag{1.80}
 ```
 
 Additional regularity conditions, such as $`C^\infty`$ smoothness, may be imposed.
@@ -1788,7 +2048,7 @@ Let $`D`$ be an $`n`$-dimensional representation of $`SL(2,\mathbb C)`$. For $`g
 \left.
 \Psi\xrightarrow{\;(g,a)\;}U(g,a)\Psi,
 \right.
-\tag{1.64}
+\tag{1.81}
 ```
 
 where $`U`$ is an infinite-dimensional representation that can be constructed from the finite-dimensional representation $`D`$:
@@ -1803,12 +2063,12 @@ where $`U`$ is an infinite-dimensional representation that can be constructed fr
 \Psi_\beta(\Lambda^{-1}x-\Lambda^{-1}a).
 \end{aligned}
 \right.
-\tag{1.65}
+\tag{1.82}
 ```
 
 It satisfies $`U(g_1,a_1)U(g_2,a_2)=U(g_1g_2,\Lambda(g_1)a_2+a_1)`$.
 
-If $`D(-I_2)=I_n`$, then $`D(g)`$ and $`U(g,a)`$ depend on $`g`$ only through $`\Lambda`$; they are written $`D(\Lambda)`$ and $`U(\Lambda,a)`$, and $`U`$ is a representation of $`ISO(1,3)^+`$. In general, $`D(\Lambda)`$ and $`U(\Lambda,a)`$ stand for $`D(g)`$ and $`U(g,a)`$ with either of the two $`g`$ such that $`\Lambda(g)=\Lambda`$; by (1.61), they are defined up to sign on the components with half-integer $`j_1+j_2`$.
+If $`D(-I_2)=I_n`$, then $`D(g)`$ and $`U(g,a)`$ depend on $`g`$ only through $`\Lambda`$; they are written $`D(\Lambda)`$ and $`U(\Lambda,a)`$, and $`U`$ is a representation of $`ISO(1,3)^+`$. In general, $`D(\Lambda)`$ and $`U(\Lambda,a)`$ stand for $`D(g)`$ and $`U(g,a)`$ with either of the two $`g`$ such that $`\Lambda(g)=\Lambda`$; by (1.78), they are defined up to sign on the components with half-integer $`j_1+j_2`$.
 
 $`D`$ is recovered from $`U`$ through $`[U(g,0)\Psi](0)=D(g)\Psi(0)`$. Hence
 
@@ -1820,10 +2080,10 @@ $`D`$ is recovered from $`U`$ through $`[U(g,0)\Psi](0)=D(g)\Psi(0)`$. Hence
 &\quad\Longleftrightarrow\quad n\text{-dimensional representation }D(g)\text{ of }SL(2,\mathbb C).
 \end{aligned}
 \right.
-\tag{1.66}
+\tag{1.83}
 ```
 
-By (1.51) and (1.60), $`D`$ is a direct sum of representations $`(j_1,j_2)`$.
+By (1.68) and (1.77), $`D`$ is a direct sum of representations $`(j_1,j_2)`$.
 
 <br><br>
 
@@ -1853,7 +2113,7 @@ There are two ways to interpret $`x`$:
 (\Psi_\alpha,\partial_\mu\Psi_\alpha)&\mapsto\mathcal L(\Psi_\alpha,\partial_\mu\Psi_\alpha),
 \end{aligned}
 \right.
-\tag{1.67}
+\tag{1.84}
 ```
 
 in which $`\partial_\mu\Psi_\alpha`$ are independent variables, with no explicit dependence on $`x`$.
@@ -1864,7 +2124,7 @@ in which $`\partial_\mu\Psi_\alpha`$ are independent variables, with no explicit
 \left.
 S[\Psi]:=\int_\Omega d^4x\,\mathcal L\bigl(\Psi_\alpha(x),\partial_\mu\Psi_\alpha(x)\bigr).
 \right.
-\tag{1.68}
+\tag{1.85}
 ```
 
 - **Solutions**: fields $`\Psi`$ at which $`S`$ is stationary under variations vanishing on $`\partial\Omega`$,
@@ -1873,7 +2133,7 @@ S[\Psi]:=\int_\Omega d^4x\,\mathcal L\bigl(\Psi_\alpha(x),\partial_\mu\Psi_\alph
 \left.
 \frac{d}{ds}S[\Psi+s\eta]\Big|_{s=0}=0,
 \right.
-\tag{1.69}
+\tag{1.86}
 ```
 
 for every smooth $`\eta`$ with $`\eta|_{\partial\Omega}=0`$ and every $`\Omega`$.
@@ -1893,14 +2153,14 @@ Further mathematical restrictions may be imposed as conventional choices rather 
 
 **Euler–Lagrange Equations**
 
-As in (1.6), integrating by parts in (1.69) and using $`\eta|_{\partial\Omega}=0`$, $`\Psi`$ is a solution if and only if
+As in (1.6), integrating by parts in (1.86) and using $`\eta|_{\partial\Omega}=0`$, $`\Psi`$ is a solution if and only if
 
 ```math
 \left.
 \partial_\mu\frac{\partial\mathcal L}{\partial(\partial_\mu\Psi_\alpha)}
 -\frac{\partial\mathcal L}{\partial\Psi_\alpha}=0.
 \right.
-\tag{1.70}
+\tag{1.87}
 ```
 
 **Hamiltonian Formulation**
@@ -1911,7 +2171,7 @@ For a regular Legendre transformation,
 \left.
 \pi_\alpha:=\frac{\partial\mathcal L}{\partial\dot\Psi_\alpha}.
 \right.
-\tag{1.71}
+\tag{1.88}
 ```
 
 The Hamiltonian density and Hamiltonian are
@@ -1920,7 +2180,7 @@ The Hamiltonian density and Hamiltonian are
 \left.
 \mathcal H:=\pi_\alpha\dot\Psi_\alpha-\mathcal L,\qquad H=\int d^3x\,\mathcal H.
 \right.
-\tag{1.72}
+\tag{1.89}
 ```
 
 Hamilton’s equations read
@@ -1930,7 +2190,7 @@ Hamilton’s equations read
 \dot\Psi_\alpha(t,\mathbf x)=\frac{\delta H}{\delta\pi_\alpha(t,\mathbf x)}, \qquad
 \dot\pi_\alpha(t,\mathbf x)=-\frac{\delta H}{\delta\Psi_\alpha(t,\mathbf x)}.
 \right.
-\tag{1.73}
+\tag{1.90}
 ```
 
 <br><br>
@@ -1952,10 +2212,10 @@ x&\mapsto x'=\phi_\lambda(x),
 x'^\mu=:x^\mu+\delta x^\mu,\qquad
 \Psi\mapsto\Psi',
 \right.
-\tag{1.74}
+\tag{1.91}
 ```
 
-where the form of $`\Psi'`$ is given in (1.77) and (1.87): for $`\phi_\lambda=(\Lambda,a)`$ a Poincaré transformation, $`\Psi'=U(\Lambda,a)\Psi`$ of (1.65); for an internal transformation, $`x'=x`$ and $`\Psi'=g(\lambda)\Psi`$.
+where the form of $`\Psi'`$ is given in (1.94) and (1.104): for $`\phi_\lambda=(\Lambda,a)`$ a Poincaré transformation, $`\Psi'=U(\Lambda,a)\Psi`$ of (1.82); for an internal transformation, $`x'=x`$ and $`\Psi'=g(\lambda)\Psi`$.
 
 **Symmetry Transformations**
 
@@ -1965,10 +2225,10 @@ where the form of $`\Psi'`$ is given in (1.77) and (1.87): for $`\phi_\lambda=(\
 \left.
 S'=S\quad\text{for every }\Psi\text{ and every }\Omega,
 \right.
-\tag{1.75}
+\tag{1.92}
 ```
 
-with $`S'`$ the action of $`\Psi'`$ over $`\phi_\lambda(\Omega)`$, written out in (1.79).
+with $`S'`$ the action of $`\Psi'`$ over $`\phi_\lambda(\Omega)`$, written out in (1.96).
 
 **Conserved Quantities**
 
@@ -1989,10 +2249,10 @@ If $`\phi_\lambda`$ is a symmetry transformation, then
 -\mathcal L\frac{\partial\,\delta x^0}{\partial\lambda}
 \right)
 \right.
-\tag{1.76}
+\tag{1.93}
 ```
 
-is a conserved quantity, where $`\delta_0\Psi_\alpha`$ is defined in (1.77), the derivatives with respect to $`\lambda`$ are taken at $`\lambda=0`$, and the fall-off condition makes the integral converge and the surface term in (1.85) vanish.
+is a conserved quantity, where $`\delta_0\Psi_\alpha`$ is defined in (1.94), the derivatives with respect to $`\lambda`$ are taken at $`\lambda=0`$, and the fall-off condition makes the integral converge and the surface term in (1.102) vanish.
 
 **Proof**
 
@@ -2011,10 +2271,10 @@ Let $`x'=\phi_\lambda(x)`$, with $`\lambda`$ infinitesimal. Define two field var
 =[U(\Lambda,a)\Psi]_\alpha(x)-\Psi_\alpha(x).
 \end{aligned}
 \right.
-\tag{1.77}
+\tag{1.94}
 ```
 
-Here $`\Psi'`$ is the transformed field. Using the pushforward $`(\phi_\lambda)_*\Psi:=\Psi\circ\phi_\lambda^{-1}`$, we write $`\Psi'_\alpha=D_{\alpha\beta}(\Lambda)\,[(\phi_\lambda)_*\Psi]_\beta`$. Evaluating at $`x'`$ gives $`\Psi'_\alpha(x')=D_{\alpha\beta}(\Lambda)\Psi_\beta(x)`$, which is the last equality in the first line, so the first variation, $`\delta_0\Psi_\alpha`$, describes the transformation of the field itself. For $`\phi_\lambda=(\Lambda,a)`$, $`\Psi'=U(\Lambda,a)\Psi`$ by (1.65), which is the last equality in the second line. If $`\phi_\lambda`$ is not a Poincaré transformation, $`D(\Lambda)`$ is replaced by the identity and $`\delta_0\Psi_\alpha=0`$.
+Here $`\Psi'`$ is the transformed field. Using the pushforward $`(\phi_\lambda)_*\Psi:=\Psi\circ\phi_\lambda^{-1}`$, we write $`\Psi'_\alpha=D_{\alpha\beta}(\Lambda)\,[(\phi_\lambda)_*\Psi]_\beta`$. Evaluating at $`x'`$ gives $`\Psi'_\alpha(x')=D_{\alpha\beta}(\Lambda)\Psi_\beta(x)`$, which is the last equality in the first line, so the first variation, $`\delta_0\Psi_\alpha`$, describes the transformation of the field itself. For $`\phi_\lambda=(\Lambda,a)`$, $`\Psi'=U(\Lambda,a)\Psi`$ by (1.82), which is the last equality in the second line. If $`\phi_\lambda`$ is not a Poincaré transformation, $`D(\Lambda)`$ is replaced by the identity and $`\delta_0\Psi_\alpha=0`$.
 
 To first order in $`\lambda`$, the two variations are related by
 
@@ -2028,7 +2288,7 @@ To first order in $`\lambda`$, the two variations are related by
 &=\delta_0\Psi_\alpha(x)-\delta x^\mu\partial_\mu\Psi_\alpha(x),
 \end{aligned}
 \right.
-\tag{1.78}
+\tag{1.95}
 ```
 
 where the last step uses $`\Psi'_\alpha=\Psi_\alpha+O(\lambda)`$.
@@ -2044,7 +2304,7 @@ S'&=\int_{\phi_\lambda(\Omega)}d^4x'\,
 \mathcal L\bigl(\Psi'_\alpha(x'),\partial'_\mu\Psi'_\alpha(x')\bigr),
 \end{aligned}
 \right.
-\tag{1.79}
+\tag{1.96}
 ```
 
 where $`\partial'_\mu:=\partial/\partial x'^\mu`$. The same function $`\mathcal L`$ is used in $`S'`$: the transformation acts on the field configuration and on the region $`\Omega`$, not on the Lagrangian. No property of $`\mathcal L`$ is assumed here.
@@ -2057,7 +2317,7 @@ d^4x'
 =\det\!\left(\frac{\partial x'^\mu}{\partial x^\nu}\right)d^4x
 =\bigl(1+\partial_\mu\delta x^\mu\bigr)d^4x.
 \right.
-\tag{1.80}
+\tag{1.97}
 ```
 
 The derivative transforms as
@@ -2068,7 +2328,7 @@ The derivative transforms as
 =\frac{\partial x^\nu}{\partial x'^\mu}\partial_\nu
 =\partial_\mu-(\partial_\mu\delta x^\nu)\partial_\nu.
 \right.
-\tag{1.81}
+\tag{1.98}
 ```
 
 At corresponding points the field and its first derivative become
@@ -2084,10 +2344,10 @@ At corresponding points the field and its first derivative become
 -(\partial_\mu\delta x^\nu)\partial_\nu\Psi_\alpha(x),
 \end{aligned}
 \right.
-\tag{1.82}
+\tag{1.99}
 ```
 
-where the first line uses the field variation defined in (1.77). Hence
+where the first line uses the field variation defined in (1.94). Hence
 
 ```math
 \left.
@@ -2100,10 +2360,10 @@ S'=\int_\Omega d^4x\,
 -(\partial_\mu\delta x^\nu)\partial_\nu\Psi_\alpha
 \bigr).
 \right.
-\tag{1.83}
+\tag{1.100}
 ```
 
-Expanding (1.83) to first order in $`\lambda`$ gives the off-shell identity
+Expanding (1.100) to first order in $`\lambda`$ gives the off-shell identity
 
 ```math
 \left.
@@ -2129,12 +2389,12 @@ S'-S
 \biggr\}.
 \end{aligned}
 \right.
-\tag{1.84}
+\tag{1.101}
 ```
 
-The second equality substitutes $`\delta_0\Psi_\alpha=\delta\Psi_\alpha+\delta x^\nu\partial_\nu\Psi_\alpha`$ from (1.78) and uses the product rule together with $`\partial_\nu\mathcal L=\frac{\partial\mathcal L}{\partial\Psi_\alpha}\partial_\nu\Psi_\alpha+\frac{\partial\mathcal L}{\partial(\partial_\mu\Psi_\alpha)}\partial_\nu\partial_\mu\Psi_\alpha`$; the latter holds because $`\mathcal L`$ has no explicit $`x`$-dependence.
+The second equality substitutes $`\delta_0\Psi_\alpha=\delta\Psi_\alpha+\delta x^\nu\partial_\nu\Psi_\alpha`$ from (1.95) and uses the product rule together with $`\partial_\nu\mathcal L=\frac{\partial\mathcal L}{\partial\Psi_\alpha}\partial_\nu\Psi_\alpha+\frac{\partial\mathcal L}{\partial(\partial_\mu\Psi_\alpha)}\partial_\nu\partial_\mu\Psi_\alpha`$; the latter holds because $`\mathcal L`$ has no explicit $`x`$-dependence.
 
-By hypothesis, the action is invariant: $`S'=S`$. Take $`\Omega=[t_1,t_2]\times V`$ and let $`\Psi_\alpha`$ satisfy the Euler–Lagrange equations, so that the Euler–Lagrange term in (1.84) vanishes. Gauss's theorem then gives
+By hypothesis, the action is invariant: $`S'=S`$. Take $`\Omega=[t_1,t_2]\times V`$ and let $`\Psi_\alpha`$ satisfy the Euler–Lagrange equations, so that the Euler–Lagrange term in (1.101) vanishes. Gauss's theorem then gives
 
 ```math
 \left.
@@ -2155,7 +2415,7 @@ By hypothesis, the action is invariant: $`S'=S`$. Take $`\Omega=[t_1,t_2]\times 
 \biggr).
 \end{aligned}
 \right.
-\tag{1.85}
+\tag{1.102}
 ```
 
 By the fall-off condition, the surface term vanishes as $`V\to\mathbb R^3`$. Since $`t_1`$ and $`t_2`$ are arbitrary,
@@ -2167,10 +2427,10 @@ By the fall-off condition, the surface term vanishes as $`V\to\mathbb R^3`$. Sin
 +\frac{\partial\mathcal L}{\partial\dot\Psi_\alpha}\delta\Psi_\alpha
 \biggr)=\text{const}.
 \right.
-\tag{1.86}
+\tag{1.103}
 ```
 
-Substituting $`\delta\Psi_\alpha=\delta_0\Psi_\alpha-\delta x^\nu\partial_\nu\Psi_\alpha`$ from (1.78), differentiating with respect to $`\lambda`$, and reversing the overall sign gives (1.76) for coordinate transformations.
+Substituting $`\delta\Psi_\alpha=\delta_0\Psi_\alpha-\delta x^\nu\partial_\nu\Psi_\alpha`$ from (1.95), differentiating with respect to $`\lambda`$, and reversing the overall sign gives (1.93) for coordinate transformations.
 
 **(B) Internal Transformation**
 
@@ -2181,30 +2441,30 @@ Now $`\phi_\lambda`$ acts trivially on spacetime, and on the field by a constant
 x'^\mu=x^\mu,\qquad
 \Psi'_\alpha(x)=g_{\alpha\beta}(\lambda)\,\Psi_\beta(x).
 \right.
-\tag{1.87}
+\tag{1.104}
 ```
 
-Hence $`\delta x^\mu=0`$, and the two variations in (1.77) coincide: $`\delta\Psi_\alpha(x)=\delta_0\Psi_\alpha(x)=g_{\alpha\beta}(\lambda)\Psi_\beta(x)-\Psi_\alpha(x)`$. Repeating (1.79)–(1.86) with $`\delta x^\mu=0`$: in (1.80)–(1.81), $`d^4x'=d^4x`$ and $`\partial'_\mu=\partial_\mu`$; the terms containing $`\delta x^\mu`$ drop out of (1.83)–(1.85); and (1.86) becomes
+Hence $`\delta x^\mu=0`$, and the two variations in (1.94) coincide: $`\delta\Psi_\alpha(x)=\delta_0\Psi_\alpha(x)=g_{\alpha\beta}(\lambda)\Psi_\beta(x)-\Psi_\alpha(x)`$. Repeating (1.96)–(1.103) with $`\delta x^\mu=0`$: in (1.97)–(1.98), $`d^4x'=d^4x`$ and $`\partial'_\mu=\partial_\mu`$; the terms containing $`\delta x^\mu`$ drop out of (1.100)–(1.102); and (1.103) becomes
 
 ```math
 \left.
 \int d^3x\,\frac{\partial\mathcal L}{\partial\dot\Psi_\alpha}\,\delta_0\Psi_\alpha=\text{const}.
 \right.
-\tag{1.88}
+\tag{1.105}
 ```
 
-Differentiating with respect to $`\lambda`$ and reversing the overall sign gives (1.76) with $`\delta x^\mu=0`$. $`\square`$
+Differentiating with respect to $`\lambda`$ and reversing the overall sign gives (1.93) with $`\delta x^\mu=0`$. $`\square`$
 
 <a id="spacetime-conserved-quantities"></a>
 **(1) Spacetime Translations and Energy–Momentum**
 
-Take $`\phi_\lambda(x)=x+\lambda\epsilon`$ for a fixed $`\epsilon\in\mathbb R^4`$, so that $`\delta x^\mu=\lambda\epsilon^\mu`$, $`\Lambda=I_4`$ and $`\delta_0\Psi_\alpha=0`$. By (1.79)–(1.83), $`S'=S`$ holds because $`\mathcal L`$ has no explicit $`x`$-dependence, and (1.76) gives
+Take $`\phi_\lambda(x)=x+\lambda\epsilon`$ for a fixed $`\epsilon\in\mathbb R^4`$, so that $`\delta x^\mu=\lambda\epsilon^\mu`$, $`\Lambda=I_4`$ and $`\delta_0\Psi_\alpha=0`$. By (1.96)–(1.100), $`S'=S`$ holds because $`\mathcal L`$ has no explicit $`x`$-dependence, and (1.93) gives
 
 ```math
 \left.
 \mathcal Q=\epsilon^\nu\int d^3x\Bigl(\frac{\partial\mathcal L}{\partial\dot\Psi_\alpha}\partial_\nu\Psi_\alpha-\delta^0{}_\nu\mathcal L\Bigr)=\epsilon^\nu P_\nu,
 \right.
-\tag{1.89}
+\tag{1.106}
 ```
 
 with the canonical energy–momentum tensor and four-momentum
@@ -2215,7 +2475,7 @@ T^\mu{}_\nu:=\frac{\partial\mathcal L}{\partial(\partial_\mu\Psi_\alpha)}
 \,\partial_\nu\Psi_\alpha-\delta^\mu{}_\nu\mathcal L, \qquad
 \partial_\mu T^\mu{}_\nu=0.
 \right.
-\tag{1.90}
+\tag{1.107}
 ```
 
 ```math
@@ -2224,10 +2484,10 @@ P_\nu:=\int d^3x\,T^0{}_\nu, \qquad
 \frac{dP_\nu}{dt}=0, \qquad
 P_0=H.
 \right.
-\tag{1.91}
+\tag{1.108}
 ```
 
-Here $`\partial_\mu T^\mu{}_\nu=0`$ holds on shell by (1.70), and $`P_0=H`$ by (1.72).
+Here $`\partial_\mu T^\mu{}_\nu=0`$ holds on shell by (1.87), and $`P_0=H`$ by (1.89).
 
 <br><br>
 
@@ -2247,7 +2507,7 @@ Let $`L:\mathbb R^n\times\mathbb R^n\to\mathbb R`$ be a smooth Lagrangian as in 
 \left.
 p_a:=\frac{\partial L}{\partial\dot q_a}(q,\dot q),\qquad a=1,\ldots,n.
 \right.
-\tag{1.92}
+\tag{1.109}
 ```
 
 - **Hessian**: the symmetric matrix
@@ -2256,21 +2516,21 @@ p_a:=\frac{\partial L}{\partial\dot q_a}(q,\dot q),\qquad a=1,\ldots,n.
 \left.
 W_{ab}:=\frac{\partial^2L}{\partial\dot q_a\,\partial\dot q_b}(q,\dot q),\qquad a,b=1,\ldots,n.
 \right.
-\tag{1.93}
+\tag{1.110}
 ```
 
 - **Regular and singular Lagrangians**: $`L`$ is regular if $`\det W\neq0`$ on $`\mathrm{Conf}\times\mathbb R^n`$, and singular otherwise. For a singular $`L`$ we assume that $`\mathop{\rm rank}\nolimits\,W=r<n`$ is constant.
 
-If $`L`$ is regular, (1.92) can be solved for the velocities, $`\dot q=\dot q(q,p)`$, and
+If $`L`$ is regular, (1.109) can be solved for the velocities, $`\dot q=\dot q(q,p)`$, and
 
 ```math
 \left.
 H(q,p):=\sum_{a=1}^np_a\,\dot q_a(q,p)-L\bigl(q,\dot q(q,p)\bigr)
 \right.
-\tag{1.94}
+\tag{1.111}
 ```
 
-is the Hamiltonian (1.26) of [Section 1.2](#hamiltonian-formalism). In the rest of this section $`L`$ is singular.
+is the Hamiltonian (1.28) of [Section 1.2](#hamiltonian-formalism). In the rest of this section $`L`$ is singular.
 
 **Intuitive Physical Picture of Singular Lagrangians**
 
@@ -2290,27 +2550,27 @@ Since $`W`$ is symmetric, its rank equals the order of its largest invertible pr
 \left.
 \det\bigl(W_{ab}\bigr)_{a,b=1}^{r}\neq0.
 \right.
-\tag{1.95}
+\tag{1.112}
 ```
 
-Indices $`\mu,\nu`$ run over the remaining values $`r+1,\ldots,n`$. By the implicit function theorem, the first $`r`$ equations of (1.92) can be solved locally for $`\dot q_1,\ldots,\dot q_r`$:
+Indices $`\mu,\nu`$ run over the remaining values $`r+1,\ldots,n`$. By the implicit function theorem, the first $`r`$ equations of (1.109) can be solved locally for $`\dot q_1,\ldots,\dot q_r`$:
 
 ```math
 \left.
 \dot q_a=\varphi_a(q,p_b,\dot q_\mu),\qquad a=1,\ldots,r,
 \right.
-\tag{1.96}
+\tag{1.113}
 ```
 
 where $`p_b`$ and $`\dot q_\mu`$ stand for $`(p_1,\ldots,p_r)`$ and $`(\dot q_{r+1},\ldots,\dot q_n)`$.
 
-Substituting (1.96) into the remaining equations of (1.92) gives
+Substituting (1.113) into the remaining equations of (1.109) gives
 
 ```math
 \left.
 p_\mu=\frac{\partial L}{\partial\dot q_\mu}\bigl(q,\varphi(q,p_b,\dot q_\nu),\dot q_\nu\bigr)=:g_\mu(q,p_b,\dot q_\nu),
 \right.
-\tag{1.97}
+\tag{1.114}
 ```
 
 and one can further show that $`g_\mu`$ does not depend on $`\dot q_\nu`$, as follows.
@@ -2323,10 +2583,10 @@ Differentiating the identity $`p_b=\frac{\partial L}{\partial\dot q_b}(q,\varphi
 =W_{\mu\nu}+\sum_{a=1}^rW_{\mu a}\frac{\partial\varphi_a}{\partial\dot q_\nu}
 =W_{\mu\nu}-\sum_{a,b=1}^rW_{\mu a}\bigl(W^{-1}\bigr)_{ab}W_{b\nu}=0,
 \right.
-\tag{1.98}
+\tag{1.115}
 ```
 
-with $`(W^{-1})_{ab}`$ the inverse of the block (1.95). The last expression is the Schur complement of that block in $`W`$, which vanishes since $`\mathop{\rm rank}\nolimits\,W=r`$.
+with $`(W^{-1})_{ab}`$ the inverse of the block (1.112). The last expression is the Schur complement of that block in $`W`$, which vanishes since $`\mathop{\rm rank}\nolimits\,W=r`$.
 
 - **Primary constraints**:
 
@@ -2334,10 +2594,10 @@ with $`(W^{-1})_{ab}`$ the inverse of the block (1.95). The last expression is t
 \left.
 \chi_\mu(q,p):=p_\mu-g_\mu(q,p_b)=0,\qquad\mu=r+1,\ldots,n.
 \right.
-\tag{1.99}
+\tag{1.116}
 ```
 
-The $`n`$ equations (1.92) are equivalent to (1.96) together with (1.99). The constraints (1.99) involve only $`(q,p)`$ and define the constraint surface in phase space, the image of the map $`(q,\dot q)\mapsto(q,p(q,\dot q))`$.
+The $`n`$ equations (1.109) are equivalent to (1.113) together with (1.116). The constraints (1.116) involve only $`(q,p)`$ and define the constraint surface in phase space, the image of the map $`(q,\dot q)\mapsto(q,p(q,\dot q))`$.
 
 - **Weak equality**: $`F\approx G`$ means that the phase-space functions $`F`$ and $`G`$ agree on the constraint surface.
 
@@ -2349,10 +2609,10 @@ Define
 \left.
 H_c:=\sum_{a=1}^np_a\dot q_a-L(q,\dot q),
 \right.
-\tag{1.100}
+\tag{1.117}
 ```
 
-with (1.96) substituted for $`\dot q_1,\ldots,\dot q_r`$, so that $`H_c`$ is a function of $`(q,p,\dot q_\mu)`$. By (1.96), (1.97) and (1.99),
+with (1.113) substituted for $`\dot q_1,\ldots,\dot q_r`$, so that $`H_c`$ is a function of $`(q,p,\dot q_\mu)`$. By (1.113), (1.114) and (1.116),
 
 ```math
 \left.
@@ -2361,12 +2621,12 @@ with (1.96) substituted for $`\dot q_1,\ldots,\dot q_r`$, so that $`H_c`$ is a f
 +p_\nu-\frac{\partial L}{\partial\dot q_\nu}
 =\chi_\nu(q,p),
 \right.
-\tag{1.101}
+\tag{1.118}
 ```
 
-which is independent of $`\dot q_\mu`$ and vanishes on the constraint surface. Hence $`H_c`$ is independent of $`\dot q_\mu`$ on the constraint surface, where by (1.99) it is a function of $`(q,p_1,\ldots,p_r)`$ alone.
+which is independent of $`\dot q_\mu`$ and vanishes on the constraint surface. Hence $`H_c`$ is independent of $`\dot q_\mu`$ on the constraint surface, where by (1.116) it is a function of $`(q,p_1,\ldots,p_r)`$ alone.
 
-By (1.99), every phase-space point obtained from $`(q,\dot q)`$ satisfies the primary constraints. Thus every physical trajectory must lie on the primary constraint surface.
+By (1.116), every phase-space point obtained from $`(q,\dot q)`$ satisfies the primary constraints. Thus every physical trajectory must lie on the primary constraint surface.
 
 Let $`H_0(q,p_1,\ldots,p_r)`$ denote the value of $`H_c`$ on this surface. If we use the same expression as a Hamiltonian on the full phase space, Hamilton's equations give
 
@@ -2375,20 +2635,20 @@ Let $`H_0(q,p_1,\ldots,p_r)`$ denote the value of $`H_c`$ on this surface. If we
 \dot q_\mu=\frac{\partial H_0}{\partial p_\mu}=0,
 \qquad \mu=r+1,\ldots,n.
 \right.
-\tag{1.102}
+\tag{1.119}
 ```
 
-Yet the momentum equations (1.92) leave these velocities undetermined. Using $`H_0`$ alone would therefore impose an extra condition on the motion. The values of $`H_c`$ on the primary constraint surface alone do not determine the Hamiltonian evolution.
+Yet the momentum equations (1.109) leave these velocities undetermined. Using $`H_0`$ alone would therefore impose an extra condition on the motion. The values of $`H_c`$ on the primary constraint surface alone do not determine the Hamiltonian evolution.
 
 **Total Hamiltonian and Consistency**
 
-Let $`H_c`$ be the canonical Hamiltonian and $`u^\mu(t)`$ the multipliers of the primary constraints $`\chi_\mu`$ in (1.99).
+Let $`H_c`$ be the canonical Hamiltonian and $`u^\mu(t)`$ the multipliers of the primary constraints $`\chi_\mu`$ in (1.116).
 
 ```math
 \left.
 H_T=H_c+\sum_{\mu=r+1}^{n}u^\mu(t)\chi_\mu.
 \right.
-\tag{1.103}
+\tag{1.120}
 ```
 
 Each constraint $`\chi`$ must be preserved in time. This requires
@@ -2398,7 +2658,7 @@ Each constraint $`\chi`$ must be preserved in time. This requires
 \dot\chi=\frac{\partial\chi}{\partial t}
 +\{\chi,H_T\}_{\mathrm{PB}}\approx0.
 \right.
-\tag{1.104}
+\tag{1.121}
 ```
 
 Consistency may yield secondary and higher constraints, fix multipliers, or hold identically. Iterate until closure.
@@ -2413,7 +2673,7 @@ Consistency may yield secondary and higher constraints, fix multipliers, or hold
 -\frac{\partial F}{\partial p_a}\frac{\partial G}{\partial q_a}
 \right).
 \right.
-\tag{1.105}
+\tag{1.122}
 ```
 
 In canonical coordinates this gives
@@ -2422,7 +2682,7 @@ In canonical coordinates this gives
 \left.
 \{q_a,p_b\}_{\mathrm{PB}}=\delta_{ab}.
 \right.
-\tag{1.106}
+\tag{1.123}
 ```
 
 Let $`\chi_A`$ run over all constraints, including primary, secondary and any higher constraints. Their common zero set is the final constraint surface. A constraint is first class if its Poisson bracket with each $`\chi_A`$ vanishes on this surface. After separating all first-class combinations, the remaining second-class constraints $`\chi_a^{\mathrm{sc}}`$ have an invertible bracket matrix:
@@ -2432,7 +2692,7 @@ Let $`\chi_A`$ run over all constraints, including primary, secondary and any hi
 \{\chi^{\mathrm{fc}},\chi_A\}_{\mathrm{PB}}\approx0
 \quad\text{for all }A.
 \right.
-\tag{1.107}
+\tag{1.124}
 ```
 
 The second-class constraints have the bracket matrix
@@ -2443,7 +2703,7 @@ C_{ab}:=\{\chi_a^{\mathrm{sc}},\chi_b^{\mathrm{sc}}\}_{\mathrm{PB}},
 \qquad
 \det C\ne0.
 \right.
-\tag{1.108}
+\tag{1.125}
 ```
 
 **Dirac Bracket**
@@ -2455,7 +2715,7 @@ C_{ab}:=\{\chi_a^{\mathrm{sc}},\chi_b^{\mathrm{sc}}\}_{\mathrm{PB}},
 -\sum_{a,b}\{F,\chi_a^{\mathrm{sc}}\}_{\mathrm{PB}}
 (C^{-1})_{ab}\{\chi_b^{\mathrm{sc}},G\}_{\mathrm{PB}}.
 \right.
-\tag{1.109}
+\tag{1.126}
 ```
 
 For each second-class constraint this gives
@@ -2464,7 +2724,7 @@ For each second-class constraint this gives
 \left.
 \{F,\chi_a^{\mathrm{sc}}\}_{\mathrm D}=0.
 \right.
-\tag{1.110}
+\tag{1.127}
 ```
 
 Second-class constraints may then be imposed strongly. For fields, use functional derivatives, spatial integrals, and inverse integral kernels.
@@ -2478,7 +2738,7 @@ For a regular system with independent constraints and gauge orbits of the expect
 N_{\mathrm{physical}}
 =n-N_{\mathrm{first}}-\frac12N_{\mathrm{second}}.
 \right.
-\tag{1.111}
+\tag{1.128}
 ```
 
 For fields, this counts local configuration degrees of freedom per spatial point, subject to boundary and zero-mode qualifications.
@@ -2497,7 +2757,7 @@ For fields, this counts local configuration degrees of freedom per spatial point
 \left.
 \mathcal L=\frac12\partial_\mu\phi\,\partial^\mu\phi-V(\phi).
 \right.
-\tag{1.112}
+\tag{1.129}
 ```
 
 The Euler–Lagrange equation is
@@ -2506,7 +2766,7 @@ The Euler–Lagrange equation is
 \left.
 \partial_\mu\partial^\mu\phi+V'(\phi)=0.
 \right.
-\tag{1.113}
+\tag{1.130}
 ```
 
 For a quadratic potential,
@@ -2517,14 +2777,14 @@ V(\phi)=\frac12m^2\phi^2
 \ \Longrightarrow\
 (\partial_\mu\partial^\mu+m^2)\phi=0.
 \right.
-\tag{1.114}
+\tag{1.131}
 ```
 
 ```math
 \left.
 \pi=\dot\phi.
 \right.
-\tag{1.115}
+\tag{1.132}
 ```
 
 The Hamiltonian is obtained from the density
@@ -2535,7 +2795,7 @@ The Hamiltonian is obtained from the density
 \qquad
 H=\int d^3x\,\mathcal H.
 \right.
-\tag{1.116}
+\tag{1.133}
 ```
 
 **Complex Scalar Field**
@@ -2546,7 +2806,7 @@ Treat $`\phi`$ and $`\phi^*`$ as independent variables:
 \left.
 \mathcal L=\partial_\mu\phi^*\partial^\mu\phi-m^2\phi^*\phi.
 \right.
-\tag{1.117}
+\tag{1.134}
 ```
 
 The field equations are
@@ -2556,7 +2816,7 @@ The field equations are
 (\partial_\mu\partial^\mu+m^2)\phi=0,\qquad
 (\partial_\mu\partial^\mu+m^2)\phi^*=0.
 \right.
-\tag{1.118}
+\tag{1.135}
 ```
 
 The conjugate momenta are
@@ -2565,7 +2825,7 @@ The conjugate momenta are
 \left.
 \pi_\phi=\dot\phi^*,\qquad \pi_{\phi^*}=\dot\phi.
 \right.
-\tag{1.119}
+\tag{1.136}
 ```
 
 The Hamiltonian density is
@@ -2575,12 +2835,12 @@ The Hamiltonian density is
 \mathcal H=\pi_\phi\pi_{\phi^*}
 +|\boldsymbol\nabla\phi|^2+m^2|\phi|^2.
 \right.
-\tag{1.120}
+\tag{1.137}
 ```
 
 **Conserved Quantities: Spacetime Symmetries**
 
-Translations give the canonical energy–momentum tensor in (1.90):
+Translations give the canonical energy–momentum tensor in (1.107):
 
 ```math
 \left.
@@ -2592,7 +2852,7 @@ T^\mu{}_\nu&=\partial^\mu\phi^*\,\partial_\nu\phi
 &&\text{(complex field)}.
 \end{aligned}
 \right.
-\tag{1.121}
+\tag{1.138}
 ```
 
 Conservation gives the four-momentum
@@ -2602,7 +2862,7 @@ Conservation gives the four-momentum
 \partial_\mu T^\mu{}_\nu=0,\qquad
 P_\nu=\int d^3x\,T^0{}_\nu,\qquad \frac{dP_\nu}{dt}=0.
 \right.
-\tag{1.122}
+\tag{1.139}
 ```
 
 For either field, $`T^{\mu\nu}:=T^\mu{}_\rho\eta^{\rho\nu}`$ is symmetric. Lorentz symmetry gives the rotation and boost charges
@@ -2614,20 +2874,20 @@ J^{\mu\nu}=\int d^3x\,
 \qquad
 \frac{dJ^{\mu\nu}}{dt}=0.
 \right.
-\tag{1.123}
+\tag{1.140}
 ```
 
 Here $`P_0`$ is the energy, $`P^i`$ are the spatial momenta, $`J^{ij}`$ generate rotations, and $`J^{0i}`$ generate boosts. These conservation laws hold on shell, with convergent integrals and vanishing boundary fluxes.
 
 **Conserved Quantities: Internal and Gauge Symmetries**
 
-The real scalar field has no $`U(1)`$ phase symmetry of the complex-field type. The complex Lagrangian (1.117) has a global $`U(1)`$ symmetry; it is not invariant under an arbitrary local phase $`\lambda(x)`$ without a gauge field. For constant $`\lambda`$, the conserved current and charge are
+The real scalar field has no $`U(1)`$ phase symmetry of the complex-field type. The complex Lagrangian (1.134) has a global $`U(1)`$ symmetry; it is not invariant under an arbitrary local phase $`\lambda(x)`$ without a gauge field. For constant $`\lambda`$, the conserved current and charge are
 
 ```math
 \left.
 \phi'=e^{i\lambda}\phi.
 \right.
-\tag{1.124}
+\tag{1.141}
 ```
 
 The corresponding current is
@@ -2638,7 +2898,7 @@ j^\mu=i\bigl(\phi^*\partial^\mu\phi-\phi\,\partial^\mu\phi^*\bigr),
 \qquad
 \partial_\mu j^\mu=0.
 \right.
-\tag{1.125}
+\tag{1.142}
 ```
 
 The conserved charge is
@@ -2647,7 +2907,7 @@ The conserved charge is
 \left.
 Q=\int d^3x\,j^0.
 \right.
-\tag{1.126}
+\tag{1.143}
 ```
 
 
@@ -2656,7 +2916,7 @@ Q=\int d^3x\,j^0.
 <a id="scalar-field-solutions"></a>
 #### Solutions of the Klein–Gordon Equation
 
-For the real field take $`V(\phi)=\tfrac12m^2\phi^2`$; the complex field in (1.117) is already free. Define $`\Box:=\partial_\mu\partial^\mu`$. A plane wave obeys
+For the real field take $`V(\phi)=\tfrac12m^2\phi^2`$; the complex field in (1.134) is already free. Define $`\Box:=\partial_\mu\partial^\mu`$. A plane wave obeys
 
 ```math
 \left.
@@ -2665,7 +2925,7 @@ For the real field take $`V(\phi)=\tfrac12m^2\phi^2`$; the complex field in (1.1
 p^2=m^2,\qquad
 p^0=E_{\mathbf p}:=\sqrt{\mathbf p^2+m^2}>0.
 \right.
-\tag{1.127}
+\tag{1.144}
 ```
 
 Using the Lorentz-invariant measure written explicitly below, a real wave packet has the expansion
@@ -2675,7 +2935,7 @@ Using the Lorentz-invariant measure written explicitly below, a real wave packet
 \phi(x)=\int\frac{d^3p}{(2\pi)^3\,2E_{\mathbf p}}
 \left[a(\mathbf p)e^{-ip\cdot x}+a^*(\mathbf p)e^{+ip\cdot x}\right].
 \right.
-\tag{1.128}
+\tag{1.145}
 ```
 
 For a complex field the two frequency amplitudes are independent:
@@ -2689,7 +2949,7 @@ For a complex field the two frequency amplitudes are independent:
 \left[a^*(\mathbf p)e^{+ip\cdot x}+b(\mathbf p)e^{-ip\cdot x}\right].
 \end{aligned}
 \right.
-\tag{1.129}
+\tag{1.146}
 ```
 
 The coefficients are classical complex amplitudes. The real-field condition is $`b=a`$. These free-field expansions do not apply to a general nonlinear potential $`V(\phi)`$.
@@ -2709,14 +2969,14 @@ In the notation of [Section 1.3](#lorentz-finite-representations), the left-hand
 D_{\mathrm{Dirac}}\simeq
 \bigl(\tfrac12,0\bigr)\oplus\bigl(0,\tfrac12\bigr).
 \right.
-\tag{1.130}
+\tag{1.147}
 ```
 
-By (1.52), a $`2\pi`$ rotation acts as $`-I_4`$ on the Dirac spinor. Its representation is single-valued on the double cover of $`SO(1,3)^+`$. On the four-vector representation $`(\tfrac12,\tfrac12)`$ the same rotation acts as $`+I_4`$.
+By (1.69), a $`2\pi`$ rotation acts as $`-I_4`$ on the Dirac spinor. Its representation is single-valued on the double cover of $`SO(1,3)^+`$. On the four-vector representation $`(\tfrac12,\tfrac12)`$ the same rotation acts as $`+I_4`$.
 
 **Weyl Basis**
 
-The generators (1.46) span the two commuting algebras in (1.47). On $`\psi_{\mathrm W}=(\psi_L,\psi_R)^T`$, $`A^i`$ acts on the left-handed component and $`B^i`$ on the right-handed component:
+The generators (1.63) span the two commuting algebras in (1.64). On $`\psi_{\mathrm W}=(\psi_L,\psi_R)^T`$, $`A^i`$ acts on the left-handed component and $`B^i`$ on the right-handed component:
 
 ```math
 \left.
@@ -2727,7 +2987,7 @@ B^i&=\frac12\Bigl(\frac12\epsilon_{ijk}J^{jk}-iJ^{0i}\Bigr),
 &\rho_{\mathrm W}(B^i)&=\frac12\begin{pmatrix}0&0\\0&\sigma^i\end{pmatrix}.
 \end{aligned}
 \right.
-\tag{1.131}
+\tag{1.148}
 ```
 
 Define the spinor generators by $`S^{\mu\nu}_{\mathrm W}:=\rho_{\mathrm W}(J^{\mu\nu})`$. Taking the sum and difference of the two generators gives
@@ -2741,7 +3001,7 @@ S^{0i}_{\mathrm W}&=-i\rho_{\mathrm W}(A^i-B^i)
 =-\frac i2\begin{pmatrix}\sigma^i&0\\0&-\sigma^i\end{pmatrix}.
 \end{aligned}
 \right.
-\tag{1.132}
+\tag{1.149}
 ```
 
 Introduce the Dirac matrices $`\gamma^\mu`$ satisfying the Clifford relation $`\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_4`$, and define $`\gamma^5:=i\gamma^0\gamma^1\gamma^2\gamma^3`$. In terms of these matrices the generators and the finite spinor transformation are
@@ -2753,7 +3013,7 @@ S^{\mu\nu}_{\mathrm W}=\frac i4[\gamma^\mu_{\mathrm W},\gamma^\nu_{\mathrm W}],
 D_{\mathrm W}(\Lambda)=\Lambda_{\frac12}
 =\exp\Bigl(-\frac i2\omega_{\mu\nu}S^{\mu\nu}_{\mathrm W}\Bigr),
 \right.
-\tag{1.133}
+\tag{1.150}
 ```
 
 where $`\omega_{\mu\nu}=-\omega_{\nu\mu}`$. The Weyl matrices in (0.11), (0.12) and (0.17) are explicitly
@@ -2767,12 +3027,12 @@ where $`\omega_{\mu\nu}=-\omega_{\nu\mu}`$. The Weyl matrices in (0.11), (0.12) 
 \gamma^5_{\mathrm W}=\begin{pmatrix}-I_2&0\\0&I_2\end{pmatrix}.
 \end{gathered}
 \right.
-\tag{1.134}
+\tag{1.151}
 ```
 
 The noncompact Lorentz group $`SO(1,3)^+`$ has no nontrivial finite-dimensional unitary representations; in the Weyl representation, $`(S^{0i})^\dagger=-S^{0i}`$, so the finite boost matrices for nonzero rapidity are not unitary.
 
-By (1.132), $`\Lambda_{\frac12}`$ is block diagonal: writing $`\psi=\begin{pmatrix}\psi_L\\\psi_R\end{pmatrix}`$, the left-handed and right-handed Weyl spinors $`\psi_L,\psi_R`$ transform independently. For an infinitesimal transformation, with $`\omega_{ij}=\epsilon_{ijk}\theta^k`$ and $`\omega_{0i}=b^i`$ as in (0.37),
+By (1.149), $`\Lambda_{\frac12}`$ is block diagonal: writing $`\psi=\begin{pmatrix}\psi_L\\\psi_R\end{pmatrix}`$, the left-handed and right-handed Weyl spinors $`\psi_L,\psi_R`$ transform independently. For an infinitesimal transformation, with $`\omega_{ij}=\epsilon_{ijk}\theta^k`$ and $`\omega_{0i}=b^i`$ as in (0.37),
 
 ```math
 \left.
@@ -2784,7 +3044,7 @@ By (1.132), $`\Lambda_{\frac12}`$ is block diagonal: writing $`\psi=\begin{pmatr
 &=\begin{pmatrix}I_2-i\boldsymbol\theta\cdot\frac{\boldsymbol\sigma}2-\mathbf b\cdot\frac{\boldsymbol\sigma}2&0\\0&I_2-i\boldsymbol\theta\cdot\frac{\boldsymbol\sigma}2+\mathbf b\cdot\frac{\boldsymbol\sigma}2\end{pmatrix},
 \end{aligned}
 \right.
-\tag{1.135}
+\tag{1.152}
 ```
 
 so that
@@ -2796,7 +3056,7 @@ so that
 \psi_R&\xrightarrow{\ \Lambda\ }\Bigl(I_2-i\boldsymbol\theta\cdot\frac{\boldsymbol\sigma}2+\mathbf b\cdot\frac{\boldsymbol\sigma}2\Bigr)\psi_R.
 \end{aligned}
 \right.
-\tag{1.136}
+\tag{1.153}
 ```
 
 **Dirac Basis**
@@ -2809,7 +3069,7 @@ Let $`\psi_{\mathrm D}=W_{\mathrm{DW}}\psi_{\mathrm W}`$ with $`W_{\mathrm{DW}}`
 \left.
 D_{\mathrm D}(\Lambda)=W_{\mathrm{DW}}D_{\mathrm W}(\Lambda)W_{\mathrm{DW}}^\dagger.
 \right.
-\tag{1.137}
+\tag{1.154}
 ```
 
 For the Dirac–Pauli basis choose
@@ -2822,10 +3082,10 @@ W_{\mathrm{DW}}:=\frac{1}{\sqrt2}
 \psi_{\mathrm D}=\frac{1}{\sqrt2}
 \begin{pmatrix}\psi_L+\psi_R\\\psi_R-\psi_L\end{pmatrix}.
 \right.
-\tag{1.138}
+\tag{1.155}
 ```
 
-Differentiating (1.137) at the identity gives $`S^{\mu\nu}_{\mathrm D}=W_{\mathrm{DW}}S^{\mu\nu}_{\mathrm W}W_{\mathrm{DW}}^\dagger`$. Applying this to (1.132) gives
+Differentiating (1.154) at the identity gives $`S^{\mu\nu}_{\mathrm D}=W_{\mathrm{DW}}S^{\mu\nu}_{\mathrm W}W_{\mathrm{DW}}^\dagger`$. Applying this to (1.149) gives
 
 ```math
 \left.
@@ -2836,10 +3096,10 @@ S^{0i}_{\mathrm D}
 &=\frac i2\begin{pmatrix}0&\sigma^i\\\sigma^i&0\end{pmatrix}.
 \end{aligned}
 \right.
-\tag{1.139}
+\tag{1.156}
 ```
 
-The same change of basis gives $`\gamma^\mu_{\mathrm D}=W_{\mathrm{DW}}\gamma^\mu_{\mathrm W}W_{\mathrm{DW}}^\dagger`$ and hence $`S^{\mu\nu}_{\mathrm D}=\tfrac i4[\gamma^\mu_{\mathrm D},\gamma^\nu_{\mathrm D}]`$. From (1.134),
+The same change of basis gives $`\gamma^\mu_{\mathrm D}=W_{\mathrm{DW}}\gamma^\mu_{\mathrm W}W_{\mathrm{DW}}^\dagger`$ and hence $`S^{\mu\nu}_{\mathrm D}=\tfrac i4[\gamma^\mu_{\mathrm D},\gamma^\nu_{\mathrm D}]`$. From (1.151),
 
 ```math
 \left.
@@ -2850,10 +3110,10 @@ The same change of basis gives $`\gamma^\mu_{\mathrm D}=W_{\mathrm{DW}}\gamma^\m
 \gamma^5_{\mathrm D}=\begin{pmatrix}0&I_2\\I_2&0\end{pmatrix}.
 \end{gathered}
 \right.
-\tag{1.140}
+\tag{1.157}
 ```
 
-For the same infinitesimal rotation $`\boldsymbol\theta`$ and boost $`\mathbf b`$ as in (1.135), the transformation $`\psi'_{\mathrm D}=\Lambda_{\frac12,\mathrm D}\psi_{\mathrm D}`$ is given by
+For the same infinitesimal rotation $`\boldsymbol\theta`$ and boost $`\mathbf b`$ as in (1.152), the transformation $`\psi'_{\mathrm D}=\Lambda_{\frac12,\mathrm D}\psi_{\mathrm D}`$ is given by
 
 ```math
 \left.
@@ -2865,7 +3125,7 @@ I_2-\frac i2\boldsymbol\theta\cdot\boldsymbol\sigma &
 I_2-\frac i2\boldsymbol\theta\cdot\boldsymbol\sigma
 \end{pmatrix}.
 \right.
-\tag{1.141}
+\tag{1.158}
 ```
 
 <br><br>
@@ -2879,7 +3139,7 @@ The Lagrangian of the Dirac Field has the following form:
 \left.
 \mathcal L=\bar\psi\bigl(i\gamma^\mu\partial_\mu-m\bigr)\psi,
 \right.
-\tag{1.142}
+\tag{1.159}
 ```
 
 where $`\psi:\mathbb R^4\to\mathbb C^4`$ is the Dirac field, $`\bar\psi:=\psi^\dagger\gamma^0`$ is its Dirac adjoint, the $`\gamma^\mu`$ are given by (0.12), and $`m`$ is the mass. 
@@ -2889,7 +3149,7 @@ where $`\psi:\mathbb R^4\to\mathbb C^4`$ is the Dirac field, $`\bar\psi:=\psi^\d
 \bar\psi'(x')=\psi^\dagger(x)\Lambda_{\frac12}^\dagger\gamma^0
 =\bar\psi(x)\Lambda_{\frac12}^{-1},\qquad x'=\Lambda x.
 \right.
-\tag{1.143}
+\tag{1.160}
 ```
 
 Treating $`\psi`$ and $`\bar\psi`$ as independent, the Euler–Lagrange equations give the Dirac equation and its adjoint:
@@ -2901,7 +3161,7 @@ Treating $`\psi`$ and $`\bar\psi`$ as independent, the Euler–Lagrange equation
 i(\partial_\mu\bar\psi)\gamma^\mu+m\bar\psi&=0.
 \end{aligned}
 \right.
-\tag{1.144}
+\tag{1.161}
 ```
 
 **Hamiltonian**
@@ -2916,10 +3176,10 @@ Treating $`\psi`$ and $`\bar\psi`$ as independent, their conjugate momenta are
 \pi_{\bar\psi}&:=\frac{\partial\mathcal L}{\partial\dot{\bar\psi}}=0.
 \end{aligned}
 \right.
-\tag{1.145}
+\tag{1.162}
 ```
 
-Since neither momentum in (1.145) depends on a velocity, the primary constraints at each spatial point are $`\pi_\psi-i\bar\psi\gamma^0\approx 0`$ and $`\pi_{\bar\psi}\approx 0`$.
+Since neither momentum in (1.162) depends on a velocity, the primary constraints at each spatial point are $`\pi_\psi-i\bar\psi\gamma^0\approx 0`$ and $`\pi_{\bar\psi}\approx 0`$.
 
 The canonical Hamiltonian is
 
@@ -2927,10 +3187,10 @@ The canonical Hamiltonian is
 \left.
 H_c=\int d^3x\,\bar\psi\bigl(-i\gamma^i\partial_i+m\bigr)\psi.
 \right.
-\tag{1.146}
+\tag{1.163}
 ```
 
-With a column multiplier $`u_\psi(x)`$ and a row multiplier $`u_{\bar\psi}(x)`$, (1.103) gives the total Hamiltonian
+With a column multiplier $`u_\psi(x)`$ and a row multiplier $`u_{\bar\psi}(x)`$, (1.120) gives the total Hamiltonian
 
 ```math
 \left.
@@ -2938,10 +3198,10 @@ H_T=H_c+\int d^3x\,\left[
 \bigl(\pi_\psi-i\bar\psi\gamma^0\bigr)u_\psi
 +u_{\bar\psi}\,\pi_{\bar\psi}\right].
 \right.
-\tag{1.147}
+\tag{1.164}
 ```
 
-Consistency requires $`\dot\chi\approx 0`$ for each primary constraint $`\chi`$ under the evolution generated by $`H_T`$. Using $`\dot\psi=u_\psi`$ and $`\dot{\bar\psi}=u_{\bar\psi}`$ from (1.147) and integrating by parts in space gives
+Consistency requires $`\dot\chi\approx 0`$ for each primary constraint $`\chi`$ under the evolution generated by $`H_T`$. Using $`\dot\psi=u_\psi`$ and $`\dot{\bar\psi}=u_{\bar\psi}`$ from (1.164) and integrating by parts in space gives
 
 ```math
 \left.
@@ -2952,7 +3212,7 @@ Consistency requires $`\dot\chi\approx 0`$ for each primary constraint $`\chi`$ 
 &=\bigl(i\gamma^i\partial_i-m\bigr)\psi+i\gamma^0u_\psi\approx 0.
 \end{aligned}
 \right.
-\tag{1.148}
+\tag{1.165}
 ```
 
 Since $`(\gamma^0)^2=I_4`$, the first condition uniquely determines $`u_{\bar\psi}`$ and the second uniquely determines $`u_\psi`$. With these multipliers, both consistency conditions hold at every point of the primary constraint surface. Hence no secondary constraints arise.
@@ -2966,7 +3226,7 @@ Write $`\chi_{1a}:=(\pi_\psi-i\bar\psi\gamma^0)_a`$ and $`\chi_{2a}:=(\pi_{\bar\
 C_{(A,a),(B,b)}(\mathbf x,\mathbf y)
 :=\{\chi_{Aa}(t,\mathbf x),\chi_{Bb}(t,\mathbf y)\}_{\mathrm{PB}}.
 \right.
-\tag{1.149}
+\tag{1.166}
 ```
 
 The brackets within each group vanish. The mixed bracket is
@@ -2976,7 +3236,7 @@ The brackets within each group vanish. The mixed bracket is
 \{\chi_{1a}(\mathbf x),\chi_{2b}(\mathbf y)\}_{\mathrm{PB}}
 =-i(\gamma^0)_{ba}\,\delta^{(3)}(\mathbf x-\mathbf y).
 \right.
-\tag{1.150}
+\tag{1.167}
 ```
 
 In the order $`(\chi_1,\chi_2)`$, the full constraint matrix is
@@ -2990,14 +3250,14 @@ C(\mathbf x,\mathbf y)
 \end{pmatrix}
 \delta^{(3)}(\mathbf x-\mathbf y).
 \right.
-\tag{1.151}
+\tag{1.168}
 ```
 
-Since $`(\gamma^0)^2=I_4`$, both off-diagonal blocks are invertible. Thus $`C`$ has no null direction and all eight primary constraint components are second class by (1.108).
+Since $`(\gamma^0)^2=I_4`$, both off-diagonal blocks are invertible. Thus $`C`$ has no null direction and all eight primary constraint components are second class by (1.125).
 
 **Dirac Brackets**
 
-In the Weyl representation $`(\gamma^0)^T=\gamma^0`$, so the matrix multiplying the delta function in (1.151) squares to $`I_8`$. The inverse kernel is therefore $`C^{-1}=C`$. The Dirac bracket (1.109) gives the following nonzero equal-time brackets among the canonical fields and momenta, up to antisymmetry.
+In the Weyl representation $`(\gamma^0)^T=\gamma^0`$, so the matrix multiplying the delta function in (1.168) squares to $`I_8`$. The inverse kernel is therefore $`C^{-1}=C`$. The Dirac bracket (1.126) gives the following nonzero equal-time brackets among the canonical fields and momenta, up to antisymmetry.
 
 ```math
 \left.
@@ -3008,20 +3268,20 @@ In the Weyl representation $`(\gamma^0)^T=\gamma^0`$, so the matrix multiplying 
 &=\delta_{ab}\,\delta^{(3)}(\mathbf x-\mathbf y).
 \end{aligned}
 \right.
-\tag{1.152}
+\tag{1.169}
 ```
 
 Equivalently, since $`\pi_\psi=i\psi^\dagger`$ on the constraint surface, $`\{\psi_a(t,\mathbf x),(\psi^\dagger)_b(t,\mathbf y)\}_{\mathrm D}=-i\delta_{ab}\delta^{(3)}(\mathbf x-\mathbf y)`$.
 
 **Physical Degrees of Freedom**
 
-At each spatial point, the four complex components of $`\psi`$ give eight real configuration variables. With no first-class constraints and eight second-class constraints, (1.111) gives
+At each spatial point, the four complex components of $`\psi`$ give eight real configuration variables. With no first-class constraints and eight second-class constraints, (1.128) gives
 
 ```math
 \left.
 N_{\mathrm{physical}}=n-N_{\mathrm{first}}-\frac12N_{\mathrm{second}}=8-0-\frac{8}{2}=4.
 \right.
-\tag{1.153}
+\tag{1.170}
 ```
 
 **Conserved Quantities: Spacetime Symmetries**
@@ -3032,7 +3292,7 @@ Translations give the canonical energy–momentum tensor
 \left.
 T^\mu{}_\nu=i\bar\psi\gamma^\mu\partial_\nu\psi-\delta^\mu{}_\nu\mathcal L, \qquad \partial_\mu T^\mu{}_\nu=0.
 \right.
-\tag{1.154}
+\tag{1.171}
 ```
 
 The conserved four-momentum is $`P_\nu=\int d^3x\,T^0{}_\nu`$, with $`dP_\nu/dt=0`$. Its spatial components are
@@ -3041,7 +3301,7 @@ The conserved four-momentum is $`P_\nu=\int d^3x\,T^0{}_\nu`$, with $`dP_\nu/dt=
 \left.
 P_i=\int d^3x\,T^0{}_i=i\int d^3x\,\psi^\dagger\partial_i\psi,\qquad i=1,2,3.
 \right.
-\tag{1.155}
+\tag{1.172}
 ```
 
 With the metric $`(+,-,-,-)`$, $`P_i=-P^i`$. The energy is
@@ -3051,7 +3311,7 @@ With the metric $`(+,-,-,-)`$, $`P_i=-P^i`$. The energy is
 P_0=\int d^3x\,\bigl(i\psi^\dagger\dot\psi-\mathcal L\bigr)
 =\int d^3x\,\bar\psi\bigl(-i\gamma^j\partial_j+m\bigr)\psi=H_c.
 \right.
-\tag{1.156}
+\tag{1.173}
 ```
 
 With $`T^{\mu\nu}:=T^\mu{}_\rho\eta^{\rho\nu}`$, the Lorentz charge decomposes as
@@ -3060,10 +3320,10 @@ With $`T^{\mu\nu}:=T^\mu{}_\rho\eta^{\rho\nu}`$, the Lorentz charge decomposes a
 \left.
 J^{\mu\nu}=L^{\mu\nu}+S^{\mu\nu}.
 \right.
-\tag{1.157}
+\tag{1.174}
 ```
 
-The orbital part is $`L^{\mu\nu}:=\int d^3x\,(x^\mu T^{0\nu}-x^\nu T^{0\mu})`$. Substituting (1.154) and writing $`x^0=t`$ gives
+The orbital part is $`L^{\mu\nu}:=\int d^3x\,(x^\mu T^{0\nu}-x^\nu T^{0\mu})`$. Substituting (1.171) and writing $`x^0=t`$ gives
 
 ```math
 \left.
@@ -3075,10 +3335,10 @@ L^{0i}
 -x^i\bar\psi\bigl(-i\gamma^j\partial_j+m\bigr)\psi\right].
 \end{aligned}
 \right.
-\tag{1.158}
+\tag{1.175}
 ```
 
-The spin angular momentum is $`S^{\mu\nu}:=\int d^3x\,\psi^\dagger\rho_{\mathrm W}(J^{\mu\nu})\psi`$. Here $`\rho_{\mathrm W}(J^{\mu\nu})=\tfrac{i}{4}[\gamma^\mu,\gamma^\nu]`$ acts on the spinor components. Using (1.132) gives
+The spin angular momentum is $`S^{\mu\nu}:=\int d^3x\,\psi^\dagger\rho_{\mathrm W}(J^{\mu\nu})\psi`$. Here $`\rho_{\mathrm W}(J^{\mu\nu})=\tfrac{i}{4}[\gamma^\mu,\gamma^\nu]`$ acts on the spinor components. Using (1.149) gives
 
 ```math
 \left.
@@ -3091,7 +3351,7 @@ S^{0i}
 \bigl(\psi_R^\dagger\sigma^i\psi_R-\psi_L^\dagger\sigma^i\psi_L\bigr).
 \end{aligned}
 \right.
-\tag{1.159}
+\tag{1.176}
 ```
 
 For spatial indices $`i,j`$, the two terms are the orbital and spin angular momenta. The components $`J^{0i}`$ are the boost charges. On shell, $`dJ^{\mu\nu}/dt=0`$ for convergent integrals with vanishing boundary fluxes.
@@ -3105,7 +3365,7 @@ The free Dirac Lagrangian has a global $`U(1)`$ symmetry. For constant $`\alpha`
 \psi'=e^{i\alpha}\psi,\qquad
 \bar\psi'=e^{-i\alpha}\bar\psi.
 \right.
-\tag{1.160}
+\tag{1.177}
 ```
 
 The associated current is
@@ -3114,7 +3374,7 @@ The associated current is
 \left.
 j^\mu=\bar\psi\gamma^\mu\psi,\qquad \partial_\mu j^\mu=0.
 \right.
-\tag{1.161}
+\tag{1.178}
 ```
 
 The conserved charge is
@@ -3124,7 +3384,7 @@ The conserved charge is
 Q=\int d^3x\,j^0=\int d^3x\,\psi^\dagger\psi,
 \qquad \frac{dQ}{dt}=0.
 \right.
-\tag{1.162}
+\tag{1.179}
 ```
 
 For a local phase $`\lambda(x)`$, $`\mathcal L'=\mathcal L-j^\mu\partial_\mu\lambda`$; local gauge invariance requires coupling to a gauge field.
@@ -3134,7 +3394,7 @@ For a local phase $`\lambda(x)`$, $`\mathcal L'=\mathcal L-j^\mu\partial_\mu\lam
 <a id="weyl-spinor-solutions"></a>
 #### Solutions of the Dirac Equation in the Weyl Representation
 
-In terms of $`\psi_L,\psi_R`$, the Dirac equation (1.144) reads
+In terms of $`\psi_L,\psi_R`$, the Dirac equation (1.161) reads
 
 ```math
 \left.
@@ -3146,7 +3406,7 @@ i\sigma^\mu\partial_\mu\psi_R-m\psi_L=0,\\
 i\bar\sigma^\mu\partial_\mu\psi_L-m\psi_R=0.
 \end{cases}
 \right.
-\tag{1.163}
+\tag{1.180}
 ```
 
 For $`m=0`$ it reduces to the Weyl equations
@@ -3158,7 +3418,7 @@ i\bigl(\partial_t-\boldsymbol\sigma\cdot\nabla\bigr)\psi_L=0,\\
 i\bigl(\partial_t+\boldsymbol\sigma\cdot\nabla\bigr)\psi_R=0.
 \end{cases}
 \right.
-\tag{1.164}
+\tag{1.181}
 ```
 
 **Plane-Wave Solutions of the Dirac Equation**
@@ -3178,14 +3438,14 @@ i\partial_t\psi(x)&=p^0\psi(x), & -i\nabla\psi(x)&=\mathbf p\,\psi(x),\\
 \psi(x)&=w(p)e^{-ip\cdot x}, & w(p)&=\begin{pmatrix}w_L\\w_R\end{pmatrix},
 \end{aligned}
 \right.
-\tag{1.165}
+\tag{1.182}
 ```
 
 where $`w_L,w_R\in\mathbb C^2`$ are constant and $`p\cdot x=p^0t-\mathbf p\cdot\mathbf x`$.
 
 **Four-Momentum Eigenvalues**
 
-Apply $`i\gamma^\mu\partial_\mu+m`$ to the Dirac equation (1.144). With $`\Box:=\eta^{\mu\nu}\partial_\mu\partial_\nu=\partial_t^2-\nabla^2`$,
+Apply $`i\gamma^\mu\partial_\mu+m`$ to the Dirac equation (1.161). With $`\Box:=\eta^{\mu\nu}\partial_\mu\partial_\nu=\partial_t^2-\nabla^2`$,
 
 ```math
 \left.
@@ -3195,10 +3455,10 @@ Apply $`i\gamma^\mu\partial_\mu+m`$ to the Dirac equation (1.144). With $`\Box:=
  =-\bigl(\Box+m^2\bigr)\psi.
 \end{aligned}
 \right.
-\tag{1.166}
+\tag{1.183}
 ```
 
-Substituting the plane wave (1.165) gives
+Substituting the plane wave (1.182) gives
 
 ```math
 \left.
@@ -3207,10 +3467,10 @@ p^2=(p^0)^2-\mathbf p^2=m^2
 p^0=\pm E_{\mathbf p},\qquad
 E_{\mathbf p}:=\sqrt{\mathbf p^2+m^2},
 \right.
-\tag{1.167}
+\tag{1.184}
 ```
 
-while the Dirac equation (1.144) fixes the spinor on each branch,
+while the Dirac equation (1.161) fixes the spinor on each branch,
 
 ```math
 \left.
@@ -3218,14 +3478,14 @@ while the Dirac equation (1.144) fixes the spinor on each branch,
 \qquad
 \not p:=p^\mu\gamma_\mu=p^0\gamma^0-\boldsymbol\gamma\cdot\mathbf p.
 \right.
-\tag{1.168}
+\tag{1.185}
 ```
 
 **Positive-Energy Solutions $`\lvert E_{\mathbf p},\mathbf p\rangle`$**
 
 For $`p=(E_{\mathbf p},\mathbf p)`$, the plane wave is $`\psi_+(x)=u^s(p)e^{-iE_{\mathbf p}t+i\mathbf p\cdot\mathbf x}`$.
 
-*Rest frame.* Take $`m>0`$. At $`p=(m,\mathbf 0)`$ the phase is $`e^{-imt}`$. In the Weyl representation (0.12), (1.168) gives
+*Rest frame.* Take $`m>0`$. At $`p=(m,\mathbf 0)`$ the phase is $`e^{-imt}`$. In the Weyl representation (0.12), (1.185) gives
 
 ```math
 \left.
@@ -3236,7 +3496,7 @@ For $`p=(E_{\mathbf p},\mathbf p)`$, the plane wave is $`\psi_+(x)=u^s(p)e^{-iE_
 \Longrightarrow\quad u_L(\mathbf 0)&=u_R(\mathbf 0).
 \end{aligned}
 \right.
-\tag{1.169}
+\tag{1.186}
 ```
 
 There are two independent solutions,
@@ -3245,12 +3505,12 @@ There are two independent solutions,
 \left.
 u^s(\mathbf 0)=\sqrt m\begin{pmatrix}\xi^s\\\xi^s\end{pmatrix},\qquad s=1,2,
 \right.
-\tag{1.170}
+\tag{1.187}
 ```
 
 where $`\{\xi^s\}`$ is a basis of $`\mathbb C^2`$ with $`\xi^{r\dagger}\xi^s=\delta^{rs}`$.
 
-*Boost along $`z`$.* Take $`\omega_{03}=\eta`$ in (1.133), so that $`\mathbf p=(0,0,p^3)`$ and $`\tanh\eta=v=p^3/E_{\mathbf p}`$. Then
+*Boost along $`z`$.* Take $`\omega_{03}=\eta`$ in (1.150), so that $`\mathbf p=(0,0,p^3)`$ and $`\tanh\eta=v=p^3/E_{\mathbf p}`$. Then
 
 ```math
 \left.
@@ -3261,7 +3521,7 @@ where $`\{\xi^s\}`$ is a basis of $`\mathbb C^2`$ with $`\xi^{r\dagger}\xi^s=\de
 &=\mathop{\rm diag}\nolimits \bigl(e^{-\eta/2},\,e^{\eta/2},\,e^{\eta/2},\,e^{-\eta/2}\bigr),
 \end{aligned}
 \right.
-\tag{1.171}
+\tag{1.188}
 ```
 
 ```math
@@ -3272,7 +3532,7 @@ e^{\pm\eta}=\sqrt{\frac{1\pm v}{1\mp v}}=\frac{E_{\mathbf p}\pm p^3}{m},
 \qquad
 e^{\pm\eta/2}=\sqrt{\frac{E_{\mathbf p}\pm p^3}{m}}.
 \right.
-\tag{1.172}
+\tag{1.189}
 ```
 
 Hence
@@ -3283,7 +3543,7 @@ u^s(p)=\Lambda_{\frac12}u^s(\mathbf 0)
 =\mathop{\rm diag}\nolimits \Bigl(\sqrt{E_{\mathbf p}-p^3},\,\sqrt{E_{\mathbf p}+p^3},\,\sqrt{E_{\mathbf p}+p^3},\,\sqrt{E_{\mathbf p}-p^3}\Bigr)
 \begin{pmatrix}\xi^s\\\xi^s\end{pmatrix}.
 \right.
-\tag{1.173}
+\tag{1.190}
 ```
 
 With $`\xi^1=(1,0)^T`$ and $`\xi^2=(0,1)^T`$,
@@ -3297,7 +3557,7 @@ u^2(p)&=\bigl(0,\,\sqrt{E_{\mathbf p}+p^3},\,0,\,\sqrt{E_{\mathbf p}-p^3}\bigr)^
 &\lim_{\eta\to\infty}\frac{u^2(p)}{\sqrt{2E_{\mathbf p}}}&=(0,1,0,0)^T .
 \end{aligned}
 \right.
-\tag{1.174}
+\tag{1.191}
 ```
 
 *Arbitrary momentum.* For a boost along $`z`$, the two diagonal blocks of $`\sqrt m\,\Lambda_{\frac12}`$ are $`\sqrt{E_{\mathbf p}I_2\mp p^3\sigma^3}`$. Rotating the boost direction gives
@@ -3306,7 +3566,7 @@ u^2(p)&=\bigl(0,\,\sqrt{E_{\mathbf p}+p^3},\,0,\,\sqrt{E_{\mathbf p}-p^3}\bigr)^
 \left.
 \sqrt m\,\Lambda_{\frac12}=\begin{pmatrix}\sqrt{p\cdot\sigma}&0\\0&\sqrt{p\cdot\bar\sigma}\end{pmatrix}.
 \right.
-\tag{1.175}
+\tag{1.192}
 ```
 
 Here
@@ -3317,7 +3577,7 @@ p\cdot\sigma:=p_\mu\sigma^\mu=p^0I_2-\mathbf p\cdot\boldsymbol\sigma,
 \quad
 p\cdot\bar\sigma:=p_\mu\bar\sigma^\mu=p^0I_2+\mathbf p\cdot\boldsymbol\sigma,
 \right.
-\tag{1.176}
+\tag{1.193}
 ```
 
 with positive square roots. The positive-energy solutions are
@@ -3328,16 +3588,16 @@ with positive square roots. The positive-energy solutions are
 u^s(p)=\begin{pmatrix}\sqrt{p\cdot\sigma}\,\xi^s\\\sqrt{p\cdot\bar\sigma}\,\xi^s\end{pmatrix},\qquad
 p^\mu=(E_{\mathbf p},p^1,p^2,p^3).
 \right.
-\tag{1.177}
+\tag{1.194}
 ```
 
-For $`p^0=E_{\mathbf p}`$, (1.168) reads
+For $`p^0=E_{\mathbf p}`$, (1.185) reads
 
 ```math
 \left.
 \bigl(\gamma^0E_{\mathbf p}-\boldsymbol\gamma\cdot\mathbf p-m\bigr)u^s(p)=0.
 \right.
-\tag{1.178}
+\tag{1.195}
 ```
 
 *Verification.* The two Weyl blocks commute and satisfy
@@ -3351,7 +3611,7 @@ For $`p^0=E_{\mathbf p}`$, (1.168) reads
 &=\bigl((p^0)^2-\mathbf p^2\bigr)I_2=m^2I_2.
 \end{aligned}
 \right.
-\tag{1.179}
+\tag{1.196}
 ```
 
 ```math
@@ -3363,12 +3623,12 @@ For $`p^0=E_{\mathbf p}`$, (1.168) reads
 &=\begin{pmatrix}\sqrt{p\cdot\sigma}\,\bigl(\sqrt{(p\cdot\sigma)(p\cdot\bar\sigma)}-m\bigr)\xi^s\\\sqrt{p\cdot\bar\sigma}\,\bigl(\sqrt{(p\cdot\bar\sigma)(p\cdot\sigma)}-m\bigr)\xi^s\end{pmatrix}=0.
 \end{aligned}
 \right.
-\tag{1.180}
+\tag{1.197}
 ```
 
 **Negative-Energy Solutions $`\lvert -E_{\mathbf p},\mathbf p\rangle`$**
 
-For $`p=(-E_{\mathbf p},\mathbf p)`$, the plane wave is $`\psi_-(x)=\widetilde u^s(p)e^{iE_{\mathbf p}t+i\mathbf p\cdot\mathbf x}`$. Equation (1.168) gives
+For $`p=(-E_{\mathbf p},\mathbf p)`$, the plane wave is $`\psi_-(x)=\widetilde u^s(p)e^{iE_{\mathbf p}t+i\mathbf p\cdot\mathbf x}`$. Equation (1.185) gives
 
 ```math
 \left.
@@ -3376,10 +3636,10 @@ For $`p=(-E_{\mathbf p},\mathbf p)`$, the plane wave is $`\psi_-(x)=\widetilde u
 \quad\Longleftrightarrow\quad
 \bigl(\gamma^0E_{\mathbf p}-\boldsymbol\gamma\cdot(-\mathbf p)+m\bigr)\widetilde u^s(p)=0,
 \right.
-\tag{1.181}
+\tag{1.198}
 ```
 
-which is (1.178) with $`\mathbf p\to-\mathbf p`$ and $`m\to-m`$. Hence
+which is (1.195) with $`\mathbf p\to-\mathbf p`$ and $`m\to-m`$. Hence
 
 ```math
 \left.
@@ -3387,7 +3647,7 @@ which is (1.178) with $`\mathbf p\to-\mathbf p`$ and $`m\to-m`$. Hence
 =\begin{pmatrix}\sqrt{-p\cdot\sigma}\,\xi^s\\-\sqrt{-p\cdot\bar\sigma}\,\xi^s\end{pmatrix},
 \qquad p^0=-E_{\mathbf p}.
 \right.
-\tag{1.182}
+\tag{1.199}
 ```
 
 Substituting the spinor gives
@@ -3401,12 +3661,12 @@ Substituting the spinor gives
 \end{pmatrix}
 e^{\,iE_{\mathbf p}t+i\mathbf p\cdot\mathbf x}.
 \right.
-\tag{1.183}
+\tag{1.200}
 ```
 
 **Negative-Energy Solutions $`\lvert -E_{\mathbf k},-\mathbf k\rangle`$**
 
-We seek a four-momentum $`k`$ for which the negative-energy wave (1.183) has phase $`e^{+ik\cdot x}`$. Since $`E_{-\mathbf p}=E_{\mathbf p}`$, we can write
+We seek a four-momentum $`k`$ for which the negative-energy wave (1.200) has phase $`e^{+ik\cdot x}`$. Since $`E_{-\mathbf p}=E_{\mathbf p}`$, we can write
 
 ```math
 \left.
@@ -3416,7 +3676,7 @@ We seek a four-momentum $`k`$ for which the negative-energy wave (1.183) has pha
 &=\widetilde u^s(p)\,e^{\,iE_{-\mathbf p}t-i(-\mathbf p)\cdot\mathbf x}.
 \end{aligned}
 \right.
-\tag{1.184}
+\tag{1.201}
 ```
 
 Comparing the exponent with $`ik^0t-i\mathbf k\cdot\mathbf x`$ gives $`\mathbf k=-\mathbf p`$ and $`k^0=E_{-\mathbf p}`$. Since $`p^0=-E_{\mathbf p}`$, the two four-momenta satisfy
@@ -3425,29 +3685,29 @@ Comparing the exponent with $`ik^0t-i\mathbf k\cdot\mathbf x`$ gives $`\mathbf k
 \left.
 k=(E_{\mathbf k},\mathbf k)=(E_{-\mathbf p},-\mathbf p)=-p.
 \right.
-\tag{1.185}
+\tag{1.202}
 ```
 
-The spinor in (1.183) is therefore evaluated at $`p=-k`$. Denoting this same spinor by $`v^s(k)`$, we obtain
+The spinor in (1.200) is therefore evaluated at $`p=-k`$. Denoting this same spinor by $`v^s(k)`$, we obtain
 
 ```math
 \left.
 \psi_-(x)=\widetilde u^s(-k)\,e^{ik\cdot x}=v^s(k)\,e^{ik\cdot x}.
 \right.
-\tag{1.186}
+\tag{1.203}
 ```
 
-With the same spin basis $`\xi^s`$, (1.182) gives
+With the same spin basis $`\xi^s`$, (1.199) gives
 
 ```math
 \left.
 v^s(k):=\widetilde u^s(-k)
 =\begin{pmatrix}\sqrt{k\cdot\sigma}\,\xi^s\\-\sqrt{k\cdot\bar\sigma}\,\xi^s\end{pmatrix}.
 \right.
-\tag{1.187}
+\tag{1.204}
 ```
 
-At $`p=-k`$, the Dirac equation (1.168) becomes $`(\not k+m)v^s(k)=0`$. Acting with $`i\partial_\mu`$ on (1.186) gives the eigenvalue $`-k_\mu=p_\mu`$, so the energy of this mode is still $`-E_{\mathbf k}`$.
+At $`p=-k`$, the Dirac equation (1.185) becomes $`(\not k+m)v^s(k)=0`$. Acting with $`i\partial_\mu`$ on (1.203) gives the eigenvalue $`-k_\mu=p_\mu`$, so the energy of this mode is still $`-E_{\mathbf k}`$.
 
 </div>
 
@@ -3457,7 +3717,7 @@ For $`p=(E_{\mathbf p},\mathbf p)`$, the Weyl spinors are $`u^s(p)=\begin{pmatri
 
 **(1) Orthonormality**
 
-From (1.177), $`u^\dagger u=2E_{\mathbf p}\,\xi^\dagger\xi`$ and $`\bar uu=2m\,\xi^\dagger\xi`$. With $`\xi^{r\dagger}\xi^s=\delta^{rs}`$,
+From (1.194), $`u^\dagger u=2E_{\mathbf p}\,\xi^\dagger\xi`$ and $`\bar uu=2m\,\xi^\dagger\xi`$. With $`\xi^{r\dagger}\xi^s=\delta^{rs}`$,
 
 ```math
 \left.
@@ -3466,7 +3726,7 @@ u^{r\dagger}(p)\,u^s(p)&=2E_{\mathbf p}\,\delta^{rs}, &\qquad \bar u^r(p)\,u^s(p
 v^{r\dagger}(p)\,v^s(p)&=2E_{\mathbf p}\,\delta^{rs}, &\qquad \bar v^r(p)\,v^s(p)&=-2m\,\delta^{rs}.
 \end{aligned}
 \right.
-\tag{1.188}
+\tag{1.205}
 ```
 
 The particle and antiparticle spinors also satisfy
@@ -3475,7 +3735,7 @@ The particle and antiparticle spinors also satisfy
 \left.
 u^{r\dagger}(p)\,v^s(p')=v^{r\dagger}(p')\,u^s(p)=0, \qquad p':=(p^0,-\mathbf p).
 \right.
-\tag{1.189}
+\tag{1.206}
 ```
 
 **(2) Completeness (Spin Sums)**
@@ -3487,7 +3747,7 @@ With $`\sum_s\xi^s\xi^{s\dagger}=I_2`$,
 \sum_s u^s(p)\,\bar u^s(p)=\not p+m,\qquad
 \sum_s v^s(p)\,\bar v^s(p)=\not p-m.
 \right.
-\tag{1.190}
+\tag{1.207}
 ```
 
 <br><br>
@@ -3502,7 +3762,7 @@ The plane waves $`u^s(p)e^{-ip\cdot x}`$ and $`v^s(p)e^{+ip\cdot x}`$ are eigenf
 
 $`\circ`$ Spin Projection Along the $`z`$-Axis
 
-For a free Dirac mode of three-momentum $`\mathbf p`$, (1.144) gives $`H_{\mathbf p}=\boldsymbol\alpha\cdot\mathbf p+m\gamma^0`$, where $`\alpha^j:=\gamma^0\gamma^j`$. Equations (1.132) and (1.134) give the matrices in the Weyl representation. Their commutators follow from (0.8).
+For a free Dirac mode of three-momentum $`\mathbf p`$, (1.161) gives $`H_{\mathbf p}=\boldsymbol\alpha\cdot\mathbf p+m\gamma^0`$, where $`\alpha^j:=\gamma^0\gamma^j`$. Equations (1.149) and (1.151) give the matrices in the Weyl representation. Their commutators follow from (0.8).
 
 ```math
 \left.
@@ -3532,7 +3792,7 @@ m&0&p^3&p^1-ip^2\\
 \end{aligned}
 \end{gathered}
 \right.
-\tag{1.191}
+\tag{1.208}
 ```
 
 Thus $`S^3`$ commutes with $`H_{\mathbf p}`$ only when $`p^1=p^2=0`$. For $`m>0`$ in the rest frame, $`H_{\mathbf 0}=m\gamma^0`$ and $`S^3`$ can be diagonalized together. On the two-component spinors, $`S^3`$ acts as $`\sigma^3/2`$. Its orthonormal eigenbasis is
@@ -3546,10 +3806,10 @@ Thus $`S^3`$ commutes with $`H_{\mathbf p}`$ only when $`p^1=p^2=0`$. For $`m>0`
 \tfrac12\sigma^3\xi^2&=-\tfrac12\xi^2.
 \end{aligned}
 \right.
-\tag{1.192}
+\tag{1.209}
 ```
 
-Let $`\lambda_s`$ denote the spin projection for the basis spinor $`\xi^s`$. Equation (1.192) gives $`\lambda_1=+\tfrac12`$ and $`\lambda_2=-\tfrac12`$. The rest spinors (1.170) and (1.187) form a simultaneous eigenbasis of $`H_{\mathbf 0}`$ and $`S^3`$.
+Let $`\lambda_s`$ denote the spin projection for the basis spinor $`\xi^s`$. Equation (1.209) gives $`\lambda_1=+\tfrac12`$ and $`\lambda_2=-\tfrac12`$. The rest spinors (1.187) and (1.204) form a simultaneous eigenbasis of $`H_{\mathbf 0}`$ and $`S^3`$.
 
 ```math
 \left.
@@ -3562,7 +3822,7 @@ H_{\mathbf 0}v^s(\mathbf 0)&=-m v^s(\mathbf 0), &
 S^3v^s(\mathbf 0)&=\lambda_s v^s(\mathbf 0).
 \end{aligned}
 \right.
-\tag{1.193}
+\tag{1.210}
 ```
 
 Each pair of eigenvalues $`(\pm m,\lambda_s)`$ selects one spin state at $`\mathbf p=\mathbf 0`$. Boosting these states gives the basis at momentum $`p`$ with the same rest-frame spin label $`s`$.
@@ -3574,7 +3834,7 @@ Each pair of eigenvalues $`(\pm m,\lambda_s)`$ selects one spin state at $`\math
 
 $`\circ`$ Helicity
 
-For a plane wave of three-momentum $`\mathbf p\neq\mathbf 0`$, helicity is the spin projection along $`\mathbf p`$. Write $`h_{\mathbf p}`$ for its matrix on that momentum eigenspace. In the Weyl representation (1.191),
+For a plane wave of three-momentum $`\mathbf p\neq\mathbf 0`$, helicity is the spin projection along $`\mathbf p`$. Write $`h_{\mathbf p}`$ for its matrix on that momentum eigenspace. In the Weyl representation (1.208),
 
 ```math
 \left.
@@ -3593,7 +3853,7 @@ H_{\mathbf p}
 \end{pmatrix}.
 \end{aligned}
 \right.
-\tag{1.194}
+\tag{1.211}
 ```
 
 The two diagonal blocks of $`h_{\mathbf p}`$ are identical. Since $`(\boldsymbol\sigma\cdot\mathbf p)^2=|\mathbf p|^2 I_2`$ by (0.7), direct multiplication gives
@@ -3607,7 +3867,7 @@ m\,\boldsymbol\sigma\cdot\mathbf p&|\mathbf p|^2 I_2
 \end{pmatrix},
 \qquad [h_{\mathbf p},H_{\mathbf p}]=0.
 \right.
-\tag{1.195}
+\tag{1.212}
 ```
 
 Thus for any nonzero momentum we can choose a simultaneous eigenbasis of energy and helicity. Let $`\mathbf p/|\mathbf p|=(\sin\theta\cos\varphi,\sin\theta\sin\varphi,\cos\theta)`$. With $`\lambda_1=+\tfrac12`$ and $`\lambda_2=-\tfrac12`$, an orthonormal basis for spin along this direction is
@@ -3626,12 +3886,12 @@ e^{i\varphi}\sin\theta&-\cos\theta
 =\lambda_s\xi^s.
 \end{gathered}
 \right.
-\tag{1.196}
+\tag{1.213}
 ```
 
-For momentum along $`+z`$, $`\theta=0`$ and these spinors reduce to (1.192). At $`\mathbf p=\mathbf 0`$ the projection axis is undefined.
+For momentum along $`+z`$, $`\theta=0`$ and these spinors reduce to (1.209). At $`\mathbf p=\mathbf 0`$ the projection axis is undefined.
 
-Use the same $`\xi^s`$ from (1.196) in $`u^s(p)`$ and $`v^s(p)`$, with $`p=(E_{\mathbf p},\mathbf p)`$. Since $`\mathbf p\cdot\boldsymbol\sigma`$ acts on $`\xi^s`$ as $`2\lambda_s|\mathbf p|`$, (1.177) and (1.187) give
+Use the same $`\xi^s`$ from (1.213) in $`u^s(p)`$ and $`v^s(p)`$, with $`p=(E_{\mathbf p},\mathbf p)`$. Since $`\mathbf p\cdot\boldsymbol\sigma`$ acts on $`\xi^s`$ as $`2\lambda_s|\mathbf p|`$, (1.194) and (1.204) give
 
 ```math
 \left.
@@ -3646,10 +3906,10 @@ u^s(p)&=\begin{pmatrix}
 \end{pmatrix}.
 \end{aligned}
 \right.
-\tag{1.197}
+\tag{1.214}
 ```
 
-The phase $`e^{-ip\cdot x}`$ has momentum $`\mathbf p`$, while $`e^{+ip\cdot x}`$ has momentum $`-\mathbf p`$. Both spinors in (1.197) have spin projection $`\lambda_s`$ along $`\mathbf p`$. For the second wave, helicity is measured along $`-\mathbf p`$, so $`h_{-\mathbf p}=-h_{\mathbf p}`$. The joint eigenvalue equations are
+The phase $`e^{-ip\cdot x}`$ has momentum $`\mathbf p`$, while $`e^{+ip\cdot x}`$ has momentum $`-\mathbf p`$. Both spinors in (1.214) have spin projection $`\lambda_s`$ along $`\mathbf p`$. For the second wave, helicity is measured along $`-\mathbf p`$, so $`h_{-\mathbf p}=-h_{\mathbf p}`$. The joint eigenvalue equations are
 
 ```math
 \left.
@@ -3660,7 +3920,7 @@ H_{-\mathbf p}v^s(p)&=-E_{\mathbf p}\,v^s(p), &
 h_{-\mathbf p}v^s(p)&=-\lambda_s v^s(p).
 \end{aligned}
 \right.
-\tag{1.198}
+\tag{1.215}
 ```
 
 </div>
@@ -3691,7 +3951,7 @@ where
 \gamma^5=\frac{i}{4!}\epsilon_{\mu\nu\rho\sigma}\gamma^\mu\gamma^\nu\gamma^\rho\gamma^\sigma,
 \qquad \epsilon_{0123}=+1,
 \right.
-\tag{1.199}
+\tag{1.216}
 ```
 
 which agrees with (0.17). Under $`\psi\to\Lambda_{\frac12}\psi`$, $`\bar\psi\to\bar\psi\Lambda_{\frac12}^{-1}`$,
@@ -3706,7 +3966,7 @@ which agrees with (0.17). Under $`\psi\to\Lambda_{\frac12}\psi`$, $`\bar\psi\to\
 \bar\psi\gamma^5\psi&\xrightarrow{\ \Lambda\ }\det[\Lambda]\,\bar\psi\gamma^5\psi\qquad\text{(pseudoscalar)}.
 \end{aligned}
 \right.
-\tag{1.200}
+\tag{1.217}
 ```
 
 **Proof** (for $`\gamma^5`$)
@@ -3720,7 +3980,7 @@ which agrees with (0.17). Under $`\psi\to\Lambda_{\frac12}\psi`$, $`\bar\psi\to\
 =\det[\Lambda]\,\gamma^5.
 \end{aligned}
 \right.
-\tag{1.201}
+\tag{1.218}
 ```
 
 **Chirality**
@@ -3731,7 +3991,7 @@ which agrees with (0.17). Under $`\psi\to\Lambda_{\frac12}\psi`$, $`\bar\psi\to\
 \qquad
 \gamma^5\begin{pmatrix}0\\\psi_R\end{pmatrix}=\begin{pmatrix}0\\\psi_R\end{pmatrix}.
 \right.
-\tag{1.202}
+\tag{1.219}
 ```
 
 The left- and right-handed projection operators are
@@ -3746,7 +4006,7 @@ P_LP_R=P_RP_L=0,\\
 P_L^n=P_L,\quad P_R^n=P_R.
 \end{cases}
 \right.
-\tag{1.203}
+\tag{1.220}
 ```
 
 **Vector and Axial Currents**
@@ -3756,10 +4016,10 @@ P_L^n=P_L,\quad P_R^n=P_R.
 j^\mu:=\bar\psi\gamma^\mu\psi,\qquad
 j^{\mu5}:=\bar\psi\gamma^\mu\gamma^5\psi.
 \right.
-\tag{1.204}
+\tag{1.221}
 ```
 
-The Euler–Lagrange equation of (1.142) for $`\psi`$ is $`-i\partial_\mu\bar\psi\gamma^\mu-m\bar\psi=0`$. Together with (1.144),
+The Euler–Lagrange equation of (1.159) for $`\psi`$ is $`-i\partial_\mu\bar\psi\gamma^\mu-m\bar\psi=0`$. Together with (1.161),
 
 ```math
 \left.
@@ -3768,7 +4028,7 @@ The Euler–Lagrange equation of (1.142) for $`\psi`$ is $`-i\partial_\mu\bar\ps
 \quad\Longrightarrow\quad
 \int d^3x\,\bar\psi\gamma^0\psi=\text{const}.
 \right.
-\tag{1.205}
+\tag{1.222}
 ```
 
 **Helicity**
@@ -3778,10 +4038,10 @@ The Euler–Lagrange equation of (1.142) for $`\psi`$ is $`-i\partial_\mu\bar\ps
 h:=\frac{\mathbf p}{|\mathbf p|}\cdot\mathbf S,\qquad
 \mathbf S:=\frac12\begin{pmatrix}\boldsymbol\sigma&0\\0&\boldsymbol\sigma\end{pmatrix}.
 \right.
-\tag{1.206}
+\tag{1.223}
 ```
 
-For $`\mathbf p=(0,0,p^3)`$ with $`p^3>0`$, the spinors (1.174) satisfy $`h\,u^1=\frac12u^1`$ and $`h\,u^2=-\frac12u^2`$.
+For $`\mathbf p=(0,0,p^3)`$ with $`p^3>0`$, the spinors (1.191) satisfy $`h\,u^1=\frac12u^1`$ and $`h\,u^2=-\frac12u^2`$.
 
 
 <br><br>
@@ -3798,7 +4058,7 @@ For a real vector field with $`m>0`$,
 \left.
 F_{\mu\nu}:=\partial_\mu A_\nu-\partial_\nu A_\mu.
 \right.
-\tag{1.207}
+\tag{1.224}
 ```
 
 The Proca Lagrangian is
@@ -3808,7 +4068,7 @@ The Proca Lagrangian is
 \mathcal L=-\frac14F_{\mu\nu}F^{\mu\nu}
 +\frac12m^2A_\mu A^\mu.
 \right.
-\tag{1.208}
+\tag{1.225}
 ```
 
 ```math
@@ -3819,7 +4079,7 @@ The Proca Lagrangian is
 \qquad
 (\partial_\mu\partial^\mu+m^2)A^\nu=0.
 \right.
-\tag{1.209}
+\tag{1.226}
 ```
 
 Here $`\partial_\mu A^\mu=0`$ follows from the equations of motion.
@@ -3836,7 +4096,7 @@ Choose $`A_\mu`$ as canonical coordinates. All brackets below are at equal time:
 \qquad
 \Pi^i=\dot A_i-\partial_iA_0.
 \right.
-\tag{1.210}
+\tag{1.227}
 ```
 
 The equal-time canonical bracket is
@@ -3846,7 +4106,7 @@ The equal-time canonical bracket is
 \{A_\mu(\mathbf x),\Pi^\nu(\mathbf y)\}_{\mathrm{PB}}
 =\delta_\mu{}^\nu\delta^{(3)}(\mathbf x-\mathbf y).
 \right.
-\tag{1.211}
+\tag{1.228}
 ```
 
 With vanishing spatial surface terms,
@@ -3861,7 +4121,7 @@ H_c&=\int d^3x\left[
 H_T&=H_c+\int d^3x\,u\,\Pi^0.
 \end{aligned}
 \right.
-\tag{1.212}
+\tag{1.229}
 ```
 
 **Second-Class Constraints**
@@ -3871,7 +4131,7 @@ H_T&=H_c+\int d^3x\,u\,\Pi^0.
 \chi_1:=\Pi^0\approx0, \qquad
 \chi_2:=\partial_i\Pi^i+m^2A_0\approx0.
 \right.
-\tag{1.213}
+\tag{1.230}
 ```
 
 Their equal-time bracket is
@@ -3881,7 +4141,7 @@ Their equal-time bracket is
 \{\chi_1(\mathbf x),\chi_2(\mathbf y)\}_{\mathrm{PB}}
 =-m^2\delta^{(3)}(\mathbf x-\mathbf y).
 \right.
-\tag{1.214}
+\tag{1.231}
 ```
 
 The number of physical degrees of freedom per point is
@@ -3890,7 +4150,7 @@ The number of physical degrees of freedom per point is
 \left.
 N_{\mathrm{physical}}=4-\frac22=3.
 \right.
-\tag{1.215}
+\tag{1.232}
 ```
 
 Preserving $`\chi_2`$ fixes $`u=\sum_i\partial_iA_i`$; there are no further constraints.
@@ -3905,7 +4165,7 @@ Eliminating $`\Pi^0`$ and $`A_0`$ gives
 \left.
 A_0=-\frac{\partial_i\Pi^i}{m^2}.
 \right.
-\tag{1.216}
+\tag{1.233}
 ```
 
 Substituting into the Hamiltonian yields
@@ -3918,7 +4178,7 @@ H_{\mathrm{red}}=\int d^3x\left[
 +\frac{(\partial_i\Pi^i)^2}{2m^2}
 \right]\ge0.
 \right.
-\tag{1.217}
+\tag{1.234}
 ```
 
 **Conserved Quantities: Spacetime Symmetries**
@@ -3929,14 +4189,14 @@ For the canonical variables $`A_\mu`$, translations give
 \left.
 T^\mu{}_\nu=-F^{\mu\rho}\partial_\nu A_\rho-\delta^\mu{}_\nu\mathcal L, \qquad \partial_\mu T^\mu{}_\nu=0.
 \right.
-\tag{1.218}
+\tag{1.235}
 ```
 
 ```math
 \left.
 P_\nu=\int d^3x\,T^0{}_\nu, \qquad \frac{dP_\nu}{dt}=0.
 \right.
-\tag{1.219}
+\tag{1.236}
 ```
 
 With $`T^{\mu\nu}:=T^\mu{}_\rho\eta^{\rho\nu}`$, the Lorentz charges include the vector spin contribution:
@@ -3950,14 +4210,14 @@ x^\mu T^{0\nu}-x^\nu T^{0\mu}
 \qquad
 \frac{dJ^{\mu\nu}}{dt}=0.
 \right.
-\tag{1.220}
+\tag{1.237}
 ```
 
 These are conserved on shell, with convergent integrals and vanishing boundary fluxes.
 
 **Conserved Quantities: Internal and Gauge Symmetries**
 
-For $`m>0`$, the mass term breaks the Maxwell gauge symmetry $`A_\mu\mapsto A_\mu+\partial_\mu\lambda(x)`$. The real Proca field has no complex $`U(1)`$ phase symmetry, so this model has no corresponding phase charge. Its constraint $`\partial_i\Pi^i+m^2A_0=0`$ is second class, as in (1.213)–(1.214).
+For $`m>0`$, the mass term breaks the Maxwell gauge symmetry $`A_\mu\mapsto A_\mu+\partial_\mu\lambda(x)`$. The real Proca field has no complex $`U(1)`$ phase symmetry, so this model has no corresponding phase charge. Its constraint $`\partial_i\Pi^i+m^2A_0=0`$ is second class, as in (1.230)–(1.231).
 
 <br><br>
 
@@ -3975,7 +4235,7 @@ m^2p_\mu\epsilon^\mu&=0.
 \quad\Longrightarrow\quad
 p^2=m^2,\qquad p_\mu\epsilon^\mu=0
 \right.
-\tag{1.221}
+\tag{1.238}
 ```
 
 for a nonzero mode with $`m>0`$.
@@ -3990,7 +4250,7 @@ p_\mu\epsilon_r^\mu(p)=0,
 \qquad
 \epsilon_{r\mu}^*(p)\epsilon_s^\mu(p)=-\delta_{rs}.
 \right.
-\tag{1.222}
+\tag{1.239}
 ```
 
 Their polarization sum is
@@ -4000,7 +4260,7 @@ Their polarization sum is
 \sum_{r=1}^3\epsilon_r^\mu(p)\epsilon_r^{\nu*}(p)
 =-\eta^{\mu\nu}+\frac{p^\mu p^\nu}{m^2}.
 \right.
-\tag{1.223}
+\tag{1.240}
 ```
 
 
@@ -4013,7 +4273,7 @@ At rest, one may take $`\epsilon_r^\mu=(0,\mathbf e_r)`$ for an orthonormal spat
 \epsilon_3^\mu(p)=\left(\frac{|\mathbf p|}{m},
 \frac{E_{\mathbf p}}{m}\frac{\mathbf p}{|\mathbf p|}\right).
 \right.
-\tag{1.224}
+\tag{1.241}
 ```
 
 The real field is a superposition of these three modes, with $`p^0=E_{\mathbf p}`$:
@@ -4026,7 +4286,7 @@ a_r(\mathbf p)\epsilon_r^\mu(p)e^{-ip\cdot x}
 +a_r^*(\mathbf p)\epsilon_r^{\mu*}(p)e^{+ip\cdot x}
 \right].
 \right.
-\tag{1.225}
+\tag{1.242}
 ```
 
 Here $`a_r(\mathbf p)`$ are classical complex amplitudes; the transversality condition is imposed by the field equation, not by a gauge choice.
@@ -4043,7 +4303,7 @@ Here $`a_r(\mathbf p)`$ are classical complex amplitudes; the transversality con
 \left.
 \mathcal L=-\frac14F_{\mu\nu}F^{\mu\nu}.
 \right.
-\tag{1.226}
+\tag{1.243}
 ```
 
 The field equation is
@@ -4052,7 +4312,7 @@ The field equation is
 \left.
 \partial_\mu F^{\mu\nu}=0.
 \right.
-\tag{1.227}
+\tag{1.244}
 ```
 
 The local gauge transformation is
@@ -4061,7 +4321,7 @@ The local gauge transformation is
 \left.
 A_\mu'=A_\mu+\partial_\mu\lambda(x).
 \right.
-\tag{1.228}
+\tag{1.245}
 ```
 
 **Hamiltonian and First-Class Constraints**
@@ -4070,7 +4330,7 @@ A_\mu'=A_\mu+\partial_\mu\lambda(x).
 \left.
 \Pi^\mu=F^{\mu0}.
 \right.
-\tag{1.229}
+\tag{1.246}
 ```
 
 The canonical and total Hamiltonians are
@@ -4084,7 +4344,7 @@ H_c&=\int d^3x\left[
 H_T&=H_c+\int d^3x\,u\,\Pi^0.
 \end{aligned}
 \right.
-\tag{1.230}
+\tag{1.247}
 ```
 
 The primary and secondary constraints are
@@ -4094,7 +4354,7 @@ The primary and secondary constraints are
 \chi_1:=\Pi^0\approx0, \qquad
 \chi_2:=\partial_i\Pi^i\approx0.
 \right.
-\tag{1.231}
+\tag{1.248}
 ```
 
 Both constraints are first class:
@@ -4105,7 +4365,7 @@ Both constraints are first class:
 \qquad
 a,b=1,2.
 \right.
-\tag{1.232}
+\tag{1.249}
 ```
 
 The number of physical degrees of freedom per point is
@@ -4114,7 +4374,7 @@ The number of physical degrees of freedom per point is
 \left.
 N_{\mathrm{physical}}=4-2=2.
 \right.
-\tag{1.233}
+\tag{1.250}
 ```
 
 **Coulomb Gauge and Physical Hamiltonian**
@@ -4129,7 +4389,7 @@ A_0=0,
 \qquad
 \partial_i\Pi^i=0.
 \right.
-\tag{1.234}
+\tag{1.251}
 ```
 
 The Hamiltonian for the transverse field is
@@ -4141,7 +4401,7 @@ H_{\mathrm{physical}}
 \frac12\sum_i(\Pi^i)^2+\frac14\sum_{i,j}(F_{ij})^2
 \right]\ge0.
 \right.
-\tag{1.235}
+\tag{1.252}
 ```
 
 The remaining canonical variables are transverse.
@@ -4154,14 +4414,14 @@ The canonical energy–momentum tensor and four-momentum are
 \left.
 T^\mu{}_\nu=-F^{\mu\rho}\partial_\nu A_\rho-\delta^\mu{}_\nu\mathcal L, \qquad \partial_\mu T^\mu{}_\nu=0.
 \right.
-\tag{1.236}
+\tag{1.253}
 ```
 
 ```math
 \left.
 P_\nu=\int d^3x\,T^0{}_\nu, \qquad \frac{dP_\nu}{dt}=0.
 \right.
-\tag{1.237}
+\tag{1.254}
 ```
 
 With $`T^{\mu\nu}:=T^\mu{}_\rho\eta^{\rho\nu}`$, the rotation and boost charges are
@@ -4175,20 +4435,20 @@ x^\mu T^{0\nu}-x^\nu T^{0\mu}
 \qquad
 \frac{dJ^{\mu\nu}}{dt}=0.
 \right.
-\tag{1.238}
+\tag{1.255}
 ```
 
 These charges are conserved on shell when the integrals converge and boundary fluxes vanish. The canonical densities depend on the gauge; the integrated charges are invariant under gauge transformations whose boundary terms vanish.
 
 **Conserved Quantities: Internal and Gauge Symmetries**
 
-The local transformation in (1.228) gives a Noether identity and the Gauss constraint. For smooth source-free fields on all of $`\mathbb R^3`$,
+The local transformation in (1.245) gives a Noether identity and the Gauss constraint. For smooth source-free fields on all of $`\mathbb R^3`$,
 
 ```math
 \left.
 \partial_\nu\partial_\mu F^{\mu\nu}\equiv0.
 \right.
-\tag{1.239}
+\tag{1.256}
 ```
 
 The Gauss constraint reads
@@ -4197,7 +4457,7 @@ The Gauss constraint reads
 \left.
 \partial_i\Pi^i=0.
 \right.
-\tag{1.240}
+\tag{1.257}
 ```
 
 The electric flux through a sphere at infinity is
@@ -4206,7 +4466,7 @@ The electric flux through a sphere at infinity is
 \left.
 Q_{\mathrm{el}}:=\lim_{R\to\infty}\oint_{|\mathbf x|=R}\Pi^i\,dS_i=0.
 \right.
-\tag{1.241}
+\tag{1.258}
 ```
 
 There is no independent matter $`U(1)`$ number in this free-field model. Nonzero electric flux requires sources, singularities, or different boundary conditions.
@@ -4224,7 +4484,7 @@ There is no independent matter $`U(1)`$ number in this free-field model. Nonzero
 \quad\Longrightarrow\quad
 \partial_\mu\partial^\mu A^\nu=0.
 \right.
-\tag{1.242}
+\tag{1.259}
 ```
 
 The residual gauge freedom is
@@ -4236,7 +4496,7 @@ A_\mu\mapsto A_\mu+\partial_\mu\lambda,
 \partial_\mu\partial^\mu\lambda=0
 \quad\text{(residual gauge freedom).}
 \right.
-\tag{1.243}
+\tag{1.260}
 ```
 
 
@@ -4250,7 +4510,7 @@ p^2=0,
 \qquad
 p^0=|\mathbf p|>0.
 \right.
-\tag{1.244}
+\tag{1.261}
 ```
 
 The polarization obeys
@@ -4259,7 +4519,7 @@ The polarization obeys
 \left.
 p_\mu\epsilon^\mu=0.
 \right.
-\tag{1.245}
+\tag{1.262}
 ```
 
 Residual gauge transformations identify
@@ -4268,7 +4528,7 @@ Residual gauge transformations identify
 \left.
 \epsilon^\mu\sim\epsilon^\mu+\lambda p^\mu.
 \right.
-\tag{1.246}
+\tag{1.263}
 ```
 
 In the last expression, $`\lambda`$ is an arbitrary complex coefficient of a residual plane-wave gauge transformation. The constraint and this equivalence leave two physical polarizations. A Coulomb-gauge basis satisfies
@@ -4280,7 +4540,7 @@ In the last expression, $`\lambda`$ is an arbitrary complex coefficient of a res
 \boldsymbol\epsilon_r^*(p)\cdot\boldsymbol\epsilon_s(p)=\delta_{rs},
 \qquad r,s=1,2.
 \right.
-\tag{1.247}
+\tag{1.264}
 ```
 
 Their spatial polarization sum is
@@ -4290,7 +4550,7 @@ Their spatial polarization sum is
 \sum_{r=1}^2\epsilon_r^i(p)\epsilon_r^{j*}(p)
 =\delta^{ij}-\frac{p^ip^j}{|\mathbf p|^2}.
 \right.
-\tag{1.248}
+\tag{1.265}
 ```
 
 For source-free wave packets, the real field in this gauge is, with $`p^0=|\mathbf p|`$,
@@ -4303,7 +4563,7 @@ a_r(\mathbf p)\epsilon_r^\mu(p)e^{-ip\cdot x}
 +a_r^*(\mathbf p)\epsilon_r^{\mu*}(p)e^{+ip\cdot x}
 \right].
 \right.
-\tag{1.249}
+\tag{1.266}
 ```
 
 The $`a_r(\mathbf p)`$ are classical complex amplitudes. Other gauge representatives follow by adding $`\partial^\mu\lambda(x)`$.
@@ -4314,7 +4574,7 @@ The $`a_r(\mathbf p)`$ are classical complex amplitudes. Other gauge representat
 ## 2. Operator Quantization
 
 
-The first viewpoint in [Section 1.4](#classical-dynamics) naturally leads to Operator quantization: spatial position labels the degrees of freedom, while time remains the evolution parameter. 
+The first viewpoint in [Section 1.4](#classical-dynamics) naturally leads to operator quantization: spatial position labels the degrees of freedom, while time remains the evolution parameter. 
 
 
 <br><br>
@@ -4340,7 +4600,7 @@ For example, the position and momentum operators are the most basic observables.
 
 ```math
 \left.
-\frac{d \hat O}{dt} - \frac{\partial \hat O}{\partial t} = 0
+\frac{d\hat O_S}{dt}-\frac{\partial\hat O_S}{\partial t}=0.
 \right.
 \tag{2.1}
 ```
@@ -4349,14 +4609,14 @@ Hence
 
 ```math
 \left.
-\frac{d\hat q_i}{dt}=\frac{\partial\hat q_i}{\partial t}=0,
+\frac{d\hat q_{S,a}}{dt}=\frac{\partial\hat q_{S,a}}{\partial t}=0,
 \qquad
-\frac{d\hat p_i}{dt}=\frac{\partial\hat p_i}{\partial t}=0.
+\frac{d\hat p_{S,a}}{dt}=\frac{\partial\hat p_{S,a}}{\partial t}=0.
 \right.
 \tag{2.2}
 ```
 
-The time dependence of the states comes from the dynamics; as one of the axioms of quantum mechanics, it is given by the celebrated Schrödinger equation
+The time dependence of the states comes from the dynamics; as one of the axioms of quantum mechanics, it is given by the Schrödinger equation
 
 ```math
 \left.
@@ -4365,20 +4625,24 @@ i\frac{\partial}{\partial t}|\psi_S(t)\rangle=\hat H_S|\psi_S(t)\rangle.
 \tag{2.3}
 ```
 
-Note that the form of $`\hat H_S`$ in the equation may change with time; accordingly, the solution of the Schrödinger equation takes three forms.
+**Solutions of the Schrödinger Equation**
 
-(1) $`\frac{\partial \hat H_S}{\partial t} = 0`$ 
+Because the form of $`\hat H_S`$ in (2.3) may depend explicitly on time, the solution with initial state $`|\psi_S(t_0)\rangle`$ takes three forms.
 
+<div style="margin-left: 2em;">
 
+$`\circ`$ (1) $`\partial\hat H_S/\partial t = 0`$
+
+When $`\hat H_S`$ has no explicit time dependence,
 
 ```math
 \left.
-|\psi_S(t)\rangle=e^{-i\hat H_S(t-t_0)}\,|\psi_S(t_0)\rangle .
+|\psi_S(t)\rangle=e^{-i\hat H_S(t-t_0)}\,|\psi_S(t_0)\rangle,
 \right.
 \tag{2.4}
 ```
 
-where the exponential of an operator is defined by the power series:
+where the exponential of an operator is defined by the power series
 
 ```math
 \left.
@@ -4387,34 +4651,41 @@ e^{\hat O}:=\sum_{n=0}^{\infty}\frac{1}{n!}\,\hat O^n.
 \tag{2.5}
 ```
 
-(2) $`\frac{\partial\hat H_S}{\partial t}\neq0`$, but $`[\hat H_S(t),\hat H_S(t')]=0`$ for all $`t,t'`$
+$`\circ`$ (2) $`\partial\hat H_S/\partial t\neq 0`$, with $`[\hat H_S(t),\hat H_S(t')]=0`$ for all $`t,t'`$
+
+When $`\hat H_S(t)`$ commutes with itself at different times,
 
 ```math
 \left.
-|\psi_S(t)\rangle=\exp\Bigl(-i\int_{t_0}^{t}d\tau\,\hat H_S(\tau)\Bigr)\,|\psi_S(t_0)\rangle ,
+|\psi_S(t)\rangle=\exp\Bigl(-i\int_{t_0}^{t}d\tau\,\hat H_S(\tau)\Bigr)\,|\psi_S(t_0)\rangle,
 \right.
 \tag{2.6}
 ```
 
-where
+where the integrated operator is defined by its matrix elements
 
 ```math
 \left.
-\langle \psi_1 | \int_{t_0}^{t}d\tau\,\hat H_S(\tau) |  \psi_2  \rangle  := \int_{t_0}^{t}d\tau\,\langle\psi_1 |\hat H_S(\tau)|\psi_2\rangle
+\langle\psi_1|\int_{t_0}^{t}d\tau\,\hat H_S(\tau)|\psi_2\rangle
+:=\int_{t_0}^{t}d\tau\,\langle\psi_1|\hat H_S(\tau)|\psi_2\rangle.
 \right.
 \tag{2.7}
 ```
 
-One can show that
+Its $`n`$-th power satisfies
 
 ```math
 \left.
-\langle \psi_1 | [\int_{t_0}^{t}d\tau\,\hat H_S(\tau)]^n |  \psi_2  \rangle  = \int_{t_0}^{t}...\int_{t_0}^{t}d\tau_1 ... d\tau_n\,\langle\psi_1 |\hat H_S(\tau_1)...\hat H_S(\tau_n)|\psi_2\rangle
+\begin{aligned}
+&\langle\psi_1|\Bigl(\int_{t_0}^{t}d\tau\,\hat H_S(\tau)\Bigr)^n|\psi_2\rangle\\
+&\quad=\int_{t_0}^{t}\cdots\int_{t_0}^{t}d\tau_1\cdots d\tau_n\,
+\langle\psi_1|\hat H_S(\tau_1)\cdots\hat H_S(\tau_n)|\psi_2\rangle.
+\end{aligned}
 \right.
 \tag{2.8}
 ```
 
-
+By the product rule and the commutativity of $`\hat H_S`$ at different times,
 
 ```math
 \left.
@@ -4434,37 +4705,37 @@ Hence
 \begin{aligned}
 \frac{\partial}{\partial t}\exp\Bigl(-i\int_{t_0}^{t}d\tau\,\hat H_S(\tau)\Bigr)
 &=\sum_{n=1}^{\infty}\frac{(-i)^n}{n!}\,n\,\hat H_S(t)\Bigl(\int_{t_0}^{t}d\tau\,\hat H_S(\tau)\Bigr)^{n-1}\\
-&=-i\hat H_S(t)\exp\Bigl(-i\int_{t_0}^{t}d\tau\,\hat H_S(\tau)\Bigr).
+&=-i\hat H_S(t)\exp\Bigl(-i\int_{t_0}^{t}d\tau\,\hat H_S(\tau)\Bigr),
 \end{aligned}
 \right.
 \tag{2.10}
 ```
 
-With these formulas one verifies that the solution indeed has the form given above.
+which confirms that (2.6) solves (2.3).
 
+$`\circ`$ (3) $`[\hat H_S(t),\hat H_S(t')]\neq 0`$ for some $`t,t'`$
 
-
-(3) $`[\hat H_S(t),\hat H_S(t')]\neq0`$ for some $`t,t'`$
+In the general noncommuting case, for $`t\ge t_0`$,
 
 ```math
 \left.
-|\psi_S(t)\rangle=\mathcal T\exp\Bigl(-i\int_{t_0}^{t}d\tau\,\hat H_S(\tau)\Bigr)\,|\psi_S(t_0)\rangle ,
+|\psi_S(t)\rangle=\mathcal T\exp\Bigl(-i\int_{t_0}^{t}d\tau\,\hat H_S(\tau)\Bigr)\,|\psi_S(t_0)\rangle,
 \right.
 \tag{2.11}
 ```
 
-where the time-ordered exponential is defined by the series (the Dyson series):
+where the time-ordered exponential is defined by the Dyson series
 
 ```math
 \left.
 \mathcal T\exp\Bigl(-i\int_{t_0}^{t}d\tau\,\hat H_S(\tau)\Bigr)
 :=\sum_{n=0}^{\infty}\frac{(-i)^n}{n!}\int_{t_0}^{t}d\tau_1\cdots\int_{t_0}^{t}d\tau_n\,
-\mathcal T[\hat H_S(\tau_1)\cdots\hat H_S(\tau_n)],
+\mathcal T[\hat H_S(\tau_1)\cdots\hat H_S(\tau_n)].
 \right.
 \tag{2.12}
 ```
 
-The time-ordered product $`\mathcal T`$ orders the operators with time decreasing from left to right:
+The time-ordered product $`\mathcal T`$ orders operators with time decreasing from left to right:
 
 ```math
 \left.
@@ -4474,16 +4745,18 @@ The time-ordered product $`\mathcal T`$ orders the operators with time decreasin
 \tag{2.13}
 ```
 
-The case of $`n`$ operators is analogous.
+and analogously for $`n`$ operators.
 
-One can show that
+*Direct verification.* For $`t\ge t_0`$, differentiating the $`n`$-fold integral with respect to the upper limit $`t`$ yields $`n`$ equal contributions; in each one the evaluated argument $`t`$ is the latest time, so $`\mathcal T`$ places $`\hat H_S(t)`$ leftmost:
 
 ```math
 \left.
-\frac{\partial}{\partial t}\int_{t_0}^{t}d\tau_1\cdots\int_{t_0}^{t}d\tau_n\,
-\mathcal T[\hat H_S(\tau_1)\cdots\hat H_S(\tau_n)]
-=n\,\hat H_S(t)\int_{t_0}^{t}d\tau_1\cdots\int_{t_0}^{t}d\tau_{n-1}\,
-\mathcal T[\hat H_S(\tau_1)\cdots\hat H_S(\tau_{n-1})],
+\begin{aligned}
+\frac{\partial}{\partial t}&\int_{t_0}^{t}d\tau_1\cdots\int_{t_0}^{t}d\tau_n\,
+\mathcal T[\hat H_S(\tau_1)\cdots\hat H_S(\tau_n)]\\
+&=n\,\hat H_S(t)\int_{t_0}^{t}d\tau_1\cdots\int_{t_0}^{t}d\tau_{n-1}\,
+\mathcal T[\hat H_S(\tau_1)\cdots\hat H_S(\tau_{n-1})].
+\end{aligned}
 \right.
 \tag{2.14}
 ```
@@ -4493,18 +4766,18 @@ Hence
 ```math
 \left.
 \begin{aligned}
-\frac{\partial}{\partial t}\mathcal T\exp\Bigl(-i\int_{t_0}^{t}d\tau\,\hat H_S(\tau)\Bigr)
-&=\sum_{n=1}^{\infty}\frac{(-i)^n}{n!}\,n\,\hat H_S(t)\int_{t_0}^{t}d\tau_1\cdots\int_{t_0}^{t}d\tau_{n-1}\,
+&\frac{\partial}{\partial t}\mathcal T\exp\Bigl(-i\int_{t_0}^{t}d\tau\,\hat H_S(\tau)\Bigr)\\
+&\quad=\sum_{n=1}^{\infty}\frac{(-i)^n}{n!}\,n\,\hat H_S(t)\int_{t_0}^{t}d\tau_1\cdots\int_{t_0}^{t}d\tau_{n-1}\,
 \mathcal T[\hat H_S(\tau_1)\cdots\hat H_S(\tau_{n-1})]\\
-&=-i\hat H_S(t)\,\mathcal T\exp\Bigl(-i\int_{t_0}^{t}d\tau\,\hat H_S(\tau)\Bigr).
+&\quad=-i\hat H_S(t)\,\mathcal T\exp\Bigl(-i\int_{t_0}^{t}d\tau\,\hat H_S(\tau)\Bigr).
 \end{aligned}
 \right.
 \tag{2.15}
 ```
 
-If $`[\hat H_S(t),\hat H_S(t')]=0`$ for all $`t,t'`$, then $`\mathcal T`$ can be dropped and the above reduces to case (2); if they do not commute, the second equality of the power identity in case (2) fails and $`\mathcal T`$ must be kept.
+If $`[\hat H_S(t),\hat H_S(t')]=0`$ for all $`t,t'`$, then $`\mathcal T`$ can be dropped and (2.11) reduces to case (2); otherwise the second equality in (2.9) fails and $`\mathcal T`$ must be kept.
 
-This series can be obtained by integrating the Schrödinger equation and iterating:
+*Derivation by iteration.* Integrating (2.3) from $`t_0`$ to $`t`$ ($`t\ge t_0`$) and iterating gives
 
 ```math
 \left.
@@ -4512,33 +4785,31 @@ This series can be obtained by integrating the Schrödinger equation and iterati
 |\psi_S(t)\rangle
 &=|\psi_S(t_0)\rangle-i\int_{t_0}^{t}d\tau_1\,\hat H_S(\tau_1)\,|\psi_S(\tau_1)\rangle\\
 &=\Bigl[1+(-i)\int_{t_0}^{t}d\tau_1\,\hat H_S(\tau_1)
-+(-i)^2\int_{t_0}^{t}d\tau_1\int_{t_0}^{\tau_1}d\tau_2\,\hat H_S(\tau_1)\hat H_S(\tau_2)+\cdots\Bigr]|\psi_S(t_0)\rangle ,
++(-i)^2\int_{t_0}^{t}d\tau_1\int_{t_0}^{\tau_1}d\tau_2\,\hat H_S(\tau_1)\hat H_S(\tau_2)+\cdots\Bigr]|\psi_S(t_0)\rangle,
 \end{aligned}
 \right.
 \tag{2.16}
 ```
 
-where the $`n`$-th term is integrated over $`t\ge\tau_1\ge\cdots\ge\tau_n\ge t_0`$, with operators at later times to the left.
-
-$`\mathcal T[\hat H_S(\tau_1)\cdots\hat H_S(\tau_n)]`$ is symmetric under permutations of $`\tau_1,\ldots,\tau_n`$; the cube $`[t_0,t]^n`$ splits into $`n!`$ regions according to the ordering of the $`\tau_i`$, each contributing equally, and on $`\tau_1>\cdots>\tau_n`$ the time-ordered product is the ordered product.
-
-Hence
+where the $`n`$-th term is integrated over $`t\ge\tau_1\ge\cdots\ge\tau_n\ge t_0`$, with operators at later times to the left. Since $`\mathcal T[\hat H_S(\tau_1)\cdots\hat H_S(\tau_n)]`$ is symmetric under permutations of $`\tau_1,\ldots,\tau_n`$, the cube $`[t_0,t]^n`$ splits into $`n!`$ regions according to the ordering of the $`\tau_i`$, each contributing equally, and on $`\tau_1>\cdots>\tau_n`$ the time-ordered product coincides with the ordered product. Thus
 
 ```math
 \left.
 \int_{t_0}^{t}d\tau_1\int_{t_0}^{\tau_1}d\tau_2\cdots\int_{t_0}^{\tau_{n-1}}d\tau_n\,
 \hat H_S(\tau_1)\cdots\hat H_S(\tau_n)
 =\frac1{n!}\int_{t_0}^{t}d\tau_1\cdots\int_{t_0}^{t}d\tau_n\,
-\mathcal T[\hat H_S(\tau_1)\cdots\hat H_S(\tau_n)],
+\mathcal T[\hat H_S(\tau_1)\cdots\hat H_S(\tau_n)].
 \right.
 \tag{2.17}
 ```
 
-Substituting this gives the defining series of the time-ordered exponential.
+Substituting (2.17) into (2.16) yields the Dyson series (2.12).
+
+</div>
 
 **Evolution Operator**
 
-In each case the solution is linear in $`|\psi_S(t_0)\rangle`$:
+In all three cases the solution is linear in $`|\psi_S(t_0)\rangle`$:
 
 ```math
 \left.
@@ -4547,40 +4818,43 @@ In each case the solution is linear in $`|\psi_S(t_0)\rangle`$:
 \tag{2.18}
 ```
 
-where
+where the time-evolution operator $`\hat U_S(t,t_0)`$ satisfies
+
 ```math
 \left.
 i\frac{\partial}{\partial t}\hat U_S(t,t_0)=\hat H_S(t)\,\hat U_S(t,t_0),
 \qquad
-\hat U_S(t_0,t_0)=1.
+\hat U_S(t_0,t_0)=1,
 \right.
 \tag{2.19}
 ```
 
-The evolution operator $`\hat U_S(t,t_0)`$ is the operator exponential acting on $`|\psi_S(t_0)\rangle`$ in the three cases above.
+and is given by the operator exponential in (2.4), (2.6), and (2.12) respectively.
 
-It is easy to show that
+Because $`\hat H_S(t)`$ is Hermitian ($`\hat H_S(t)^\dagger=\hat H_S(t)`$) and the solution of (2.19) is unique, $`\hat U_S`$ obeys the composition law, unitarity, and adjoint relation:
+
 ```math
 \left.
-\hat U_S(t_2,t_0) = \hat U_S(t_2,t_1) \hat U_S(t_1,t_0)
+\hat U_S(t_2,t_0)=\hat U_S(t_2,t_1)\,\hat U_S(t_1,t_0),
 \right.
 \tag{2.20}
 ```
 
 ```math
 \left.
-\hat U_S(t,t_0)^\dagger  \hat U_S(t,t_0) = \hat 1
+\hat U_S(t,t_0)^\dagger\hat U_S(t,t_0)=\hat U_S(t,t_0)\hat U_S(t,t_0)^\dagger=1,
 \right.
 \tag{2.21}
 ```
 
-
 ```math
 \left.
-\hat U_S(t,t_0)^\dagger = \hat U_S(t_0,t)
+\hat U_S(t,t_0)^\dagger=\hat U_S(t_0,t).
 \right.
 \tag{2.22}
 ```
+
+For $`t<t_0`$ in case (3), (2.22) gives $`\hat U_S(t,t_0)=\hat U_S(t_0,t)^\dagger`$, where $`\hat U_S(t_0,t)`$ is given by (2.12).
 
 <br><br>
 
@@ -4589,35 +4863,37 @@ It is easy to show that
 
 **The dynamics is carried entirely by the operators; states do not evolve in time.**
 
-The Heisenberg picture is obtained from the Schrödinger picture by the transformation
-
-```math
-\left.
-\begin{gathered}
-|\psi_H(t)\rangle:=\hat U_S(t,0)^\dagger\,|\psi_S(t)\rangle=|\psi_S(0)\rangle,\\[4pt]
-\hat O_H(t):=\hat U_S(t,0)^\dagger\,\hat O_S(t)\,\hat U_S(t,0).
-\end{gathered}
-\right.
-\tag{2.23}
-```
-
-Since the pictures are taken to coincide at $`t=0`$, we abbreviate $`\hat U_S(t,0)`$ as $`\hat U_S`$ below.
-
-The two pictures give the same expectation values
-
-```math
-\left.
-\langle\psi_H(t)| \hat O_H(t) |\psi_H(t)\rangle =
-\langle\psi_H(t)|\hat U_S^\dagger \hat U_S \hat O_H(t) \hat U_S^\dagger \hat U_S|\psi_H(t)\rangle=\langle\psi_S(t)|\hat O_S(t)|\psi_S(t)\rangle
-\right.
-\tag{2.24}
-```
-
-We now compute the time dependence of states and operators in the Heisenberg picture
+The Heisenberg picture is obtained from the Schrödinger picture by the unitary transformation
 
 ```math
 \left.
 \begin{aligned}
+|\psi_H(t)\rangle &:= \hat U_S(t,0)^\dagger\,|\psi_S(t)\rangle=|\psi_S(0)\rangle,\\
+\hat O_H(t) &:= \hat U_S(t,0)^\dagger\,\hat O_S(t)\,\hat U_S(t,0).
+\end{aligned}
+\right.
+\tag{2.23}
+```
+
+Since the pictures coincide at $`t=0`$, we abbreviate $`\hat U_S(t,0)`$ as $`\hat U_S`$ below. By (2.21) and (2.23), the two pictures give the same expectation values:
+
+```math
+\left.
+\langle\psi_H(t)|\hat O_H(t)|\psi_H(t)\rangle
+=\langle\psi_S(t)|\hat U_S\bigl(\hat U_S^\dagger\hat O_S(t)\hat U_S\bigr)\hat U_S^\dagger|\psi_S(t)\rangle
+=\langle\psi_S(t)|\hat O_S(t)|\psi_S(t)\rangle.
+\right.
+\tag{2.24}
+```
+
+**Equations of Motion**
+
+Differentiating (2.23) and using (2.1), (2.19), $`\hat H_S(t)^\dagger=\hat H_S(t)`$, and (2.21) gives the time dependence of states and operators in the Heisenberg picture:
+
+```math
+\left.
+\begin{aligned}
+i\frac{\partial}{\partial t}|\psi_H(t)\rangle &= 0,\\[4pt]
 \frac{d\hat O_H}{dt}
 &=\Bigl(\frac{\partial\hat U_S}{\partial t}\Bigr)^\dagger\hat O_S\,\hat U_S
 +\hat U_S^\dagger\,\frac{d\hat O_S}{dt}\,\hat U_S
@@ -4632,7 +4908,7 @@ We now compute the time dependence of states and operators in the Heisenberg pic
 
 where $`\hat H_H(t):=\hat U_S^\dagger\hat H_S(t)\,\hat U_S`$ and $`(\partial\hat O_S/\partial t)_H:=\hat U_S^\dagger(\partial\hat O_S/\partial t)\,\hat U_S`$.
 
-In cases (1) and (2), $`\hat U_S(t,0)`$ commutes with $`\hat H_S(t)`$, so $`\hat H_H(t)=\hat H_S(t)`$.
+In cases (1) and (2), $`\hat U_S(t,0)`$ commutes with $`\hat H_S(t)`$, so $`\hat H_H(t)=\hat H_S(t)`$. A third picture, the interaction picture, is introduced in [Section 4.1](#interaction-picture) for perturbation theory.
 
 
 
@@ -5310,7 +5586,7 @@ S:\{\text{paths}\}&\to\mathbb R,\\
 \tag{3.31}
 ```
 
-In the path integral the field takes the place of the path: a path (3.30) is a classical field (1.63) restricted to $`[t_i,t_f]\times\mathbb R^3`$. Paths are therefore denoted by $`\Psi`$, and the integrals below are over field configurations.
+In the path integral the field takes the place of the path: a path (3.30) is a classical field (1.80) restricted to $`[t_i,t_f]\times\mathbb R^3`$. Paths are therefore denoted by $`\Psi`$, and the integrals below are over field configurations.
 
 Below, $`\int d^4x:=\int_{t_i}^{t_f}dt\int_{\mathbb R^3}d^3x`$.
 
@@ -5576,7 +5852,7 @@ For a translation-invariant scalar functional measure, with functional boundary 
 
 **Action**
 
-Take $`n=1`$, $`\mathrm{Conf}=\mathbb R`$ and $`V(\phi)=\frac12m^2\phi^2+\frac1{3!}\lambda\phi^3`$ in (3.29), and denote the path $`\Psi`$ of (3.30) by $`\phi`$. With $`\Box:=\partial_\mu\partial^\mu`$ as in (1.127),
+Take $`n=1`$, $`\mathrm{Conf}=\mathbb R`$ and $`V(\phi)=\frac12m^2\phi^2+\frac1{3!}\lambda\phi^3`$ in (3.29), and denote the path $`\Psi`$ of (3.30) by $`\phi`$. With $`\Box:=\partial_\mu\partial^\mu`$ as in (1.144),
 
 ```math
 \left.
@@ -5664,7 +5940,7 @@ Let $`\mathcal E:=(-\nabla^2+m^2)^{1/2}`$, i.e. $`\mathcal E\,e^{i\mathbf p\cdot
 
 so $`\chi`$ has only positive frequencies at $`t_f`$ and only negative frequencies at $`t_i`$.
 
-For $`S_0`$ the vacuum is $`|0\rangle`$ of (2.36). At $`t=0`$ the Schrödinger-picture operators are $`\hat\phi(\mathbf x)=\hat\phi_I(0,\mathbf x)`$ and $`\hat\pi(\mathbf x)=\partial_0\hat\phi_I(0,\mathbf x)`$ by (4.2) and (1.115). Inverting (2.34), and acting with $`\hat\pi(\mathbf x)`$ as $`-i\,\delta/\delta\Phi(\mathbf x)`$ on $`\langle\Phi|0\rangle`$,
+For $`S_0`$ the vacuum is $`|0\rangle`$ of (2.36). At $`t=0`$ the Schrödinger-picture operators are $`\hat\phi(\mathbf x)=\hat\phi_I(0,\mathbf x)`$ and $`\hat\pi(\mathbf x)=\partial_0\hat\phi_I(0,\mathbf x)`$ by (4.2) and (1.132). Inverting (2.34), and acting with $`\hat\pi(\mathbf x)`$ as $`-i\,\delta/\delta\Phi(\mathbf x)`$ on $`\langle\Phi|0\rangle`$,
 
 ```math
 \left.
@@ -5829,11 +6105,11 @@ For $`r=3`$ the lowest order is $`m=1`$. Of the $`15`$ pairings of $`z_1,z_2,z_3
 <a id="path-integral-second-class"></a>
 #### Path Integrals with Second-Class Constraints: The Proca Field
 
-The Proca Lagrangian (1.208) is singular, $`\Pi^0=0`$ in (1.210), and its constraints (1.213) are second class (1.214).
+The Proca Lagrangian (1.225) is singular, $`\Pi^0=0`$ in (1.227), and its constraints (1.230) are second class (1.231).
 
 **Reduced Phase Space**
 
-By (1.211), $`\{\chi_1(\mathbf x),\chi_1(\mathbf y)\}_{\mathrm{PB}}=\{\chi_2(\mathbf x),\chi_2(\mathbf y)\}_{\mathrm{PB}}=0`$, so with (1.214), $`(C^{-1})_{11}=(C^{-1})_{22}=0`$. Among $`\{A_j,\chi_a\}_{\mathrm{PB}}`$ and $`\{\Pi^j,\chi_a\}_{\mathrm{PB}}`$, only $`\{A_j,\chi_2\}_{\mathrm{PB}}\neq0`$. Hence (1.109) gives
+By (1.228), $`\{\chi_1(\mathbf x),\chi_1(\mathbf y)\}_{\mathrm{PB}}=\{\chi_2(\mathbf x),\chi_2(\mathbf y)\}_{\mathrm{PB}}=0`$, so with (1.231), $`(C^{-1})_{11}=(C^{-1})_{22}=0`$. Among $`\{A_j,\chi_a\}_{\mathrm{PB}}`$ and $`\{\Pi^j,\chi_a\}_{\mathrm{PB}}`$, only $`\{A_j,\chi_2\}_{\mathrm{PB}}\neq0`$. Hence (1.126) gives
 
 ```math
 \left.
@@ -5843,7 +6119,7 @@ By (1.211), $`\{\chi_1(\mathbf x),\chi_1(\mathbf y)\}_{\mathrm{PB}}=\{\chi_2(\ma
 \tag{3.71}
 ```
 
-With (1.213) imposed strongly, $`\Pi^0=0`$ and $`A_0`$ is given by (1.216). The canonical variables are $`A_j,\Pi^j`$, and the Hamiltonian (1.217) splits as $`H_{\mathrm{red}}=H_\Pi+H_A`$:
+With (1.230) imposed strongly, $`\Pi^0=0`$ and $`A_0`$ is given by (1.233). The canonical variables are $`A_j,\Pi^j`$, and the Hamiltonian (1.234) splits as $`H_{\mathrm{red}}=H_\Pi+H_A`$:
 
 ```math
 \left.
@@ -5895,11 +6171,11 @@ K(\Phi_f,\Phi_i)&:={}_S\langle\Phi_f|\hat U_S(t_f,t_i)|\Phi_i\rangle_S\\
 \tag{3.75}
 ```
 
-with $`\mathcal H_{\mathrm{red}}`$ the integrand of (1.217).
+with $`\mathcal H_{\mathrm{red}}`$ the integrand of (1.234).
 
 **Constraints in the Measure**
 
-At each $`t_k`$, $`0\le k\le N`$, insert $`1=\int\mathcal D\Pi^0\,\delta[\Pi^0]\int\mathcal DA_0\,\delta[A_0+\partial_j\Pi^j/m^2]`$, where $`\mathcal DA_0\,\mathcal D\Pi^0:=\prod_{\mathbf x}dA_0(\mathbf x)\,d\Pi^0(\mathbf x)`$ and $`\delta[f]:=\prod_{\mathbf x}\delta(f(\mathbf x))`$. On the support, $`\Pi^0\dot A_0=0`$, and the integrand $`\mathcal H_c`$ of $`H_c`$ in (1.212) equals $`\mathcal H_{\mathrm{red}}`$. Pointwise, $`\delta(A_0+\partial_j\Pi^j/m^2)=m^2\delta(\chi_2)`$, and by (1.214), $`|\det C|^{1/2}=\prod_{\mathbf x}m^2`$. Hence
+At each $`t_k`$, $`0\le k\le N`$, insert $`1=\int\mathcal D\Pi^0\,\delta[\Pi^0]\int\mathcal DA_0\,\delta[A_0+\partial_j\Pi^j/m^2]`$, where $`\mathcal DA_0\,\mathcal D\Pi^0:=\prod_{\mathbf x}dA_0(\mathbf x)\,d\Pi^0(\mathbf x)`$ and $`\delta[f]:=\prod_{\mathbf x}\delta(f(\mathbf x))`$. On the support, $`\Pi^0\dot A_0=0`$, and the integrand $`\mathcal H_c`$ of $`H_c`$ in (1.229) equals $`\mathcal H_{\mathrm{red}}`$. Pointwise, $`\delta(A_0+\partial_j\Pi^j/m^2)=m^2\delta(\chi_2)`$, and by (1.231), $`|\det C|^{1/2}=\prod_{\mathbf x}m^2`$. Hence
 
 ```math
 \left.
@@ -5909,7 +6185,7 @@ K(\Phi_f,\Phi_i)=\int_{\Phi_i}^{\Phi_f}\mathcal DA_\mu\,\mathcal D\Pi^\mu\,|\det
 \tag{3.76}
 ```
 
-with only $`A_j`$ fixed at $`t_i`$ and $`t_f`$. For general second-class constraints, (3.76) holds with $`\chi_1,\chi_2`$ replaced by the $`\chi_a^{\mathrm{sc}}`$ and $`C`$ by (1.108).
+with only $`A_j`$ fixed at $`t_i`$ and $`t_f`$. For general second-class constraints, (3.76) holds with $`\chi_1,\chi_2`$ replaced by the $`\chi_a^{\mathrm{sc}}`$ and $`C`$ by (1.125).
 
 **Lagrangian Path Integral**
 
@@ -5937,7 +6213,7 @@ Substitute (3.77) into (3.75) and integrate $`A_0\partial_j\Pi^j`$ by parts in s
 \tag{3.78}
 ```
 
-The $`\Pi^j`$ integrals are Gaussian with field-independent coefficients, as in (3.24). By (1.208),
+The $`\Pi^j`$ integrals are Gaussian with field-independent coefficients, as in (3.24). By (1.225),
 
 ```math
 \left.
@@ -7970,7 +8246,7 @@ g_2W_\mu^aT^a+g_1YB_\mu
 
 Write $`\ell_L=(\nu_L,l_L)^T`$ and $`Q_L=(u_L,d_L)^T`$ in the index $`i`$. Then $`\overline{\ell_L}\gamma^\mu T^+\ell_L=\overline{\nu_L}\gamma^\mu l_L`$ and $`\overline{Q_L}\gamma^\mu T^+Q_L=\overline{u_L}\gamma^\mu d_L`$, while $`T^\pm=T^3=0`$ on $`E_R`$, $`u_R`$, $`d_R`$. 
 
-Since $`\bar\psi_1\gamma^\mu\psi_2=\overline{P_L\psi_1}\gamma^\mu P_L\psi_2+\overline{P_R\psi_1}\gamma^\mu P_R\psi_2`$ by (1.203), the $`A_\mu^{\mathrm{em}}`$ terms combine into the Dirac fields $`l:=l_L+E_R`$, $`u:=u_L+u_R`$ and $`d:=d_L+d_R`$. 
+Since $`\bar\psi_1\gamma^\mu\psi_2=\overline{P_L\psi_1}\gamma^\mu P_L\psi_2+\overline{P_R\psi_1}\gamma^\mu P_R\psi_2`$ by (1.220), the $`A_\mu^{\mathrm{em}}`$ terms combine into the Dirac fields $`l:=l_L+E_R`$, $`u:=u_L+u_R`$ and $`d:=d_L+d_R`$. 
 
 Substituting (5.88) into (5.87), the lepton terms are
 
@@ -8092,7 +8368,7 @@ g(x):=e^{i\theta^a(x)T^a}\in SU(3).
 \tag{5.96}
 ```
 
-This is the internal transformation (1.87) with $`g`$ now depending on $`x`$. The quark fields transform as
+This is the internal transformation (1.104) with $`g`$ now depending on $`x`$. The quark fields transform as
 
 ```math
 \left.
