@@ -1,11 +1,944 @@
-> English, part 3/5 · [Complete file](QFT.md) · [1](QFT-en-part-01.md) · [2](QFT-en-part-02.md) · [3](QFT-en-part-03.md) · [4](QFT-en-part-04.md) · [5](QFT-en-part-05.md)
+> English, part 3/6 · [Complete file](QFT.md) · [1](QFT-en-part-01.md) · [2](QFT-en-part-02.md) · [3](QFT-en-part-03.md) · [4](QFT-en-part-04.md) · [5](QFT-en-part-05.md) · [6](QFT-en-part-06.md)
+
+<a id="canonical-quantization"></a>
+<a id="canonical-commutation-relations"></a>
+### 2.2 Canonical Quantization
+
+Consider a field $`\phi:\mathbb R^4\to\mathbb R^n`$ without Dirac constraints, with components $`\phi_a`$.
+
+The Lagrangian density is a smooth function
+
+```math
+\left.
+\begin{aligned}
+\mathcal L:\mathbb R^n\times(\mathbb R^n)^4&\to\mathbb R,\\
+(x,y^\mu)&\mapsto\mathcal L(x,y^\mu),
+\end{aligned}
+\right.
+\tag{2.26}
+```
+
+where $`y^\mu\in\mathbb R^n`$, $`\mu=0,\ldots,3`$.
+
+Write $`\mathcal L|_\phi`$ and $`\frac{\partial\mathcal L}{\partial y^\mu_a}\big|_\phi`$ for $`\mathcal L`$ and its partial derivatives evaluated at $`\bigl(\phi(x),\partial_\mu\phi(x)\bigr)`$; they are functions of $`x`$.
+
+The Lagrangian is
+
+```math
+\left.
+L(t):=\int d^3x\,\mathcal L|_\phi(t,\mathbf x).
+\right.
+\tag{2.27}
+```
+
+At each fixed time, the field values form an infinite set of generalized coordinates:
+
+```math
+\left.
+i\longleftrightarrow(a,\mathbf x),
+\qquad
+q_i(t)\longleftrightarrow\phi_a(t,\mathbf x).
+\right.
+\tag{2.28}
+```
+
+**Conjugate momentum**
+
+The momentum density conjugate to $`\phi_a(t,\mathbf x)`$ is
+
+```math
+\left.
+\pi_a(t,\mathbf x)
+:=
+\frac{\partial\mathcal L}{\partial y^0_a}\Big|_\phi(t,\mathbf x).
+\right.
+\tag{2.29}
+```
+
+**Poisson brackets and commutation relations**
+
+The classical fields obey the equal-time canonical Poisson brackets
+
+```math
+\left.
+\begin{aligned}
+\{\phi_a(t,\mathbf x),\pi_b(t,\mathbf y)\}_{\mathrm{PB}}
+&=\delta_{ab}\delta^{(3)}(\mathbf x-\mathbf y),\\
+\{\phi_a(t,\mathbf x),\phi_b(t,\mathbf y)\}_{\mathrm{PB}}
+&=\{\pi_a(t,\mathbf x),\pi_b(t,\mathbf y)\}_{\mathrm{PB}}=0.
+\end{aligned}
+\right.
+\tag{2.30}
+```
+
+Canonical quantization promotes the fields and their conjugate momenta to operators and replaces these fundamental Poisson brackets according to
+
+```math
+\left.
+\{\ ,\ \}_{\mathrm{PB}}
+\longrightarrow
+\frac{1}{i}[\ ,\ ].
+\right.
+\tag{2.31}
+```
+
+Thus,
+
+```math
+\left.
+\begin{aligned}
+[\hat\phi_a(t,\mathbf x),\hat\pi_b(t,\mathbf y)]
+&=i\,\delta_{ab}\delta^{(3)}(\mathbf x-\mathbf y),\\
+[\hat\phi_a(t,\mathbf x),\hat\phi_b(t,\mathbf y)]
+&=[\hat\pi_a(t,\mathbf x),\hat\pi_b(t,\mathbf y)]=0.
+\end{aligned}
+\right.
+\tag{2.32}
+```
+
+Here $`\delta_{ab}\delta^{(3)}(\mathbf x-\mathbf y)`$ generalizes the Kronecker delta $`\delta_{ij}`$ to the field labels $`(a,\mathbf x)`$.
+
+<br><br>
+
+<a id="free-real-scalar-field-quantization"></a>
+#### Quantization of the Free Real Scalar Field
+
+For a free field of mass $`m`$, use the Lorentz-invariant measure $`d\Pi_{\mathbf p}`$ and positive-energy four-momentum $`p`$:
+
+```math
+\left.
+E_{\mathbf p}=\sqrt{\mathbf p^2+m^2},\qquad p^0=E_{\mathbf p},\qquad d\Pi_{\mathbf p}:=\frac{d^3p}{(2\pi)^3\,2E_{\mathbf p}}.
+\right.
+\tag{2.33}
+```
+
+The free field has the mode expansion
+
+```math
+\left.
+\hat\phi_I(x)=\int d\Pi_{\mathbf p}\left(\hat a_{\mathbf p}e^{-ip\cdot x}+\hat a_{\mathbf p}^\dagger e^{+ip\cdot x}\right).
+\right.
+\tag{2.34}
+```
+
+The vacuum is normalized to one. The creation operators define covariantly normalized one-particle states:
+
+```math
+\left.
+[\hat a_{\mathbf p},\hat a_{\mathbf q}^\dagger]=2E_{\mathbf p}(2\pi)^3\delta^{(3)}(\mathbf p-\mathbf q),\qquad
+[\hat a_{\mathbf p},\hat a_{\mathbf q}]=[\hat a_{\mathbf p}^\dagger,\hat a_{\mathbf q}^\dagger]=0.
+\right.
+\tag{2.35}
+```
+
+The vacuum and one-particle states satisfy
+
+```math
+\left.
+\hat a_{\mathbf p}|0\rangle=0,\qquad |\mathbf p\rangle:=\hat a_{\mathbf p}^\dagger|0\rangle.
+\right.
+\tag{2.36}
+```
+
+Their inner product is
+
+```math
+\left.
+\langle\mathbf p|\mathbf q\rangle=2E_{\mathbf p}(2\pi)^3\delta^{(3)}(\mathbf p-\mathbf q).
+\right.
+\tag{2.37}
+```
+
+Normal ordering, denoted by colons, places creation operators to the left of annihilation operators. With the vacuum energy subtracted,
+
+```math
+\left.
+:\hat H_0:=\int d\Pi_{\mathbf p}\,E_{\mathbf p}\,\hat a_{\mathbf p}^\dagger\hat a_{\mathbf p},\qquad
+:\hat{\mathbf P}:=\int d\Pi_{\mathbf p}\,\mathbf p\,\hat a_{\mathbf p}^\dagger\hat a_{\mathbf p}.
+\right.
+\tag{2.38}
+```
+
+The number operator is
+
+```math
+\left.
+\hat N=\int d\Pi_{\mathbf p}\,\hat a_{\mathbf p}^\dagger\hat a_{\mathbf p}.
+\right.
+\tag{2.39}
+```
+
+<br><br>
+
+<a id="quantization-with-dirac-brackets"></a>
+### 2.3 Quantization with Dirac Brackets
+
+<a id="complex-scalar-field-quantization"></a>
+#### Quantization of the Complex Scalar Field
+
+<br><br>
+
+<a id="dirac-field-quantization"></a>
+#### Quantization of the Dirac Field
+
+**Free Dirac Field**
+
+Using the spinors and their normalization in [Section 1.7](QFT-en-part-02.md#dirac-field), the operators $`\hat b_{\mathbf p}^s`$ and $`\hat c_{\mathbf p}^s`$ annihilate particles and antiparticles, respectively:
+
+```math
+\left.
+\hat\psi_I(x)=\sum_{s=1}^{2}\int d\Pi_{\mathbf p}\left(\hat b_{\mathbf p}^s u^s(p)e^{-ip\cdot x}+\hat c_{\mathbf p}^{s\dagger}v^s(p)e^{+ip\cdot x}\right).
+\right.
+\tag{2.40}
+```
+
+Fermionic quantization uses anticommutators; $`\alpha,\beta`$ below are Dirac component indices. All mode anticommutators not displayed vanish, and both annihilation operators annihilate $`|0\rangle`$.
+
+```math
+\left.
+\{\hat b_{\mathbf p}^r,\hat b_{\mathbf q}^{s\dagger}\}=\{\hat c_{\mathbf p}^r,\hat c_{\mathbf q}^{s\dagger}\}=2E_{\mathbf p}(2\pi)^3\delta^{rs}\delta^{(3)}(\mathbf p-\mathbf q).
+\right.
+\tag{2.41}
+```
+
+The equal-time field anticommutators are
+
+```math
+\left.
+\begin{aligned}
+\{\hat\psi_{I,\alpha}(t,\mathbf x),\hat\psi_{I,\beta}^\dagger(t,\mathbf y)\}&=\delta_{\alpha\beta}\delta^{(3)}(\mathbf x-\mathbf y),\\
+\{\hat\psi_{I,\alpha}(t,\mathbf x),\hat\psi_{I,\beta}(t,\mathbf y)\}&=0.
+\end{aligned}
+\right.
+\tag{2.42}
+```
+
+Fermionic normal ordering includes a minus sign for every interchange of fermionic operators. The normal-ordered energy, momentum, and net fermion number are
+
+```math
+\left.
+\begin{aligned}
+:\hat H_0:&=\sum_s\int d\Pi_{\mathbf p}\,E_{\mathbf p}\left(\hat b_{\mathbf p}^{s\dagger}\hat b_{\mathbf p}^s+\hat c_{\mathbf p}^{s\dagger}\hat c_{\mathbf p}^s\right),\\
+:\hat{\mathbf P}:&=\sum_s\int d\Pi_{\mathbf p}\,\mathbf p\left(\hat b_{\mathbf p}^{s\dagger}\hat b_{\mathbf p}^s+\hat c_{\mathbf p}^{s\dagger}\hat c_{\mathbf p}^s\right).
+\end{aligned}
+\right.
+\tag{2.43}
+```
+
+The net fermion number is
+
+```math
+\left.
+\hat Q:=\int d^3x:\hat\psi_I^\dagger\hat\psi_I:
+=\sum_s\int d\Pi_{\mathbf p}\left(\hat b_{\mathbf p}^{s\dagger}\hat b_{\mathbf p}^s-\hat c_{\mathbf p}^{s\dagger}\hat c_{\mathbf p}^s\right).
+\right.
+\tag{2.44}
+```
+
+<br><br>
+
+<a id="proca-field-quantization"></a>
+#### Quantization of the Proca Field
+
+<br><br>
+
+<a id="gupta-bleuler-quantization"></a>
+### 2.4 Gupta–Bleuler Quantization
+
+<br><br>
+
+<a id="symmetry"></a>
+### 2.5 Symmetry
+
+<a id="ward-identity"></a>
+#### Ward Identity
+
+<br><br>
+
+<a id="qft-ch3"></a>
+## 3. Path Integrals
+
+<a id="path-integrals-in-quantum-mechanics"></a>
+### 3.1 Path Integrals in Quantum Mechanics
+
+**Principle**
+
+Consider a system with $`n`$ degrees of freedom.
+
+- **Configuration space**: $`\mathrm{Conf}=\mathbb R^n`$.
+- **Dynamical structure**: the Lagrangian
+
+```math
+\left.
+\begin{aligned}
+L:\mathbb R^n\times\mathbb R^n&\to\mathbb R,\\
+(x,y)&\mapsto\sum_{a=1}^n\frac12m_ay_a^2-V(x),
+\end{aligned}
+\right.
+\tag{3.1}
+```
+
+in which $`m_a>0`$ and $`V:\mathbb R^n\to\mathbb R`$ is smooth.
+
+- **Paths**: for $`t_i<t_f`$,
+
+```math
+\left.
+\begin{aligned}
+C:[t_i,t_f]&\to\mathrm{Conf},\\
+t&\mapsto C(t).
+\end{aligned}
+\right.
+\tag{3.2}
+```
+
+- **Action**: the functional on paths
+
+```math
+\left.
+\begin{aligned}
+S:\{\text{paths}\}&\to\mathbb R,\\
+C&\mapsto S[C]:=\int_{t_i}^{t_f}dt\,L\bigl(C(t),\dot C(t)\bigr).
+\end{aligned}
+\right.
+\tag{3.3}
+```
+
+**Quantization**
+
+- **Initial configuration**:
+
+```math
+\left.
+\begin{aligned}
+Q_i:\{t_i\}&\to\mathrm{Conf},\\
+t_i&\mapsto q_i.
+\end{aligned}
+\right.
+\tag{3.4}
+```
+
+- **Final configuration**:
+
+```math
+\left.
+\begin{aligned}
+Q_f:\{t_f\}&\to\mathrm{Conf},\\
+t_f&\mapsto q_f.
+\end{aligned}
+\right.
+\tag{3.5}
+```
+
+- **Transition kernel**: the integral over the paths with these endpoints,
+
+```math
+\left.
+K(Q_f,Q_i):=\int_{C(t_i)=Q_i(t_i)}^{C(t_f)=Q_f(t_f)}\mathcal DC\,e^{iS[C]},
+\right.
+\tag{3.6}
+```
+
+also written $`\int_{Q_i}^{Q_f}\mathcal DC\,e^{iS[C]}`$.
+
+**Exact Definition of the Transition Kernel**
+
+Divide $`[t_i,t_f]`$ into $`N+1`$ steps.
+
+- **Measure**:
+
+```math
+\left.
+\Delta t:=\frac{t_f-t_i}{N+1},\qquad t_k:=t_i+k\,\Delta t\quad(k=0,\ldots,N+1).
+\right.
+\tag{3.7}
+```
+
+The time-sliced measure is
+
+```math
+\left.
+\mathcal DC:=\lim_{N\to\infty}\mathcal N_N\prod_{k=1}^Nd^nC(t_k),\qquad
+\mathcal N_N:=\prod_{a=1}^n\Bigl(\frac{m_a}{2\pi i\,\Delta t}\Bigr)^{\frac{N+1}{2}},
+\right.
+\tag{3.8}
+```
+
+so that $`t_0=t_i`$ and $`t_{N+1}=t_f`$, with $`d^nC(t_k):=\prod_{a=1}^ndC_a(t_k)`$.
+
+- **Action**:
+
+```math
+\left.
+S[C]=\lim_{N\to\infty}\Delta t\sum_{k=0}^NL\Bigl(C(t_k),\frac{C(t_{k+1})-C(t_k)}{\Delta t}\Bigr).
+\right.
+\tag{3.9}
+```
+
+Thus (3.6) means
+
+```math
+\left.
+K(Q_f,Q_i)=\lim_{N\to\infty}\mathcal N_N\int\prod_{k=1}^Nd^nC(t_k)\,
+\exp\biggl[i\,\Delta t\sum_{k=0}^NL\Bigl(C(t_k),\frac{C(t_{k+1})-C(t_k)}{\Delta t}\Bigr)\biggr],
+\right.
+\tag{3.10}
+```
+
+with $`C(t_0):=q_i`$, $`C(t_{N+1}):=q_f`$, and each $`C(t_k)`$, $`1\le k\le N`$, integrated over $`\mathrm{Conf}`$.
+
+**Generating Functional and Functional Derivative**
+
+For a source $`J:[t_i,t_f]\to\mathbb R^n`$, with $`J\cdot C:=\sum_{a=1}^nJ_aC_a`$,
+
+```math
+\left.
+K^J(Q_f,Q_i):=\int_{Q_i}^{Q_f}\mathcal DC\,\exp\Bigl(i\int_{t_i}^{t_f}dt\,\bigl[L\bigl(C(t),\dot C(t)\bigr)+J(t)\cdot C(t)\bigr]\Bigr).
+\right.
+\tag{3.11}
+```
+
+$`K^J(Q_f,Q_i)`$ is the generating functional. In the sliced form (3.10) the source adds $`i\,\Delta t\sum_{k=0}^NJ(t_k)\cdot C(t_k)`$ to the exponent, so $`J`$ enters only through $`J(t_0),\ldots,J(t_N)`$. For $`t_i<t<t_f`$ define
+
+```math
+\left.
+\frac{\delta}{\delta J_a(t)}:=\lim_{N\to\infty}\frac{1}{\Delta t}\frac{\partial}{\partial J_a(t_k)},\qquad t_k\to t.
+\right.
+\tag{3.12}
+```
+
+Writing $`L_j:=L\bigl(C(t_j),[C(t_{j+1})-C(t_j)]/\Delta t\bigr)`$,
+
+```math
+\left.
+\begin{aligned}
+\frac{\delta}{\delta J_a(t)}K^J(Q_f,Q_i)
+&=\lim_{N\to\infty}\mathcal N_N\int\prod_{j=1}^Nd^nC(t_j)\,
+\frac{1}{\Delta t}\frac{\partial}{\partial J_a(t_k)}\exp\biggl[i\,\Delta t\sum_{j=0}^N\bigl(L_j+J(t_j)\cdot C(t_j)\bigr)\biggr]\\
+&=\lim_{N\to\infty}\mathcal N_N\int\prod_{j=1}^Nd^nC(t_j)\,
+iC_a(t_k)\exp\biggl[i\,\Delta t\sum_{j=0}^N\bigl(L_j+J(t_j)\cdot C(t_j)\bigr)\biggr]\\
+&=\int_{Q_i}^{Q_f}\mathcal DC\,iC_a(t)\exp\Bigl(i\int_{t_i}^{t_f}dt'\,\bigl[L\bigl(C(t'),\dot C(t')\bigr)+J(t')\cdot C(t')\bigr]\Bigr).
+\end{aligned}
+\right.
+\tag{3.13}
+```
+
+
+**Example: Free Particle in One Dimension**
+
+Take $`n=1`$, $`V=0`$ in (3.1):
+
+```math
+\left.
+L(x,y)=\frac12my^2.
+\right.
+\tag{3.14}
+```
+
+The endpoints satisfy
+
+```math
+\left.
+Q_i(t_i)=q_i,\qquad Q_f(t_f)=q_f.
+\right.
+\tag{3.15}
+```
+
+By (3.7)–(3.10), with $`C(t_0)=q_i`$, $`C(t_{N+1})=q_f`$ and $`\mathcal N_N=\bigl(\frac{m}{2\pi i\,\Delta t}\bigr)^{\frac{N+1}{2}}`$,
+
+```math
+\left.
+\begin{aligned}
+K(Q_f,Q_i)&=\int_{Q_i}^{Q_f}\mathcal DC\,e^{i\int_{t_i}^{t_f}dt\,\frac12m\dot C^2}\\
+&=\lim_{N\to\infty}\mathcal N_N\int\prod_{k=1}^{N}dC(t_k)\,e^{\frac{i}{\Delta t}\sum_{k=0}^{N}\frac12m\left(C(t_{k+1})-C(t_k)\right)^2}\\
+&=\lim_{N\to\infty}\mathcal N_N\int\prod_{k=1}^{N}dC(t_k)\,
+e^{\frac{i}{\Delta t}\left[\frac12mq_i^2+\frac12mq_f^2+mC^2(t_1)+\cdots+mC^2(t_N)\right]}\,
+e^{\frac{i}{\Delta t}(-m)\left[q_iC(t_1)+C(t_1)C(t_2)+\cdots+C(t_N)q_f\right]}.
+\end{aligned}
+\right.
+\tag{3.16}
+```
+
+Integrate $`C(t_1)`$, using $`\int_{-\infty}^{\infty}dx\,e^{iax^2}=\sqrt{\pi i/a}`$ for $`a>0`$ ($`a\to a+i\varepsilon`$, $`\varepsilon\to0^+`$):
+
+```math
+\left.
+\begin{aligned}
+\int dC(t_1)\,e^{\frac{i}{\Delta t}\left[mC^2(t_1)-mC(t_1)\left(q_i+C(t_2)\right)\right]}
+&=\int dC(t_1)\,e^{\frac{im}{\Delta t}\left(C(t_1)-\frac{q_i+C(t_2)}{2}\right)^2}\,e^{-\frac{im}{4\Delta t}\left(q_i+C(t_2)\right)^2}\\
+&=\sqrt{\frac{2\pi i\,\Delta t}{m}\cdot\frac12}\;e^{-\frac{im}{4\Delta t}\left(q_i+C(t_2)\right)^2}.
+\end{aligned}
+\right.
+\tag{3.17}
+```
+
+After $`C(t_1),\ldots,C(t_{j-1})`$, $`1\le j\le N`$:
+
+```math
+\left.
+K(Q_f,Q_i)=\lim_{N\to\infty}\mathcal N_N\Bigl(\frac{2\pi i\,\Delta t}{m}\Bigr)^{\frac{j-1}{2}}\frac{1}{\sqrt j}
+\int\prod_{k=j}^{N}dC(t_k)\,
+e^{\frac{im}{2\Delta t}\left[\frac{\left(C(t_j)-q_i\right)^2}{j}+C^2(t_j)+2C^2(t_{j+1})+\cdots+2C^2(t_N)+q_f^2\right]}\,
+e^{\frac{im}{2\Delta t}(-2)\left[C(t_j)C(t_{j+1})+\cdots+C(t_N)q_f\right]}.
+\right.
+\tag{3.18}
+```
+
+Integrate $`C(t_j)`$:
+
+```math
+\left.
+\frac{\left(C(t_j)-q_i\right)^2}{j}+C^2(t_j)-2C(t_j)C(t_{j+1})
+=\frac{j+1}{j}\Bigl(C(t_j)-\frac{q_i+jC(t_{j+1})}{j+1}\Bigr)^2+\frac{\left(C(t_{j+1})-q_i\right)^2}{j+1}-C^2(t_{j+1}).
+\right.
+\tag{3.19}
+```
+
+The resulting Gaussian integral is
+
+```math
+\left.
+\int dC(t_j)\,e^{\frac{im}{2\Delta t}\frac{j+1}{j}\left(C(t_j)-\frac{q_i+jC(t_{j+1})}{j+1}\right)^2}
+=\sqrt{\frac{2\pi i\,\Delta t}{m}\cdot\frac{j}{j+1}},
+\right.
+\tag{3.20}
+```
+
+which gives (3.18) with $`j+1`$; for $`j=N`$, $`C(t_{N+1})=q_f`$ and the bracket becomes $`\frac{(q_f-q_i)^2}{N+1}`$. Hence, with $`(N+1)\Delta t=t_f-t_i`$,
+
+```math
+\left.
+\begin{aligned}
+K(Q_f,Q_i)&=\lim_{N\to\infty}\Bigl(\frac{m}{2\pi i\,\Delta t}\Bigr)^{\frac{N+1}{2}}\Bigl(\frac{2\pi i\,\Delta t}{m}\Bigr)^{\frac N2}\frac{1}{\sqrt{N+1}}\,
+e^{\frac{im\left(q_f-q_i\right)^2}{2(N+1)\Delta t}}\\
+&=\sqrt{\frac{m}{2\pi i\,(t_f-t_i)}}\;e^{\frac{im\left(q_f-q_i\right)^2}{2(t_f-t_i)}}.
+\end{aligned}
+\right.
+\tag{3.21}
+```
+
+This example shows why the prefactor $`\mathcal N_N`$ is included in the definition (3.8) of the path integral. The result (3.21) is finite, while by its definition $`\mathcal N_N`$ diverges as $`N\to\infty`$; without the prefactor, the remaining factor $`\bigl(\frac{2\pi i\,\Delta t}{m}\bigr)^{\frac N2}\frac{1}{\sqrt{N+1}}`$ in (3.21) tends to zero, and so would $`K(Q_f,Q_i)`$.
+
+**Relation to Operator Quantization**
+
+For (3.1), take
+
+```math
+\left.
+\begin{gathered}
+\hat H_S:=\sum_{a=1}^n\frac{\hat p_{S,a}^2}{2m_a}+V(\hat q_S),\qquad[\hat q_{S,a},\hat p_{S,b}]=i\delta_{ab},\\
+\hat q_{S,a}|q\rangle_S=q_a|q\rangle_S,\qquad\hat p_{S,a}|p\rangle_S=p_a|p\rangle_S,\qquad{}_S\langle q|p\rangle_S=e^{i\sum_ap_aq_a},\\
+\int d^nq\,|q\rangle_S\,{}_S\langle q|=\int\frac{d^np}{(2\pi)^n}\,|p\rangle_S\,{}_S\langle p|=1,
+\end{gathered}
+\right.
+\tag{3.22}
+```
+
+and $`q_i=Q_i(t_i)`$, $`q_f=Q_f(t_f)`$. Since $`\hat H_S`$ does not depend on $`t`$, (2.4) and (2.20) give $`\hat U_S(t_f,t_k)=\bigl(e^{-i\hat H_S\Delta t}\bigr)^{N+1-k}`$ for the $`t_k`$ of (3.7). With $`\hat Y:=e^{-i\Delta t\sum_a\hat p_{S,a}^2/(2m_a)}\,e^{-i\Delta t\,V(\hat q_S)}`$,
+
+```math
+\left.
+\begin{aligned}
+\hat U_S(t_f,t_i)-\hat Y^{N+1}&=\sum_{k=0}^{N}\hat U_S(t_f,t_{k+1})\bigl(e^{-i\hat H_S\Delta t}-\hat Y\bigr)\hat Y^{k},\\
+e^{-i\hat H_S\Delta t}-\hat Y&=\frac{\Delta t^2}{2}\Bigl[\sum_{a=1}^n\frac{\hat p_{S,a}^2}{2m_a},\,V(\hat q_S)\Bigr]+O(\Delta t^3).
+\end{aligned}
+\right.
+\tag{3.23}
+```
+
+Since $`\hat U_S`$ (2.21) and $`\hat Y`$ are unitary, on a state each of the $`N+1=(t_f-t_i)/\Delta t`$ terms in (3.23) is $`O(\Delta t^2)`$, so $`\hat U_S(t_f,t_i)=\lim_{N\to\infty}\hat Y^{N+1}`$ (Trotter product formula). With $`\Delta t\to\Delta t(1-i\varepsilon)`$, $`\varepsilon\to0^+`$, and $`\int_{-\infty}^{\infty}dx\,e^{-iax^2}=\sqrt{\pi/(ia)}`$ for $`a>0`$, (3.22) gives
+
+```math
+\left.
+\begin{aligned}
+{}_S\langle q'|\hat Y|q\rangle_S
+&=e^{-i\Delta t\,V(q)}\int\frac{d^np}{(2\pi)^n}\,{}_S\langle q'|p\rangle_S\,e^{-i\Delta t\sum_a\frac{p_a^2}{2m_a}}\,{}_S\langle p|q\rangle_S\\
+&=e^{-i\Delta t\,V(q)}\prod_{a=1}^n\int\frac{dp_a}{2\pi}\,e^{-\frac{i\Delta t}{2m_a}\left(p_a-\frac{m_a(q'_a-q_a)}{\Delta t}\right)^2+\frac{im_a(q'_a-q_a)^2}{2\Delta t}}\\
+&=\prod_{a=1}^n\Bigl(\frac{m_a}{2\pi i\,\Delta t}\Bigr)^{\frac12}\exp\Bigl[i\,\Delta t\,L\Bigl(q,\frac{q'-q}{\Delta t}\Bigr)\Bigr].
+\end{aligned}
+\right.
+\tag{3.24}
+```
+
+Inserting the first completeness relation of (3.22) between the factors of $`\hat Y^{N+1}`$, with $`C(t_0):=q_i`$ and $`C(t_{N+1}):=q_f`$, the prefactors of (3.24) multiply to $`\mathcal N_N`$ of (3.8):
+
+```math
+\left.
+\begin{aligned}
+{}_S\langle q_f|\hat U_S(t_f,t_i)|q_i\rangle_S
+&=\lim_{N\to\infty}{}_S\langle q_f|\hat Y^{N+1}|q_i\rangle_S\\
+&=\lim_{N\to\infty}\int\prod_{k=1}^Nd^nC(t_k)\prod_{k=0}^N{}_S\langle C(t_{k+1})|\hat Y|C(t_k)\rangle_S\\
+&=\lim_{N\to\infty}\mathcal N_N\int\prod_{k=1}^Nd^nC(t_k)\,\exp\biggl[i\,\Delta t\sum_{k=0}^NL\Bigl(C(t_k),\frac{C(t_{k+1})-C(t_k)}{\Delta t}\Bigr)\biggr].
+\end{aligned}
+\right.
+\tag{3.25}
+```
+
+The right side is (3.10). Hence
+
+```math
+\left.
+K(Q_f,Q_i)={}_S\langle q_f|\hat U_S(t_f,t_i)|q_i\rangle_S={}_H\langle q_f,t_f|q_i,t_i\rangle_H
+\right.
+\tag{3.26}
+```
+
+in the Schrödinger and Heisenberg pictures respectively, where $`|q,t\rangle_H:=\hat U_S(t,0)^\dagger|q\rangle_S`$ satisfies $`\hat q_H(t)|q,t\rangle_H=q\,|q,t\rangle_H`$ by (2.23); the second equality follows from (2.20) and (2.22).
+
+<div style="margin-left: 2em;">
+
+$`\circ`$ Example: Free Particle in One Dimension
+
+Take $`n=1`$ and $`V=0`$ as in (3.14), so that $`\hat H_S=\hat p_S^2/(2m)`$, $`\hat U_S(t_f,t_i)=e^{-i\hat H_S(t_f-t_i)}`$, and by (3.22) $`{}_S\langle q|\hat p_S|\psi_S\rangle=-i\,\partial_q\,{}_S\langle q|\psi_S\rangle`$. By (2.5), with $`t_f-t_i\to(t_f-t_i)(1-i\varepsilon)`$, $`\varepsilon\to0^+`$,
+
+```math
+\left.
+\begin{aligned}
+\hat U_S(t_f,t_i)|q_i\rangle_S
+&=\sum_{l=0}^{\infty}\frac{(-i)^l(t_f-t_i)^l}{l!}\Bigl(\frac{\hat p_S^2}{2m}\Bigr)^l|q_i\rangle_S\\
+&=\sum_{l=0}^{\infty}\frac{(-i)^l(t_f-t_i)^l}{l!}\int dq\,\Bigl(-\frac{1}{2m}\partial_q^2\Bigr)^l\delta(q-q_i)\,|q\rangle_S\\
+&=\sum_{l=0}^{\infty}\frac{(-i)^l(t_f-t_i)^l}{l!}\int dq\int\frac{dp}{2\pi}\Bigl(\frac{p^2}{2m}\Bigr)^le^{ip(q-q_i)}\,|q\rangle_S\\
+&=\int dq\int\frac{dp}{2\pi}\,e^{ip(q-q_i)-i(t_f-t_i)\frac{p^2}{2m}}\,|q\rangle_S.
+\end{aligned}
+\right.
+\tag{3.27}
+```
+
+As in (3.24),
+
+```math
+\left.
+\begin{aligned}
+{}_S\langle q_f|\hat U_S(t_f,t_i)|q_i\rangle_S
+&=\int\frac{dp}{2\pi}\,e^{ip(q_f-q_i)-i(t_f-t_i)\frac{p^2}{2m}}\\
+&=\int\frac{dp}{2\pi}\,e^{-\frac{i(t_f-t_i)}{2m}\left(p-\frac{m(q_f-q_i)}{t_f-t_i}\right)^2}\,e^{\frac{im(q_f-q_i)^2}{2(t_f-t_i)}}\\
+&=\sqrt{\frac{m}{2\pi i\,(t_f-t_i)}}\;e^{\frac{im(q_f-q_i)^2}{2(t_f-t_i)}},
+\end{aligned}
+\right.
+\tag{3.28}
+```
+
+which is (3.21).
+
+</div>
+
+<br><br>
+
+<a id="path-integrals-in-field-theory"></a>
+### 3.2 Path Integrals in Quantum Field Theory
+
+Following the second viewpoint in [Section 1.4](QFT-en-part-01.md#classical-dynamics), $`t`$ is replaced by $`x^\mu`$.
+
+**Principle**
+
+- **Configuration space**: $`\mathrm{Conf}=\mathbb R^n`$.
+- **Dynamical structure**: the Lagrangian density
+
+```math
+\left.
+\begin{aligned}
+\mathcal L:\mathbb R^n\times(\mathbb R^n)^4&\to\mathbb R,\\
+(x,y^\mu)&\mapsto\sum_{a=1}^n\frac12y_a^\mu y_{a\mu}-V(x),
+\end{aligned}
+\right.
+\tag{3.29}
+```
+
+in which $`y^\mu\in\mathbb R^n`$, $`\mu=0,\ldots,3`$, and $`V:\mathbb R^n\to\mathbb R`$ is smooth.
+
+- **Paths**: for $`t_i<t_f`$,
+
+```math
+\left.
+\begin{aligned}
+\Psi:[t_i,t_f]\times\mathbb R^3&\to\mathrm{Conf},\\
+x&\mapsto\Psi(x),
+\end{aligned}
+\right.
+\tag{3.30}
+```
+
+with $`\Psi(t):=\Psi(t,\cdot\,)`$ the configuration at time $`t`$.
+
+- **Action**: the functional on paths
+
+```math
+\left.
+\begin{aligned}
+S:\{\text{paths}\}&\to\mathbb R,\\
+\Psi&\mapsto S[\Psi]:=\int_{\mathbb R^3}d^3x\int_{t_i}^{t_f}dt\,\mathcal L\bigl(\Psi(x),\partial_\mu\Psi(x)\bigr).
+\end{aligned}
+\right.
+\tag{3.31}
+```
+
+In the path integral the field takes the place of the path: a path (3.30) is a classical field (1.63) restricted to $`[t_i,t_f]\times\mathbb R^3`$. Paths are therefore denoted by $`\Psi`$, and the integrals below are over field configurations.
+
+Below, $`\int d^4x:=\int_{t_i}^{t_f}dt\int_{\mathbb R^3}d^3x`$.
+
+**Quantization**
+
+- **Initial configuration**:
+
+```math
+\left.
+\begin{aligned}
+\Phi_i:\{t_i\}\times\mathbb R^3&\to\mathrm{Conf},\\
+(t_i,\mathbf x)&\mapsto\Phi_i(t_i,\mathbf x).
+\end{aligned}
+\right.
+\tag{3.32}
+```
+
+- **Final configuration**:
+
+```math
+\left.
+\begin{aligned}
+\Phi_f:\{t_f\}\times\mathbb R^3&\to\mathrm{Conf},\\
+(t_f,\mathbf x)&\mapsto\Phi_f(t_f,\mathbf x).
+\end{aligned}
+\right.
+\tag{3.33}
+```
+
+- **Transition kernel**:
+
+```math
+\left.
+K(\Phi_f,\Phi_i):=\int_{\Psi(t_i,\mathbf x)=\Phi_i(t_i,\mathbf x)}^{\Psi(t_f,\mathbf x)=\Phi_f(t_f,\mathbf x)}\mathcal D\Psi\,e^{iS[\Psi]},
+\right.
+\tag{3.34}
+```
+
+also written $`\int_{\Phi_i}^{\Phi_f}\mathcal D\Psi\,e^{iS[\Psi]}`$; the boundary conditions hold for every $`\mathbf x\in\mathbb R^3`$. In operator quantization, as in (3.26),
+
+```math
+\left.
+K(\Phi_f,\Phi_i)={}_S\langle\Phi_f|\hat U_S(t_f,t_i)|\Phi_i\rangle_S.
+\right.
+\tag{3.35}
+```
+
+**Generating Functional and Functional Derivative**
+
+For a source $`J:[t_i,t_f]\times\mathbb R^3\to\mathbb R^n`$, with $`J\cdot\Psi`$ as in (3.11),
+
+```math
+\left.
+K^J(\Phi_f,\Phi_i):=\int_{\Phi_i}^{\Phi_f}\mathcal D\Psi\,\exp\Bigl(iS[\Psi]+i\int d^4x\,J(x)\cdot\Psi(x)\Bigr).
+\right.
+\tag{3.36}
+```
+
+$`K^J(\Phi_f,\Phi_i)`$ is the generating functional. As in (3.13), each $`\delta/\delta J_a(x)`$ with $`t_i<x^0<t_f`$ brings down $`i\Psi_a(x)`$:
+
+```math
+\left.
+\frac{\delta^rK^J(\Phi_f,\Phi_i)}{\delta J_{a_1}(x_1)\cdots\delta J_{a_r}(x_r)}
+=\int_{\Phi_i}^{\Phi_f}\mathcal D\Psi\,i\Psi_{a_1}(x_1)\cdots i\Psi_{a_r}(x_r)\,\exp\Bigl(iS[\Psi]+i\int d^4x\,J(x)\cdot\Psi(x)\Bigr).
+\right.
+\tag{3.37}
+```
+
+**Correlation Functions**
+
+In operator quantization the vacuum expands in the basis $`|\Phi\rangle_S`$ of (3.35):
+
+```math
+\left.
+|\mathrm{vac}\rangle_S=\int\mathcal D\Phi\,|\Phi\rangle_S\,{}_S\langle\Phi|\mathrm{vac}\rangle_S.
+\right.
+\tag{3.38}
+```
+
+Hence
+
+```math
+\left.
+\begin{aligned}
+K(\mathrm{vac}_f,\mathrm{vac}_i)&:={}_S\langle\mathrm{vac}_f|\hat U_S(t_f,t_i)|\mathrm{vac}_i\rangle_S\\
+&=\int\mathcal D\Phi_f\,\mathcal D\Phi_i\,{}_S\langle\mathrm{vac}|\Phi_f\rangle_S\,K(\Phi_f,\Phi_i)\,{}_S\langle\Phi_i|\mathrm{vac}\rangle_S.
+\end{aligned}
+\right.
+\tag{3.39}
+```
+
+With the same vacuum endpoints, the generating functional (3.36) becomes
+
+```math
+\left.
+Z[J]:=K^J(\mathrm{vac}_f,\mathrm{vac}_i)
+=\int\mathcal D\Phi_f\,\mathcal D\Phi_i\,{}_S\langle\mathrm{vac}|\Phi_f\rangle_S\,K^J(\Phi_f,\Phi_i)\,{}_S\langle\Phi_i|\mathrm{vac}\rangle_S,
+\right.
+\tag{3.40}
+```
+
+so that $`Z[0]=K(\mathrm{vac}_f,\mathrm{vac}_i)`$.
+
+- **Correlation function**: for $`t_i<x_k^0<t_f`$,
+
+```math
+\left.
+\begin{aligned}
+G_{a_1\cdots a_r}(x_1,\ldots,x_r)&\equiv\langle\Psi_{a_1}(x_1)\cdots\Psi_{a_r}(x_r)\rangle_{\mathrm{vac}}\\
+&:=\left.\Bigl(-i\frac{\delta}{\delta J_{a_1}(x_1)}\Bigr)\cdots\Bigl(-i\frac{\delta}{\delta J_{a_r}(x_r)}\Bigr)Z[J]\right|_{J=0}\\
+&=\int\mathcal D\Phi_f\,\mathcal D\Phi_i\,{}_S\langle\mathrm{vac}|\Phi_f\rangle_S\biggl[\int_{\Phi_i}^{\Phi_f}\mathcal D\Psi\,\Psi_{a_1}(x_1)\cdots\Psi_{a_r}(x_r)\,e^{iS[\Psi]}\biggr]{}_S\langle\Phi_i|\mathrm{vac}\rangle_S,
+\end{aligned}
+\right.
+\tag{3.41}
+```
+
+where the last line follows from (3.37) and (3.40).
+
+**Connected Functions**
+
+For a single real scalar field,
+
+```math
+\left.
+G_n(x_1,\ldots,x_n):=\langle\Omega|\mathcal T[\hat\Psi_H(x_1)\cdots\hat\Psi_H(x_n)]|\Omega\rangle
+=\left.\frac{1}{Z[0]}\frac{1}{i^n}\frac{\delta^n Z[J]}{\delta J(x_1)\cdots\delta J(x_n)}\right|_{J=0}.
+\right.
+\tag{3.42}
+```
+
+The connected functions are generated by $`W[J]`$, where
+
+```math
+\left.
+W[J]:=-i\ln Z[J],\qquad
+G_{n,\mathrm c}=\left.\frac{1}{i^{n-1}}\frac{\delta^nW}{\delta J(x_1)\cdots\delta J(x_n)}\right|_{J=0}.
+\right.
+\tag{3.43}
+```
+
+Here $`|\Omega\rangle`$ is the normalized interacting vacuum and $`J(x)`$ is a commuting external source. Functional integrals require a regulator; the expressions below define their perturbative use.
+
+**Effective Action and Schwinger--Dyson Equation**
+
+The Legendre transform generates one-particle-irreducible (1PI) vertices, where a 1PI graph stays connected after cutting any single internal line:
+
+```math
+\left.
+\Psi_c(x):=\frac{\delta W}{\delta J(x)},\qquad
+\Gamma[\Psi_c]:=W[J]-\int d^4x\,J\Psi_c.
+\right.
+\tag{3.44}
+```
+
+Differentiating the Legendre transform gives
+
+```math
+\left.
+\frac{\delta\Gamma}{\delta\Psi_c(x)}=-J(x).
+\right.
+\tag{3.45}
+```
+
+Assume $`\Psi_c|_{J=0}=0`$. Then the tadpoles, i.e. the subgraphs without external points attached to the rest by a single line, sum to zero, and graphs containing them can be dropped.
+
+- **Vertex function**:
+
+```math
+\left.
+\begin{aligned}
+\Gamma^{(n)}(x_1,\ldots,x_n)&:=\left.\frac{\delta^n\Gamma}{\delta\Psi_c(x_1)\cdots\delta\Psi_c(x_n)}\right|_{\Psi_c=0},\\
+(2\pi)^4\delta^{(4)}(p_1+\cdots+p_n)\,\widetilde\Gamma^{(n)}(p_1,\ldots,p_n)&:=\int d^4x_1\cdots d^4x_n\,e^{i(p_1\cdot x_1+\cdots+p_n\cdot x_n)}\,\Gamma^{(n)}(x_1,\ldots,x_n),
+\end{aligned}
+\right.
+\tag{3.46}
+```
+
+with $`\widetilde G_{n,\mathrm c}`$ defined in the same way, $`\widetilde\Gamma^{(2)}(p):=\widetilde\Gamma^{(2)}(p,-p)`$ and $`\widetilde G_{2,\mathrm c}(p):=\widetilde G_{2,\mathrm c}(p,-p)`$.
+
+By (3.44), $`\delta\Psi_c(x)/\delta J(y)=\delta^2W/\delta J(x)\delta J(y)`$, and by (3.45), $`\delta J(x)/\delta\Psi_c(y)=-\delta^2\Gamma/\delta\Psi_c(x)\delta\Psi_c(y)`$. The chain rule gives the first line below; at $`J=0`$, (3.43) turns it into the second:
+
+```math
+\left.
+\begin{aligned}
+\int d^4z\,\frac{\delta^2W}{\delta J(x)\,\delta J(z)}\,\frac{\delta^2\Gamma}{\delta\Psi_c(z)\,\delta\Psi_c(y)}&=-\delta^{(4)}(x-y),\\
+\widetilde G_{2,\mathrm c}(p)&=\frac{i}{\widetilde\Gamma^{(2)}(p)}.
+\end{aligned}
+\right.
+\tag{3.47}
+```
+
+<div style="margin-left: 2em;">
+
+$`\circ`$ Two-Point Function
+
+- **Self-energy**: $`-i\Sigma(p^2)`$ is the sum of amputated 1PI graphs with two external lines carrying momentum $`p`$.
+
+Without tadpoles, the 1PI parts of a connected two-point graph, joined by the lines whose cutting disconnects it, form a chain with the two external points at its ends; each joining line is a $`\Delta_F`$ carrying $`p`$. Summing the chains with $`k`$ self-energy parts, with $`\widetilde\Delta_F(p)=i/(p^2-m^2+i\varepsilon)`$ from (0.66), and using (3.47),
+
+```math
+\left.
+\begin{aligned}
+\widetilde G_{2,\mathrm c}(p)&=\widetilde\Delta_F(p)\sum_{k=0}^{\infty}\Bigl[\bigl(-i\Sigma(p^2)\bigr)\widetilde\Delta_F(p)\Bigr]^k=\frac{i}{p^2-m^2-\Sigma(p^2)+i\varepsilon},\\
+\widetilde\Gamma^{(2)}(p)&=p^2-m^2-\Sigma(p^2)+i\varepsilon.
+\end{aligned}
+\right.
+\tag{3.48}
+```
+
+For $`\Sigma=0`$ this is the Fourier transform of $`-(\Box_x+m^2)\delta^{(4)}(x-y)`$, the second functional derivative of the free action.
+
+</div>
+
+<div style="margin-left: 2em;">
+
+$`\circ`$ Three-Point Function
+
+Differentiating the first line of (3.47) with respect to $`J`$, solving for $`\delta^3W`$, and using (3.43) at $`J=0`$,
+
+```math
+\left.
+\begin{aligned}
+\frac{\delta^3W}{\delta J(x_1)\,\delta J(x_2)\,\delta J(x_3)}&=\int d^4y_1\,d^4y_2\,d^4y_3\,\Biggl[\prod_{k=1}^{3}\frac{\delta^2W}{\delta J(x_k)\,\delta J(y_k)}\Biggr]\frac{\delta^3\Gamma}{\delta\Psi_c(y_1)\,\delta\Psi_c(y_2)\,\delta\Psi_c(y_3)},\\
+\widetilde G_{3,\mathrm c}(p_1,p_2,p_3)&=\widetilde G_{2,\mathrm c}(p_1)\,\widetilde G_{2,\mathrm c}(p_2)\,\widetilde G_{2,\mathrm c}(p_3)\;i\widetilde\Gamma^{(3)}(p_1,p_2,p_3).
+\end{aligned}
+\right.
+\tag{3.49}
+```
+
+Without tadpoles, the 1PI parts of a connected three-point graph, joined by the lines whose cutting disconnects it, form a tree with the three external points at its ends. Exactly one node of such a tree has three branches; it is an amputated 1PI graph with three external lines, and each branch is a chain as in the two-point case. The symmetry factors multiply because the external points are distinct, so the connected three-point graphs sum to the second line of (3.49) with $`i\widetilde\Gamma^{(3)}`$ replaced by the sum of amputated 1PI graphs with three external lines. Since $`\widetilde G_{2,\mathrm c}(p)\neq0`$, $`i\widetilde\Gamma^{(3)}`$ is that sum.
+
+For a cubic vertex $`-i\lambda`$ as in [Section 3.3](#phi-cubed-theory), where $`\Psi_c|_{J=0}=0`$ requires adding to $`V`$ a term linear in $`\Psi`$, the lowest-order 1PI graphs give
+
+```math
+\left.
+\begin{aligned}
+-i\Sigma(p^2)&=\frac{(-i\lambda)^2}{2}\int\frac{d^4\ell}{(2\pi)^4}\,\widetilde\Delta_F(\ell)\,\widetilde\Delta_F(\ell+p)+O(\lambda^4),\\
+i\widetilde\Gamma^{(3)}(p_1,p_2,p_3)&=-i\lambda+(-i\lambda)^3\int\frac{d^4\ell}{(2\pi)^4}\,\widetilde\Delta_F(\ell)\,\widetilde\Delta_F(\ell+p_1)\,\widetilde\Delta_F(\ell-p_3)+O(\lambda^5).
+\end{aligned}
+\right.
+\tag{3.50}
+```
+
+Through order $`\lambda^3`$, $`\widetilde G_{3,\mathrm c}`$ in (3.49) consists of the tree graph and the triangle, which make up $`i\widetilde\Gamma^{(3)}`$, and the graphs with $`-i\Sigma`$ on one external line, which come from $`\widetilde G_{2,\mathrm c}(p_k)`$; cutting the line between $`-i\Sigma`$ and the vertex disconnects the latter.
+
+</div>
+
+For a translation-invariant scalar functional measure, with functional boundary terms absent,
+
+```math
+\left.
+\left[
+\left.\frac{\delta S}{\delta\Psi(x)}\right|_{\Psi\,\to\,(1/i)\delta/\delta J}
++J(x)\right]Z[J]=0.
+\right.
+\tag{3.51}
+```
+
+<br><br>
 
 <a id="phi-cubed-theory"></a>
 ### 3.3 $`\phi^3`$ Theory
 
 **Action**
 
-Take $`n=1`$, $`\mathrm{Conf}=\mathbb R`$ and $`V(\phi)=\frac12m^2\phi^2+\frac1{3!}\lambda\phi^3`$ in (3.20). With $`\Box:=\partial_\mu\partial^\mu`$ as in (1.97),
+Take $`n=1`$, $`\mathrm{Conf}=\mathbb R`$ and $`V(\phi)=\frac12m^2\phi^2+\frac1{3!}\lambda\phi^3`$ in (3.29), and denote the path $`\Psi`$ of (3.30) by $`\phi`$. With $`\Box:=\partial_\mu\partial^\mu`$ as in (1.127),
 
 ```math
 \left.
@@ -16,25 +949,10 @@ S[\phi]&=\int d^4x\,\mathcal L\bigl(\phi(x),\partial_\mu\phi(x)\bigr)\\
 +\frac12\int d^3x\,\bigl[\phi\,\partial_0\phi\bigr]_{x^0=t_i}^{x^0=t_f}.
 \end{aligned}
 \right.
-\tag{3.39}
+\tag{3.52}
 ```
 
-$`S_0[\phi]`$ denotes (3.39) at $`\lambda=0`$.
-
-**Feynman Propagator**
-
-```math
-\left.
-\begin{aligned}
-(\Box+m^2)\Delta_F(x)&=-i\delta^{(4)}(x),\\
-\Delta_F(x)&=\int\frac{d^4p}{(2\pi)^4}\,\frac{-i}{-p^2+m^2-i\varepsilon}\,e^{-ip\cdot x}
-=\int\frac{d^4p}{(2\pi)^4}\,\frac{i}{p^2-m^2+i\varepsilon}\,e^{-ip\cdot x},
-\end{aligned}
-\right.
-\tag{3.40}
-```
-
-with $`\varepsilon\to0^+`$; this is the function (4.12).
+$`S_0[\phi]`$ denotes (3.52) at $`\lambda=0`$.
 
 **Free Generating Functional**
 
@@ -45,7 +963,7 @@ From here on $`\mathrm{vac}`$ is the vacuum of $`S_0`$, and $`J`$ vanishes near 
 K_0^J(\Phi_f,\Phi_i):=\int_{\Phi_i}^{\Phi_f}\mathcal D\phi\,\exp\Bigl(iS_0[\phi]+i\int d^4x\,J(x)\phi(x)\Bigr),
 \qquad K_0:=K_0^J\big|_{J=0}.
 \right.
-\tag{3.41}
+\tag{3.53}
 ```
 
 In $`K_0^J(\mathrm{vac}_f,\mathrm{vac}_i)`$ shift the paths, together with $`\Phi_f`$ and $`\Phi_i`$, by
@@ -54,10 +972,10 @@ In $`K_0^J(\mathrm{vac}_f,\mathrm{vac}_i)`$ shift the paths, together with $`\Ph
 \left.
 \phi(x)\to\phi(x)+i\int d^4y\,\Delta_F(x-y)J(y),
 \right.
-\tag{3.42}
+\tag{3.54}
 ```
 
-which leaves the measures in (3.28) unchanged. By (3.40), the integrand of $`\int d^4x`$ in the exponent becomes
+where $`\Delta_F`$ is the Feynman propagator (0.66); the shift leaves the measures in (3.39) unchanged. By (0.67), the integrand of $`\int d^4x`$ in the exponent becomes
 
 ```math
 \left.
@@ -71,10 +989,10 @@ which leaves the measures in (3.28) unchanged. By (3.40), the integrand of $`\in
 &\to-\frac12\phi(\Box+m^2)\phi+\frac i2\int d^4y\,J(y)\Delta_F(x-y)J(x),
 \end{aligned}
 \right.
-\tag{3.43}
+\tag{3.55}
 ```
 
-where the first underbrace holds after integrating by parts in $`x`$, up to terms at $`x^0=t_i,t_f`$. Write $`\chi(x):=i\int d^4y\,\Delta_F(x-y)J(y)`$ for the shift (3.42), so that $`(\Box+m^2)\chi=J`$ by (3.40). Including the terms at $`x^0=t_i,t_f`$ from (3.39) and from this integration by parts, the exponent of (3.41) after the shift is exactly
+where the first underbrace holds after integrating by parts in $`x`$, up to terms at $`x^0=t_i,t_f`$. Write $`\chi(x):=i\int d^4y\,\Delta_F(x-y)J(y)`$ for the shift (3.54), so that $`(\Box+m^2)\chi=J`$ by (0.67). Including the terms at $`x^0=t_i,t_f`$ from (3.52) and from this integration by parts, the exponent of (3.53) after the shift is exactly
 
 ```math
 \left.
@@ -84,137 +1002,354 @@ iS_0[\phi+\chi]+i\int d^4x\,J(\phi+\chi)
 &\quad+i\int d^3x\,\Bigl[\bigl(\phi+\tfrac12\chi\bigr)\partial_0\chi\Bigr]_{x^0=t_i}^{x^0=t_f}.
 \end{aligned}
 \right.
-\tag{3.44}
+\tag{3.56}
 ```
 
-Closing the $`p^0`$ contour of (3.40) in the lower half-plane for $`x^0>0`$ and in the upper half-plane for $`x^0<0`$, around the poles $`p^0=\pm(E_{\mathbf p}-i\varepsilon')`$ with $`E_{\mathbf p}`$ as in (2.33) and $`\varepsilon'\to0^+`$,
+Closing the $`p^0`$ contour of (0.66) in the lower half-plane for $`x^0>0`$ and in the upper half-plane for $`x^0<0`$, around the poles $`p^0=\pm(E_{\mathbf p}-i\varepsilon')`$ with $`E_{\mathbf p}`$ as in (2.33) and $`\varepsilon'\to0^+`$,
 
 ```math
 \left.
 \Delta_F(x)=\int\frac{d^3p}{(2\pi)^3\,2E_{\mathbf p}}\,e^{i\mathbf p\cdot\mathbf x-iE_{\mathbf p}|x^0|}.
 \right.
-\tag{3.45}
+\tag{3.57}
 ```
 
-Let $`\mathcal E:=(-\nabla^2+m^2)^{1/2}`$, i.e. $`\mathcal E\,e^{i\mathbf p\cdot\mathbf x}=E_{\mathbf p}\,e^{i\mathbf p\cdot\mathbf x}`$. Since $`J`$ vanishes near $`t_i`$ and $`t_f`$, (3.45) gives
+Let $`\mathcal E:=(-\nabla^2+m^2)^{1/2}`$, i.e. $`\mathcal E\,e^{i\mathbf p\cdot\mathbf x}=E_{\mathbf p}\,e^{i\mathbf p\cdot\mathbf x}`$. Since $`J`$ vanishes near $`t_i`$ and $`t_f`$, (3.57) gives
 
 ```math
 \left.
 \partial_0\chi\big|_{x^0=t_f}=-i\mathcal E\chi\big|_{x^0=t_f},\qquad
 \partial_0\chi\big|_{x^0=t_i}=+i\mathcal E\chi\big|_{x^0=t_i},
 \right.
-\tag{3.46}
+\tag{3.58}
 ```
 
 so $`\chi`$ has only positive frequencies at $`t_f`$ and only negative frequencies at $`t_i`$.
 
-For $`S_0`$ the vacuum is $`|0\rangle`$ of (2.34). At $`t=0`$ the Schrödinger-picture operators are $`\hat\phi(\mathbf x)=\hat\phi_I(0,\mathbf x)`$ and $`\hat\pi(\mathbf x)=\partial_0\hat\phi_I(0,\mathbf x)`$ by (4.2) and (1.92). Inverting (2.33), and acting with $`\hat\pi(\mathbf x)`$ as $`-i\,\delta/\delta\Phi(\mathbf x)`$ on $`\Psi[\Phi]=\langle\Phi|0\rangle`$,
+For $`S_0`$ the vacuum is $`|0\rangle`$ of (2.36). At $`t=0`$ the Schrödinger-picture operators are $`\hat\phi(\mathbf x)=\hat\phi_I(0,\mathbf x)`$ and $`\hat\pi(\mathbf x)=\partial_0\hat\phi_I(0,\mathbf x)`$ by (4.2) and (1.115). Inverting (2.34), and acting with $`\hat\pi(\mathbf x)`$ as $`-i\,\delta/\delta\Phi(\mathbf x)`$ on $`\langle\Phi|0\rangle`$,
 
 ```math
 \left.
-\begin{aligned}
-\hat a_{\mathbf p}&=\int d^3x\,e^{-i\mathbf p\cdot\mathbf x}\bigl[E_{\mathbf p}\hat\phi(\mathbf x)+i\hat\pi(\mathbf x)\bigr],\\
-0=\langle\Phi|\hat a_{\mathbf p}|0\rangle&=\int d^3x\,e^{-i\mathbf p\cdot\mathbf x}\Bigl[(\mathcal E\Phi)(\mathbf x)+\frac{\delta}{\delta\Phi(\mathbf x)}\Bigr]\Psi[\Phi]\quad\text{for all }\mathbf p,\\
-\Psi[\Phi]&=\Psi[0]\exp\Bigl(-\frac12\int d^3x\,\Phi\,\mathcal E\,\Phi\Bigr),
-\end{aligned}
+\hat a_{\mathbf p}=\int d^3x\,e^{-i\mathbf p\cdot\mathbf x}\bigl[E_{\mathbf p}\hat\phi(\mathbf x)+i\hat\pi(\mathbf x)\bigr].
 \right.
-\tag{3.47}
+\tag{3.59}
 ```
 
-where the second line uses $`\int d^3x\,f\,\mathcal E\,g=\int d^3x\,(\mathcal Ef)\,g`$ and states $`\delta\Psi/\delta\Phi(\mathbf x)=-(\mathcal E\Phi)(\mathbf x)\Psi[\Phi]`$. With $`\chi_{f,i}:=\chi(t_{f,i},\cdot\,)`$, the shift turns $`\Psi^*[\Phi_f]\Psi[\Phi_i]`$ into $`\Psi^*[\Phi_f+\chi_f]\Psi[\Phi_i+\chi_i]`$, while $`\phi(t_{f,i},\cdot\,)=\Phi_{f,i}`$. By (3.46) and (3.47),
+The vacuum condition in the field basis reads
+
+```math
+\left.
+0=\langle\Phi|\hat a_{\mathbf p}|0\rangle=\int d^3x\,e^{-i\mathbf p\cdot\mathbf x}\Bigl[(\mathcal E\Phi)(\mathbf x)+\frac{\delta}{\delta\Phi(\mathbf x)}\Bigr]\langle\Phi|0\rangle\quad\text{for all }\mathbf p.
+\right.
+\tag{3.60}
+```
+
+Its solution is
+
+```math
+\left.
+\langle\Phi|0\rangle\propto\exp\Bigl(-\frac12\int d^3x\,\Phi\,\mathcal E\,\Phi\Bigr),
+\right.
+\tag{3.61}
+```
+
+where the vacuum condition in (3.60) uses $`\int d^3x\,f\,\mathcal E\,g=\int d^3x\,(\mathcal Ef)\,g`$ and states $`\delta\langle\Phi|0\rangle/\delta\Phi(\mathbf x)=-(\mathcal E\Phi)(\mathbf x)\langle\Phi|0\rangle`$. With $`\chi_{f,i}:=\chi(t_{f,i},\cdot\,)`$, the shift turns $`\langle0|\Phi_f\rangle\langle\Phi_i|0\rangle`$ into $`\langle0|\Phi_f+\chi_f\rangle\langle\Phi_i+\chi_i|0\rangle`$, while $`\phi(t_{f,i},\cdot\,)=\Phi_{f,i}`$. By (3.58) and (3.61),
 
 ```math
 \left.
 \begin{aligned}
 i\int d^3x\,\Bigl[\bigl(\phi+\tfrac12\chi\bigr)\partial_0\chi\Bigr]_{x^0=t_i}^{x^0=t_f}
 &=\int d^3x\,\Bigl[\bigl(\Phi_f+\tfrac12\chi_f\bigr)\mathcal E\chi_f+\bigl(\Phi_i+\tfrac12\chi_i\bigr)\mathcal E\chi_i\Bigr],\\
-\ln\frac{\Psi^*[\Phi_f+\chi_f]\,\Psi[\Phi_i+\chi_i]}{\Psi^*[\Phi_f]\,\Psi[\Phi_i]}
+\ln\frac{\langle0|\Phi_f+\chi_f\rangle\,\langle\Phi_i+\chi_i|0\rangle}{\langle0|\Phi_f\rangle\,\langle\Phi_i|0\rangle}
 &=-\int d^3x\,\Bigl[\bigl(\Phi_f+\tfrac12\chi_f\bigr)\mathcal E\chi_f+\bigl(\Phi_i+\tfrac12\chi_i\bigr)\mathcal E\chi_i\Bigr],
 \end{aligned}
 \right.
-\tag{3.48}
+\tag{3.62}
 ```
 
-so the terms at $`x^0=t_i,t_f`$ in (3.44) cancel the change of $`\Psi^*[\Phi_f]\Psi[\Phi_i]`$. Hence
+so the terms at $`x^0=t_i,t_f`$ in (3.56) cancel the change of $`\langle0|\Phi_f\rangle\langle\Phi_i|0\rangle`$. Hence
 
 ```math
 \left.
 K_0^J(\mathrm{vac}_f,\mathrm{vac}_i)=K_0(\mathrm{vac}_f,\mathrm{vac}_i)\,
 \exp\Bigl[-\frac12\int d^4x\,d^4y\,J(x)\Delta_F(x-y)J(y)\Bigr],
 \right.
-\tag{3.49}
+\tag{3.63}
 ```
 
 and
 
 ```math
 \left.
-\boxed{
 \begin{aligned}
 Z_0[J]&:=K_0^J(\mathrm{vac}_f,\mathrm{vac}_i)
-=\int\mathcal D\Phi_f\,\mathcal D\Phi_i\,\Psi^*[\Phi_f]\,\Psi[\Phi_i]\,K_0^J(\Phi_f,\Phi_i)\\
+=\int\mathcal D\Phi_f\,\mathcal D\Phi_i\,\langle0|\Phi_f\rangle\,K_0^J(\Phi_f,\Phi_i)\,\langle\Phi_i|0\rangle\\
 &=Z_0[0]\,\exp\Bigl[-\frac12\int d^4x\,d^4y\,J(x)\Delta_F(x-y)J(y)\Bigr],
-\end{aligned}}
+\end{aligned}
 \right.
-\tag{3.50}
+\tag{3.64}
 ```
 
-with $`Z_0[0]=K_0(\mathrm{vac}_f,\mathrm{vac}_i)`$ by (3.49).
-
-**Two-Point Function**
-
-For $`S_0`$ and $`t_i<z_1^0,z_2^0<t_f`$, by (3.32) and (3.50),
-
-```math
-\left.
-\boxed{
-\begin{aligned}
-\langle\phi(z_1)\phi(z_2)\rangle_{\mathrm{vac}}
-&=\frac{1}{Z_0[0]}\Bigl(-i\frac{\delta}{\delta J(z_1)}\Bigr)\Bigl(-i\frac{\delta}{\delta J(z_2)}\Bigr)Z_0[J]\Big|_{J=0}\\
-&=\Bigl(-i\frac{\delta}{\delta J(z_1)}\Bigr)\Bigl(-i\frac{\delta}{\delta J(z_2)}\Bigr)
-\exp\Bigl[-\frac12\int d^4x\,d^4y\,J(x)\Delta_F(x-y)J(y)\Bigr]\Big|_{J=0}\\
-&=\frac12\Delta_F(z_1-z_2)+\frac12\Delta_F(z_2-z_1)\\
-&=\Delta_F(z_1-z_2).
-\end{aligned}}
-\right.
-\tag{3.51}
-```
+with $`Z_0[0]=K_0(\mathrm{vac}_f,\mathrm{vac}_i)`$ by (3.63).
 
 **Perturbation Expansion**
 
-By (3.12), each $`-i\,\delta/\delta J(z)`$ acting on (3.41) inserts $`\phi(z)`$, so
+By (3.52), $`S[\phi]=S_0[\phi]-\frac{\lambda}{3!}\int d^4w\,\phi(w)^3`$. For $`t_i<z_1^0,\ldots,z_r^0<t_f`$, expanding $`e^{iS[\phi]}`$ in (3.41) in powers of $`\lambda`$, and using (3.37) for $`S_0`$ and the definition of $`Z_0[J]`$ in (3.64),
 
 ```math
 \left.
 \begin{aligned}
-K(\Phi_f,\Phi_i)
-&=\int_{\Phi_i}^{\Phi_f}\mathcal D\phi\,\exp\Bigl(iS_0[\phi]+i\int d^4z\,\Bigl(-\frac{\lambda}{3!}\Bigr)\phi^3\Bigr)\\
-&=\int_{\Phi_i}^{\Phi_f}\mathcal D\phi\,e^{iS_0[\phi]}\sum_{m=0}^\infty\frac1{m!}\Bigl(i\int d^4z\,\Bigl(-\frac{\lambda}{3!}\Bigr)\phi(z)^3\Bigr)^m\\
-&=\sum_{m=0}^\infty\frac1{m!}\Bigl(-\frac{i\lambda}{3!}\Bigr)^m\prod_{k=1}^m\int d^4z_k\Bigl(-i\frac{\delta}{\delta J(z_k)}\Bigr)^3K_0^J(\Phi_f,\Phi_i)\Big|_{J=0}\\
-&=\sum_{m=0}^\infty\frac1{m!}\Bigl(\frac{\lambda}{3!}\Bigr)^m\prod_{k=1}^m\int d^4z_k\Bigl(\frac{\delta}{\delta J(z_k)}\Bigr)^3K_0^J(\Phi_f,\Phi_i)\Big|_{J=0}.
+\langle\phi(z_1)\cdots\phi(z_r)\rangle_{\mathrm{vac}}
+&=\int\mathcal D\Phi_f\,\mathcal D\Phi_i\,\langle0|\Phi_f\rangle\biggl[\int_{\Phi_i}^{\Phi_f}\mathcal D\phi\,\phi(z_1)\cdots\phi(z_r)\,e^{iS_0[\phi]}\\
+&\qquad\sum_{m=0}^\infty\frac1{m!}\Bigl(-\frac{i\lambda}{3!}\int d^4w\,\phi(w)^3\Bigr)^m\biggr]\langle\Phi_i|0\rangle\\
+&=\sum_{m=0}^\infty\frac1{m!}\Bigl(-\frac{i\lambda}{3!}\Bigr)^m\int d^4w_1\cdots d^4w_m\\
+&\qquad\prod_{a=1}^r\Bigl(-i\frac{\delta}{\delta J(z_a)}\Bigr)\prod_{k=1}^m\Bigl(-i\frac{\delta}{\delta J(w_k)}\Bigr)^3Z_0[J]\Big|_{J=0}.
 \end{aligned}
 \right.
-\tag{3.52}
+\tag{3.65}
 ```
 
-With the vacuum of $`S_0`$ at both ends, (3.49) gives
+Expanding the exponential in (3.64), only the term with $`l`$ factors of $`\int d^4u\,d^4v\,J(u)\Delta_F(u-v)J(v)`$ survives $`2l`$ derivatives at $`J=0`$. These derivatives act on its $`2l`$ factors of $`J`$ in $`(2l)!`$ ways; since $`\Delta_F(-x)=\Delta_F(x)`$ by (0.66), each partition $`P`$ of $`\{1,\ldots,2l\}`$ into $`l`$ pairs arises $`2^l\,l!`$ times. Hence, for $`t_i<x_1^0,\ldots,x_{2l}^0<t_f`$,
 
 ```math
 \left.
-\boxed{
 \begin{aligned}
-K(\mathrm{vac}_f,\mathrm{vac}_i)
-&=\sum_{m=0}^\infty\frac1{m!}\Bigl(\frac{\lambda}{3!}\Bigr)^m\prod_{k=1}^m\int d^4z_k\Bigl(\frac{\delta}{\delta J(z_k)}\Bigr)^3\\
-&\qquad\exp\Bigl[-\frac12\int d^4x\,d^4y\,J(x)\Delta_F(x-y)J(y)\Bigr]\Big|_{J=0}\cdot K_0(\mathrm{vac}_f,\mathrm{vac}_i).
-\end{aligned}}
+\prod_{a=1}^{2l}\Bigl(-i\frac{\delta}{\delta J(x_a)}\Bigr)Z_0[J]\Big|_{J=0}
+&=Z_0[0]\,\frac{(-i)^{2l}}{l!}\Bigl(-\frac12\Bigr)^l\prod_{a=1}^{2l}\frac{\delta}{\delta J(x_a)}\Bigl[\int d^4u\,d^4v\,J(u)\Delta_F(u-v)J(v)\Bigr]^l\\
+&=Z_0[0]\sum_P\prod_{(a,b)\in P}\Delta_F(x_a-x_b),
+\end{aligned}
 \right.
-\tag{3.53}
+\tag{3.66}
+```
+
+while an odd number of derivatives gives zero. In (3.65) there are $`r+3m`$ derivatives, so only $`m`$ with $`r+3m`$ even contribute. At $`\lambda=0`$ only $`m=0`$ remains; for $`r=2`$ this gives the two-point function $`Z_0[0]\Delta_F(z_1-z_2)`$ of $`S_0`$.
+
+For $`r=0`$, the left side of (3.65) is $`Z[0]`$ by (3.41). At $`m=2`$ the $`15`$ pairings of the six fields at $`w_1`$ and $`w_2`$ give $`\Delta_F(w_1-w_2)\Delta_F(0)^2`$ ($`9`$ pairings) or $`\Delta_F(w_1-w_2)^3`$ ($`6`$ pairings), so
+
+```math
+\left.
+\begin{aligned}
+Z[0]&=Z_0[0]\biggl\{1+\frac1{2!}\Bigl(-\frac{i\lambda}{3!}\Bigr)^2\int d^4w_1\,d^4w_2\,\Bigl[9\,\Delta_F(w_1-w_2)\Delta_F(0)^2+6\,\Delta_F(w_1-w_2)^3\Bigr]+O(\lambda^4)\biggr\}\\
+&=Z_0[0]\biggl\{1+(-i\lambda)^2\int d^4w_1\,d^4w_2\,\Bigl[\frac18\Delta_F(w_1-w_2)\Delta_F(0)^2+\frac1{12}\Delta_F(w_1-w_2)^3\Bigr]+O(\lambda^4)\biggr\}.
+\end{aligned}
+\right.
+\tag{3.67}
+```
+
+**Two-Point Function**
+
+For $`r=2`$, relabel $`w_1\leftrightarrow w_2`$ under the integral. Of the $`105`$ pairings at $`m=2`$: $`z_1`$ paired with $`z_2`$, the other six fields as in (3.67) ($`9+6`$); $`z_1`$ and $`z_2`$ paired with fields at the same $`w_k`$ ($`2\cdot3\cdot2\cdot3=36`$); $`z_1`$ and $`z_2`$ paired with fields at different $`w_k`$ ($`2\cdot3\cdot3=18`$ ways), the remaining four fields forming two pairs between $`w_1`$ and $`w_2`$ ($`2`$ ways) or one pair at each $`w_k`$ ($`1`$ way). Multiplying these counts by $`\frac1{2!}\bigl(\frac1{3!}\bigr)^2`$ as in (3.67),
+
+```math
+\left.
+\begin{aligned}
+&\langle\phi(z_1)\phi(z_2)\rangle_{\mathrm{vac}}\\
+&\quad=Z_0[0]\biggl\{\Delta_F(z_1-z_2)+(-i\lambda)^2\int d^4w_1\,d^4w_2\,\Bigl[\frac18\Delta_F(z_1-z_2)\Delta_F(w_1-w_2)\Delta_F(0)^2\\
+&\qquad+\frac1{12}\Delta_F(z_1-z_2)\Delta_F(w_1-w_2)^3+\frac12\Delta_F(z_1-w_1)\Delta_F(w_1-z_2)\Delta_F(w_1-w_2)\Delta_F(0)\\
+&\qquad+\frac12\Delta_F(z_1-w_1)\Delta_F(w_1-w_2)^2\Delta_F(w_2-z_2)+\frac14\Delta_F(z_1-w_1)\Delta_F(0)^2\Delta_F(w_2-z_2)\Bigr]\\
+&\qquad+O(\lambda^4)\biggr\}.
+\end{aligned}
+\right.
+\tag{3.68}
+```
+
+By (3.67), the first two terms in the bracket combine with $`Z_0[0]\Delta_F(z_1-z_2)`$ into $`Z[0]\Delta_F(z_1-z_2)+O(\lambda^4)`$:
+
+```math
+\left.
+\begin{aligned}
+&\langle\phi(z_1)\phi(z_2)\rangle_{\mathrm{vac}}\\
+&\quad=Z[0]\biggl\{\Delta_F(z_1-z_2)+(-i\lambda)^2\int d^4w_1\,d^4w_2\,\Bigl[\frac12\Delta_F(z_1-w_1)\Delta_F(w_1-z_2)\Delta_F(w_1-w_2)\Delta_F(0)\\
+&\qquad+\frac12\Delta_F(z_1-w_1)\Delta_F(w_1-w_2)^2\Delta_F(w_2-z_2)+\frac14\Delta_F(z_1-w_1)\Delta_F(0)^2\Delta_F(w_2-z_2)\Bigr]\\
+&\qquad+O(\lambda^4)\biggr\}.
+\end{aligned}
+\right.
+\tag{3.69}
+```
+
+**Three-Point Function**
+
+For $`r=3`$ the lowest order is $`m=1`$. Of the $`15`$ pairings of $`z_1,z_2,z_3`$ and the three fields at $`w`$, $`3!=6`$ pair each $`z_a`$ with a field at $`w`$; for each $`a`$, $`3`$ pair $`z_a`$ with a field at $`w`$ and the other two points with each other. Multiplying these counts by $`\frac1{3!}`$, and with (3.67),
+
+```math
+\left.
+\begin{aligned}
+&\langle\phi(z_1)\phi(z_2)\phi(z_3)\rangle_{\mathrm{vac}}\\
+&\quad=Z[0]\biggl\{(-i\lambda)\int d^4w\,\Delta_F(z_1-w)\Delta_F(z_2-w)\Delta_F(z_3-w)\\
+&\qquad+\frac{-i\lambda}{2}\int d^4w\,\Delta_F(0)\bigl[\Delta_F(z_1-z_2)\Delta_F(z_3-w)+\Delta_F(z_1-z_3)\Delta_F(z_2-w)\\
+&\qquad\qquad+\Delta_F(z_2-z_3)\Delta_F(z_1-w)\bigr]+O(\lambda^3)\biggr\}.
+\end{aligned}
+\right.
+\tag{3.70}
 ```
 
 <br><br>
 
+<a id="gauge-fixing-and-faddeev-popov-ghosts"></a>
+### 3.4 Gauge Fixing and Faddeev–Popov Ghosts
+
+<a id="path-integral-second-class"></a>
+#### Path Integrals with Second-Class Constraints: The Proca Field
+
+The Proca Lagrangian (1.208) is singular, $`\Pi^0=0`$ in (1.210), and its constraints (1.213) are second class (1.214).
+
+**Reduced Phase Space**
+
+By (1.211), $`\{\chi_1(\mathbf x),\chi_1(\mathbf y)\}_{\mathrm{PB}}=\{\chi_2(\mathbf x),\chi_2(\mathbf y)\}_{\mathrm{PB}}=0`$, so with (1.214), $`(C^{-1})_{11}=(C^{-1})_{22}=0`$. Among $`\{A_j,\chi_a\}_{\mathrm{PB}}`$ and $`\{\Pi^j,\chi_a\}_{\mathrm{PB}}`$, only $`\{A_j,\chi_2\}_{\mathrm{PB}}\neq0`$. Hence (1.109) gives
+
+```math
+\left.
+\{A_j(\mathbf x),\Pi^k(\mathbf y)\}_{\mathrm D}=\delta_j{}^k\delta^{(3)}(\mathbf x-\mathbf y),\qquad
+\{A_j(\mathbf x),A_k(\mathbf y)\}_{\mathrm D}=\{\Pi^j(\mathbf x),\Pi^k(\mathbf y)\}_{\mathrm D}=0.
+\right.
+\tag{3.71}
+```
+
+With (1.213) imposed strongly, $`\Pi^0=0`$ and $`A_0`$ is given by (1.216). The canonical variables are $`A_j,\Pi^j`$, and the Hamiltonian (1.217) splits as $`H_{\mathrm{red}}=H_\Pi+H_A`$:
+
+```math
+\left.
+H_\Pi:=\int d^3x\Bigl[\frac12\sum_j(\Pi^j)^2+\frac{(\partial_j\Pi^j)^2}{2m^2}\Bigr],\qquad
+H_A:=\int d^3x\Bigl[\frac14\sum_{j,k}(F_{jk})^2+\frac{m^2}{2}\sum_j(A_j)^2\Bigr].
+\right.
+\tag{3.72}
+```
+
+**Operator Quantization and the Phase-Space Path Integral**
+
+Quantizing with $`[\ ,\ ]=i\{\ ,\ \}_{\mathrm D}`$, with eigenstates as in (3.22):
+
+```math
+\left.
+\begin{gathered}
+[\hat A_{S,j}(\mathbf x),\hat\Pi_S^k(\mathbf y)]=i\delta_j{}^k\delta^{(3)}(\mathbf x-\mathbf y),\qquad
+\hat H_S:=H_\Pi[\hat\Pi_S]+H_A[\hat A_S],\\
+\hat A_{S,j}(\mathbf x)|\Phi\rangle_S=\Phi_j(\mathbf x)|\Phi\rangle_S,\qquad
+\hat\Pi_S^j(\mathbf x)|\Pi\rangle_S=\Pi^j(\mathbf x)|\Pi\rangle_S,\qquad
+{}_S\langle\Phi|\Pi\rangle_S=e^{i\int d^3x\,\Pi^j\Phi_j},\\
+\int\mathcal D\Phi\,|\Phi\rangle_S\,{}_S\langle\Phi|=\int\mathcal D\Pi\,|\Pi\rangle_S\,{}_S\langle\Pi|=1,
+\end{gathered}
+\right.
+\tag{3.73}
+```
+
+where $`\mathcal D\Pi`$ carries $`1/2\pi`$ for each point and component, as $`d^np/(2\pi)^n`$ does in (3.22). Let $`\hat Y:=e^{-i\Delta t\,H_\Pi[\hat\Pi_S]}e^{-i\Delta t\,H_A[\hat A_S]}`$. Then (3.23) holds with $`H_\Pi`$ and $`H_A`$ in place of the two terms of $`\hat H_S`$ there, and
+
+```math
+\left.
+{}_S\langle\Phi'|\hat Y|\Phi\rangle_S
+=\int\mathcal D\Pi\,\exp\Bigl(i\int d^3x\,\Pi^j(\Phi'_j-\Phi_j)-i\,\Delta t\bigl(H_\Pi[\Pi]+H_A[\Phi]\bigr)\Bigr).
+\right.
+\tag{3.74}
+```
+
+Insert the first completeness relation of (3.73) as in (3.25), with $`A(t_0):=\Phi_i`$, $`A(t_{N+1}):=\Phi_f`$, and $`\mathcal DA(t_k)`$, $`\mathcal D\Pi(t_k)`$ the measures of (3.73) at $`t_k`$, keeping the $`\Pi`$ integrals:
+
+```math
+\left.
+\begin{aligned}
+K(\Phi_f,\Phi_i)&:={}_S\langle\Phi_f|\hat U_S(t_f,t_i)|\Phi_i\rangle_S\\
+&=\lim_{N\to\infty}\int\prod_{k=1}^N\mathcal DA(t_k)\prod_{k=0}^N\mathcal D\Pi(t_k)\\
+&\qquad\exp\biggl(i\,\Delta t\sum_{k=0}^N\Bigl[\int d^3x\,\Pi^j(t_k)\frac{A_j(t_{k+1})-A_j(t_k)}{\Delta t}-H_\Pi[\Pi(t_k)]-H_A[A(t_k)]\Bigr]\biggr)\\
+&\equiv\int_{\Phi_i}^{\Phi_f}\mathcal DA_j\,\mathcal D\Pi^j\,\exp\Bigl(i\int d^4x\,\bigl[\Pi^j\dot A_j-\mathcal H_{\mathrm{red}}\bigr]\Bigr),
+\end{aligned}
+\right.
+\tag{3.75}
+```
+
+with $`\mathcal H_{\mathrm{red}}`$ the integrand of (1.217).
+
+**Constraints in the Measure**
+
+At each $`t_k`$, $`0\le k\le N`$, insert $`1=\int\mathcal D\Pi^0\,\delta[\Pi^0]\int\mathcal DA_0\,\delta[A_0+\partial_j\Pi^j/m^2]`$, where $`\mathcal DA_0\,\mathcal D\Pi^0:=\prod_{\mathbf x}dA_0(\mathbf x)\,d\Pi^0(\mathbf x)`$ and $`\delta[f]:=\prod_{\mathbf x}\delta(f(\mathbf x))`$. On the support, $`\Pi^0\dot A_0=0`$, and the integrand $`\mathcal H_c`$ of $`H_c`$ in (1.212) equals $`\mathcal H_{\mathrm{red}}`$. Pointwise, $`\delta(A_0+\partial_j\Pi^j/m^2)=m^2\delta(\chi_2)`$, and by (1.214), $`|\det C|^{1/2}=\prod_{\mathbf x}m^2`$. Hence
+
+```math
+\left.
+K(\Phi_f,\Phi_i)=\int_{\Phi_i}^{\Phi_f}\mathcal DA_\mu\,\mathcal D\Pi^\mu\,|\det C|^{1/2}\,\delta[\chi_1]\,\delta[\chi_2]\,
+\exp\Bigl(i\int d^4x\,\bigl[\Pi^\mu\dot A_\mu-\mathcal H_c\bigr]\Bigr),
+\right.
+\tag{3.76}
+```
+
+with only $`A_j`$ fixed at $`t_i`$ and $`t_f`$. For general second-class constraints, (3.76) holds with $`\chi_1,\chi_2`$ replaced by the $`\chi_a^{\mathrm{sc}}`$ and $`C`$ by (1.108).
+
+**Lagrangian Path Integral**
+
+Completing the square, with $`\int dx\,e^{iax^2}=\sqrt{\pi i/a}`$ for $`a>0`$:
+
+```math
+\left.
+\exp\Bigl(-i\int d^4x\,\frac{(\partial_j\Pi^j)^2}{2m^2}\Bigr)
+=\frac{\int\mathcal DA_0\,\exp\Bigl(i\int d^4x\,\bigl[\frac{m^2}{2}A_0^2+A_0\partial_j\Pi^j\bigr]\Bigr)}{\int\mathcal DA_0\,\exp\Bigl(i\int d^4x\,\frac{m^2}{2}A_0^2\Bigr)}.
+\right.
+\tag{3.77}
+```
+
+Substitute (3.77) into (3.75) and integrate $`A_0\partial_j\Pi^j`$ by parts in space. Then
+
+```math
+\left.
+\begin{aligned}
+\Pi^j(\dot A_j-\partial_jA_0)-\frac12\sum_j(\Pi^j)^2
+&=-\frac12\sum_j\bigl(\Pi^j-F_{0j}\bigr)^2+\frac12\sum_j(F_{0j})^2,\\
+\frac12\sum_j(F_{0j})^2-\frac14\sum_{j,k}(F_{jk})^2+\frac{m^2}{2}A_0^2-\frac{m^2}{2}\sum_j(A_j)^2
+&=-\frac14F_{\mu\nu}F^{\mu\nu}+\frac12m^2A_\mu A^\mu.
+\end{aligned}
+\right.
+\tag{3.78}
+```
+
+The $`\Pi^j`$ integrals are Gaussian with field-independent coefficients, as in (3.24). By (1.208),
+
+```math
+\left.
+K(\Phi_f,\Phi_i)=\int_{\Phi_i}^{\Phi_f}\mathcal DA_\mu\,e^{iS[A]},\qquad
+S[A]:=\int d^4x\Bigl[-\frac14F_{\mu\nu}F^{\mu\nu}+\frac12m^2A_\mu A^\mu\Bigr],
+\right.
+\tag{3.79}
+```
+
+where $`\mathcal DA_\mu`$ absorbs the field-independent factors of the $`A_0`$ and $`\Pi^j`$ integrals. Only $`A_j`$ are fixed at $`t_i`$ and $`t_f`$; $`A_0`$ is integrated at $`t_0,\ldots,t_N`$.
+
+<br><br>
+
+<a id="path-integral-first-class"></a>
+#### Path Integrals with First-Class Constraints: The $`SU(3)`$ Gauge Field
+
+For perturbative $`SU(3)`$ theory near the trivial gauge configuration, Lorenz gauge introduces the gauge parameter $`\xi`$ and anticommuting scalar ghost fields $`c^a,\bar c^a`$:
+
+```math
+\left.
+\mathcal L_{\mathrm{gf}}=-\frac{1}{2\xi}(\partial^\mu A^a_\mu)^2.
+\right.
+\tag{3.80}
+```
+
+The ghost term is
+
+```math
+\left.
+\mathcal L_{\mathrm{gh}}=-\bar c^a\partial^\mu(D_\mu^{ab}c^b),\qquad
+D_\mu^{ab}:=\delta^{ab}\partial_\mu+g_s f^{acb}A^c_\mu.
+\right.
+\tag{3.81}
+```
+
+The Faddeev--Popov determinant is
+
+```math
+\left.
+\Delta_{\mathrm{FP}}[A]=\det[-\partial^\mu D_\mu^{ab}].
+\right.
+\tag{3.82}
+```
+
+For an Abelian gauge field in this linear gauge, the determinant is field independent and the ghosts decouple. This local perturbative construction does not resolve global gauge-copy ambiguities.
+
+<br><br>
+
 <a id="path-integrals-for-fermion-fields"></a>
-### 3.4 Path Integrals for Fermion Fields
+### 3.5 Path Integrals for Fermion Fields
 
 <a id="grassmann-algebra"></a>
 #### Grassmann Algebra
@@ -232,7 +1367,7 @@ Let $`\mathbb K=\mathbb R`$ or $`\mathbb C`$.
 (u,v)&\mapsto uv,
 \end{aligned}
 \right.
-\tag{3.54}
+\tag{3.83}
 ```
 
 that is bilinear: for all $`\alpha,\beta\in\mathbb K`$ and $`u,v,w\in\mathcal A`$,
@@ -244,7 +1379,7 @@ u(\alpha v+\beta w)&=\alpha\,uv+\beta\,uw,\\
 (\alpha v+\beta w)u&=\alpha\,vu+\beta\,wu.
 \end{aligned}
 \right.
-\tag{3.55}
+\tag{3.84}
 ```
 
 - **Unital algebra**: an algebra with an element $`1\in\mathcal A`$ such that $`1u=u=u1`$ for all $`u\in\mathcal A`$.
@@ -259,7 +1394,7 @@ u(\alpha v+\beta w)&=\alpha\,uv+\beta\,uw,\\
 \left.
 \mathcal A(\Sigma):=\Bigl\{f_0+\sum_{k\ge1}\sum_{a_1,\ldots,a_k}f_{a_1\cdots a_k}\,u_{a_1}\cdots u_{a_k}\;:\;f_0,\,f_{a_1\cdots a_k}\in\mathbb K\Bigr\},
 \right.
-\tag{3.56}
+\tag{3.85}
 ```
 
 where only finitely many coefficients are nonzero.
@@ -274,21 +1409,27 @@ where only finitely many coefficients are nonzero.
 \left.
 \zeta_a\zeta_b+\zeta_b\zeta_a=0,\qquad a,b=1,\ldots,n,
 \right.
-\tag{3.57}
+\tag{3.86}
 ```
 
-in particular $`\zeta_a^2=0`$. No further relations are imposed: every relation among the $`\zeta_a`$ follows from (3.57). The algebra is denoted $`\mathcal G(\zeta_1,\ldots,\zeta_n)`$, or $`\mathcal G_n`$.
+in particular $`\zeta_a^2=0`$. No further relations are imposed: every relation among the $`\zeta_a`$ follows from (3.86). The algebra is denoted $`\mathcal G(\zeta_1,\ldots,\zeta_n)`$, or $`\mathcal G_n`$.
 
 - **Basis**: the ordered monomials $`1`$ and $`\zeta_{a_1}\cdots\zeta_{a_k}`$ with $`a_1<\cdots<a_k`$ are linearly independent over $`\mathbb K`$, and
 
 ```math
 \left.
-\begin{aligned}
-\mathcal G_n&=\mathop{\rm span}\nolimits\,_{\mathbb K}\{1,\ \zeta_{a_1}\cdots\zeta_{a_k}\mid 1\le a_1<\cdots<a_k\le n\},\\
-\dim_{\mathbb K}\mathcal G_n&=2^n.
-\end{aligned}
+\mathcal G_n=\mathop{\rm span}\nolimits\,_{\mathbb K}\{1,\ \zeta_{a_1}\cdots\zeta_{a_k}\mid 1\le a_1<\cdots<a_k\le n\}.
 \right.
-\tag{3.58}
+\tag{3.87}
+```
+
+Counting the basis monomials gives
+
+```math
+\left.
+\dim_{\mathbb K}\mathcal G_n=2^n.
+\right.
+\tag{3.88}
 ```
 
 - **Expansion**: every $`f\in\mathcal G_n`$ has a unique expansion
@@ -297,7 +1438,7 @@ in particular $`\zeta_a^2=0`$. No further relations are imposed: every relation 
 \left.
 f=\sum_{k=0}^n\sum_{1\le a_1<\cdots<a_k\le n}f_{a_1\cdots a_k}\,\zeta_{a_1}\cdots\zeta_{a_k},\qquad f_{a_1\cdots a_k}\in\mathbb K,
 \right.
-\tag{3.59}
+\tag{3.89}
 ```
 
 in which the $`k=0`$ term is $`f_0`$.
@@ -310,12 +1451,12 @@ in which the $`k=0`$ term is $`f_0`$.
 <br><br>
 
 <a id="symmetry-in-path-integrals"></a>
-### 3.5 Symmetry in Path Integrals
+### 3.6 Symmetry in Path Integrals
 
 <br><br>
 
 <a id="scattering-theory-in-path-integrals"></a>
-### 3.6 Scattering Theory in Path Integrals
+### 3.7 Scattering Theory in Path Integrals
 
 <br><br>
 
@@ -340,12 +1481,10 @@ The interaction picture evolves operators with $`\hat H_0`$ of (4.1) instead of 
 
 ```math
 \left.
-\boxed{
 \begin{gathered}
 \hat O_I(t):=e^{i\hat H_0t}\,\hat O_S\,e^{-i\hat H_0t},\\[4pt]
 |\psi_I(t)\rangle:=e^{i\hat H_0t}\,|\psi_S(t)\rangle .
 \end{gathered}
-}
 \right.
 \tag{4.2}
 ```
@@ -376,11 +1515,9 @@ i.e.
 
 ```math
 \left.
-\boxed{
 i\partial_t|\psi_I(t)\rangle=\hat V_I(t)\,|\psi_I(t)\rangle,
 \qquad
 \hat V_I(t):=e^{i\hat H_0t}\,\hat V\,e^{-i\hat H_0t}.
-}
 \right.
 \tag{4.5}
 ```
@@ -413,9 +1550,7 @@ which reduces to the $`\hat U_I(t,0)`$ of (4.6) at $`t_0=0`$; when $`\hat H`$ ha
 
 ```math
 \left.
-\boxed{
 \hat U_I(t,t_0)=\mathcal T\exp\Bigl(-i\int_{t_0}^{t}dt'\,\hat V_I(t')\Bigr).
-}
 \right.
 \tag{4.8}
 ```
@@ -442,26 +1577,46 @@ Assume stable asymptotic particles and the existence of free-particle wave-packe
 
 ```math
 \left.
-\begin{aligned}
-S_{fi}&:=\langle f,\mathrm{out}|i,\mathrm{in}\rangle=\langle f|\hat S|i\rangle,\\
-\hat S&=\hat U_I(+\infty,-\infty)
-=\mathcal T\exp\left(-i\int_{-\infty}^{+\infty}dt\,\hat V_I(t)\right).
-\end{aligned}
+S_{fi}:=\langle f,\mathrm{out}|i,\mathrm{in}\rangle=\langle f|\hat S|i\rangle.
 \right.
 \tag{4.10}
+```
+
+The scattering operator is
+
+```math
+\left.
+\hat S=\hat U_I(+\infty,-\infty)
+=\mathcal T\exp\left(-i\int_{-\infty}^{+\infty}dt\,\hat V_I(t)\right).
+\right.
+\tag{4.11}
 ```
 
 Let $`p_i`$ and $`p_f`$ denote the total initial and final four-momenta. The connected invariant amplitude $`\mathcal M_{fi}`$ and the transition operator $`\hat T`$ are defined by
 
 ```math
 \left.
-\boxed{\begin{aligned}
-\hat S&=1+i\hat T,\qquad
-\langle f|\hat T|i\rangle_{\mathrm c}=(2\pi)^4\delta^{(4)}(p_f-p_i)\,\mathcal M_{fi},\\
-\hat S^\dagger\hat S&=1\quad\Longrightarrow\quad -i(\hat T-\hat T^\dagger)=\hat T^\dagger\hat T.
-\end{aligned}}
+\hat S=1+i\hat T.
 \right.
-\tag{4.11}
+\tag{4.12}
+```
+
+Its connected matrix element defines the amplitude,
+
+```math
+\left.
+\langle f|\hat T|i\rangle_{\mathrm c}=(2\pi)^4\delta^{(4)}(p_f-p_i)\,\mathcal M_{fi}.
+\right.
+\tag{4.13}
+```
+
+Unitarity then gives
+
+```math
+\left.
+\hat S^\dagger\hat S=1\quad\Longrightarrow\quad -i(\hat T-\hat T^\dagger)=\hat T^\dagger\hat T.
+\right.
+\tag{4.14}
 ```
 
 **Normal Ordering, Contractions, and Wick's Theorem**
@@ -476,25 +1631,33 @@ Normal ordering refers to the free vacuum $`|0\rangle`$. For a free real scalar 
 &=\int\frac{d^4p}{(2\pi)^4}\,\frac{i\,e^{-ip\cdot(x-y)}}{p^2-m^2+i\varepsilon}.
 \end{aligned}
 \right.
-\tag{4.12}
+\tag{4.15}
 ```
 
 Wick's theorem expresses a time-ordered product of free fields as the sum over all disjoint contractions, including no contractions. Writing $`\hat\phi_j:=\hat\phi_I(x_j)`$,
 
 ```math
 \left.
-\begin{aligned}
 \mathcal T[\hat\phi_1\cdots\hat\phi_n]
-&=\sum_{\text{disjoint pairings }P}
+=\sum_{\text{disjoint pairings }P}
 \left[\prod_{(i,j)\in P}\Delta_F(x_i-x_j)\right]
-:\prod_{k\text{ unpaired in }P}\hat\phi_k:,\\
+:\prod_{k\text{ unpaired in }P}\hat\phi_k:.
+\right.
+\tag{4.16}
+```
+
+For four fields the vacuum expectation value is
+
+```math
+\left.
+\begin{aligned}
 \langle0|\mathcal T[\hat\phi_1\hat\phi_2\hat\phi_3\hat\phi_4]|0\rangle
 &=\Delta_F(x_1-x_2)\Delta_F(x_3-x_4)
 +\Delta_F(x_1-x_3)\Delta_F(x_2-x_4)\\
 &\quad+\Delta_F(x_1-x_4)\Delta_F(x_2-x_3).
 \end{aligned}
 \right.
-\tag{4.13}
+\tag{4.17}
 ```
 
 For fermions, time ordering and Wick contractions carry the sign of the required permutation of fermionic operators. Free-vacuum expectation values retain only fully contracted terms.
@@ -511,15 +1674,29 @@ For a real scalar with quartic coupling $`\lambda`$, the momentum-space rules co
 
 ```math
 \left.
-\begin{aligned}
-\mathcal L&=\frac12\partial_\mu\phi\,\partial^\mu\phi-\frac12m^2\phi^2-\frac{\lambda}{4!}\phi^4,\qquad
-\hat{\mathcal H}_{\mathrm{int}}=\frac{\lambda}{4!}\hat\phi_I^4,\\
-\text{internal scalar line}:&\quad\widetilde\Delta_F(p)=\frac{i}{p^2-m^2+i\varepsilon},\qquad
-\text{four-scalar vertex}:\quad -i\lambda,\\
- i\mathcal M_{\phi\phi\to\phi\phi}^{\mathrm{tree}}&=-i\lambda.
-\end{aligned}
+\mathcal L=\frac12\partial_\mu\phi\,\partial^\mu\phi-\frac12m^2\phi^2-\frac{\lambda}{4!}\phi^4,\qquad
+\hat{\mathcal H}_{\mathrm{int}}=\frac{\lambda}{4!}\hat\phi_I^4.
 \right.
-\tag{4.14}
+\tag{4.18}
+```
+
+The corresponding momentum-space rules are
+
+```math
+\left.
+\text{internal scalar line}:\quad\widetilde\Delta_F(p)=\frac{i}{p^2-m^2+i\varepsilon},\qquad
+\text{four-scalar vertex}:\quad -i\lambda.
+\right.
+\tag{4.19}
+```
+
+The tree-level amplitude is
+
+```math
+\left.
+i\mathcal M_{\phi\phi\to\phi\phi}^{\mathrm{tree}}=-i\lambda.
+\right.
+\tag{4.20}
 ```
 
 **Propagators and External States**
@@ -528,14 +1705,28 @@ Define $`S_F(x-y):=\langle0|\mathcal T[\hat\psi_I(x)\overline{\hat\psi}_I(y)]|0\
 
 ```math
 \left.
-\begin{aligned}
-\widetilde S_F(p)&=\frac{i(\not p+m)}{p^2-m^2+i\varepsilon},\\
-\widetilde D_{\mu\nu}^{(\xi)}(p)&=\frac{-i}{p^2+i\varepsilon}\left[\eta_{\mu\nu}-(1-\xi)\frac{p_\mu p_\nu}{p^2+i\varepsilon}\right],
-\qquad \mathcal L_{\mathrm{gf}}=-\frac1{2\xi}(\partial_\mu A^\mu)^2,\\
-\widetilde D_{\mu\nu}^{\mathrm{Proca}}(p)&=\frac{-i}{p^2-m_V^2+i\varepsilon}\left(\eta_{\mu\nu}-\frac{p_\mu p_\nu}{m_V^2}\right),\qquad m_V>0.
-\end{aligned}
+\widetilde S_F(p)=\frac{i(\not p+m)}{p^2-m^2+i\varepsilon}.
 \right.
-\tag{4.15}
+\tag{4.21}
+```
+
+For a massless vector field in covariant gauge,
+
+```math
+\left.
+\widetilde D_{\mu\nu}^{(\xi)}(p)=\frac{-i}{p^2+i\varepsilon}\left[\eta_{\mu\nu}-(1-\xi)\frac{p_\mu p_\nu}{p^2+i\varepsilon}\right],
+\qquad \mathcal L_{\mathrm{gf}}=-\frac1{2\xi}(\partial_\mu A^\mu)^2.
+\right.
+\tag{4.22}
+```
+
+For a massive Proca field,
+
+```math
+\left.
+\widetilde D_{\mu\nu}^{\mathrm{Proca}}(p)=\frac{-i}{p^2-m_V^2+i\varepsilon}\left(\eta_{\mu\nu}-\frac{p_\mu p_\nu}{m_V^2}\right),\qquad m_V>0.
+\right.
+\tag{4.23}
 ```
 
 Here $`\xi`$ is the covariant gauge parameter ($`\xi=1`$ is Feynman gauge), and $`m_V`$ is the Proca mass. For fields with unit one-particle pole residue, the external factors are
@@ -550,7 +1741,7 @@ Here $`\xi`$ is the covariant gauge parameter ($`\xi=1`$ is Feynman gauge), and 
 \text{vector}&\epsilon_\mu^r(p)&\epsilon_\mu^{r*}(p)
 \end{array}
 \right.
-\tag{4.16}
+\tag{4.24}
 ```
 
 The $`\epsilon_\mu^r`$ are physical polarization vectors. External propagators are amputated; a general field normalization requires the pole-residue factors in [Section 4.5](#lsz-reduction).
@@ -569,7 +1760,7 @@ i\mathcal M_s^{\mathrm{1\,loop}}
 \frac{i}{(\ell+p_1+p_2)^2-m^2+i\varepsilon},
 \qquad s:=(p_1+p_2)^2.
 \right.
-\tag{4.17}
+\tag{4.25}
 ```
 
 Loop integrals require a regulator and, in a renormalized amplitude, the corresponding counterterms. The full one-loop four-point amplitude also contains the crossed channels.
@@ -595,7 +1786,7 @@ G_n(x_1,\ldots,x_n)&:=\frac{\langle\Omega|\mathcal T[\hat\phi_H(x_1)\cdots\hat\p
 {\langle0|\mathcal T\exp\left(-i\int dt\,\hat V_I(t)\right)|0\rangle}.
 \end{aligned}
 \right.
-\tag{4.18}
+\tag{4.26}
 ```
 
 The denominator cancels disconnected vacuum bubbles. Graphs contributing to $`G_n`$ may still be disconnected if each component has external field insertions.
@@ -606,13 +1797,21 @@ For a real scalar source $`J(x)`$,
 
 ```math
 \left.
+Z[J]:=\frac{\langle\Omega|\mathcal T\exp\left(i\int d^4x\,J(x)\hat\phi_H(x)\right)|\Omega\rangle}{\langle\Omega|\Omega\rangle},\qquad Z[0]=1,\qquad W[J]:=-i\ln Z[J].
+\right.
+\tag{4.27}
+```
+
+Functional differentiation gives the full and connected functions
+
+```math
+\left.
 \begin{aligned}
-Z[J]&:=\frac{\langle\Omega|\mathcal T\exp\left(i\int d^4x\,J(x)\hat\phi_H(x)\right)|\Omega\rangle}{\langle\Omega|\Omega\rangle},\qquad Z[0]=1,\qquad W[J]:=-i\ln Z[J],\\
 G_n(x_1,\ldots,x_n)&=\left.\frac1{i^n}\frac{\delta^nZ[J]}{\delta J(x_1)\cdots\delta J(x_n)}\right|_{J=0},\\
 G_{n,\mathrm c}(x_1,\ldots,x_n)&=\left.i^{1-n}\frac{\delta^nW[J]}{\delta J(x_1)\cdots\delta J(x_n)}\right|_{J=0}.
 \end{aligned}
 \right.
-\tag{4.19}
+\tag{4.28}
 ```
 
 For $`G_1=0`$, the four-point function splits into connected and disconnected contributions as
@@ -627,7 +1826,7 @@ G_4(x_1,x_2,x_3,x_4)
 +G_2(x_1,x_4)G_2(x_2,x_3).
 \end{aligned}
 \right.
-\tag{4.20}
+\tag{4.29}
 ```
 
 
@@ -653,14 +1852,20 @@ Consider a real scalar field with zero vacuum expectation value, an isolated sta
 
 ```math
 \left.
-\begin{aligned}
-\langle\Omega|\hat\phi_H(0)|\mathbf p\rangle&=\sqrt{Z_{\mathrm{pole}}},\qquad Z_{\mathrm{pole}}>0,\qquad \langle\Omega|\Omega\rangle=1,\\
-\widetilde G_2(p)&:=\int d^4x\,e^{ip\cdot x}G_2(x,0)
+\langle\Omega|\hat\phi_H(0)|\mathbf p\rangle=\sqrt{Z_{\mathrm{pole}}},\qquad Z_{\mathrm{pole}}>0,\qquad \langle\Omega|\Omega\rangle=1.
+\right.
+\tag{4.30}
+```
+
+The two-point function then has the pole form
+
+```math
+\left.
+\widetilde G_2(p):=\int d^4x\,e^{ip\cdot x}G_2(x,0)
 =\frac{iZ_{\mathrm{pole}}}{p^2-m_{\mathrm{phys}}^2+i\varepsilon}
 +\text{terms regular at the pole}.
-\end{aligned}
 \right.
-\tag{4.21}
+\tag{4.31}
 ```
 
 Here $`Z_{\mathrm{pole}}`$ is the pole residue for the chosen field normalization. Assume the corresponding asymptotic scattering states exist.
@@ -671,1130 +1876,18 @@ For $`r`$ incoming momenta $`p_a`$ and $`s`$ outgoing momenta $`q_b`$, all with 
 
 ```math
 \left.
-\boxed{\begin{aligned}
+\begin{aligned}
 &i(2\pi)^4\delta^{(4)}\left(\sum_{b=1}^{s}q_b-\sum_{a=1}^{r}p_a\right)\mathcal M_{fi}\\
 &\quad=\lim_{\mathrm{on\ shell}}
 \left[\prod_{b=1}^{s}\frac{q_b^2-m_{\mathrm{phys}}^2}{i\sqrt{Z_{\mathrm{pole}}}}\right]
 \left[\prod_{a=1}^{r}\frac{p_a^2-m_{\mathrm{phys}}^2}{i\sqrt{Z_{\mathrm{pole}}}}\right]
 \widetilde G_{r+s,\mathrm c}(q_1,\ldots,q_s,-p_1,\ldots,-p_r).
-\end{aligned}}
+\end{aligned}
 \right.
-\tag{4.22}
+\tag{4.32}
 ```
 
 The limit means extracting the simultaneous external-pole residue with the Feynman prescription before taking all external momenta on shell. Each factor removes one external propagator and its field overlap. A field normalized to unit pole residue has $`Z_{\mathrm{pole}}=1`$.
-
-
-<br><br>
-
-<a id="cross-sections-and-decay-rates"></a>
-### 4.6 Cross Sections and Decay Rates
-
-**Phase Space and State Sums**
-
-For total final momentum $`P`$ and $`n`$ on-shell outgoing momenta $`k_j`$,
-
-```math
-\left.
-d\Phi_n(P;k_1,\ldots,k_n):=(2\pi)^4\delta^{(4)}\left(P-\sum_{j=1}^{n}k_j\right)
-\prod_{j=1}^{n}\frac{d^3k_j}{(2\pi)^3\,2E_{\mathbf k_j}},\qquad
-E_{\mathbf k_j}=\sqrt{\mathbf k_j^2+m_j^2}.
-\right.
-\tag{4.23}
-```
-
-Use $`\overline{|\mathcal M|^2}`$ for the sum over unobserved final spins and internal quantum numbers, averaged over the equally populated initial states. For two unpolarized initial particles with $`N_1,N_2`$ such states,
-
-```math
-\left.
-\overline{|\mathcal M|^2}:=\frac1{N_1N_2}\sum_{\text{initial, final states}}|\mathcal M|^2,
-\qquad C_{\mathrm{id}}:=\prod_a\nu_a!.
-\right.
-\tag{4.24}
-```
-
-Here $`\nu_a`$ is the number of identical final particles of species $`a`$. Divide by $`C_{\mathrm{id}}`$ when integrating the full phase space of labeled final momenta; omit this factor if the integration region already counts each physical final configuration once. Fixed initial polarizations are not averaged.
-
-**Cross Sections and Decay Rates**
-
-For $`1+2\to n`$ scattering and decay of a particle of mass $`M`$ at rest,
-
-```math
-\left.
-\boxed{\begin{aligned}
-d\sigma&=\frac{\overline{|\mathcal M|^2}}{4\sqrt{(p_1\cdot p_2)^2-m_1^2m_2^2}}\,\frac{d\Phi_n(p_1+p_2)}{C_{\mathrm{id}}},\\
-d\Gamma&=\frac{\overline{|\mathcal M|^2}}{2M}\,\frac{d\Phi_n(P)}{C_{\mathrm{id}}},\qquad P=(M,\mathbf0).
-\end{aligned}}
-\right.
-\tag{4.25}
-```
-
-In the decay formula, average only over the parent's initial states if an unpolarized rate is intended. For two-body final states, use the single-particle three-momentum magnitudes $`|\mathbf p_1|`$ and $`|\mathbf k_1|`$ for the initial and final states in the center-of-mass frame:
-
-```math
-\left.
-\begin{aligned}
-\frac{d\sigma_{2\to2}}{d\Omega}
-&=\frac1{64\pi^2s\,C_{\mathrm{id}}}\frac{|\mathbf k_1|}{|\mathbf p_1|}\,\overline{|\mathcal M|^2},\qquad s=(p_1+p_2)^2,\\
-\frac{d\Gamma_{1\to2}}{d\Omega}
-&=\frac{|\mathbf k_1|}{32\pi^2M^2\,C_{\mathrm{id}}}\,\overline{|\mathcal M|^2},\\
-\Gamma_{1\to2}&=\frac{|\mathbf k_1|}{8\pi M^2\,C_{\mathrm{id}}}\,\overline{|\mathcal M|^2}\qquad\text{if the squared amplitude is angle independent}.
-\end{aligned}
-\right.
-\tag{4.26}
-```
-
-For the decay formulas, $`|\mathbf k_1|`$ is evaluated in the parent's rest frame. The solid-angle integrals use the same identical-particle counting convention as the full phase space.
-
-
-<br><br>
-
-<a id="qft-ch5"></a>
-## 5. The Standard Model
-
-<a id="yang-mills"></a>
-### 5.1 Yang–Mills Theory
-
-
-<a id="lie-group"></a>
-#### Lie Group
-
-```math
-\left.
-\begin{aligned}
-U(n)&=\{A\in M_n(\mathbb C)\mid A^\dagger A=I\},\\[6pt]
-SU(n)&=\{A\in M_n(\mathbb C)\mid \det A=1,\ A^\dagger A=I\}.
-\end{aligned}
-\right.
-\tag{5.1}
-```
-
-
-**$`\mathfrak{u}(n)`$**
-
-Consider the one-parameter subgroup
-
-```math
-\left.
-\begin{aligned}
-g(\theta)&=e^{i\theta T},\qquad \theta\in\mathbb R,\quad T\in M_n(\mathbb C),\\[6pt]
-\left.\frac{d}{d\theta}g(\theta)\right|_{\theta=0}&=iT,\\[6pt]
-g^\dagger(\theta)g(\theta)=I\quad\text{for all }\theta\in\mathbb R
-&\Longrightarrow i(T-T^\dagger)=0
-\Longrightarrow T^\dagger=T.
-\end{aligned}
-\right.
-\tag{5.2}
-```
-
- The Lie algebra is
-
-```math
-\left.
-\mathfrak{u}(n)=\{iT\in M_n(\mathbb C)\mid T^\dagger=T\}.
-\right.
-\tag{5.3}
-```
-
-Hermiticity $`T^\dagger=T`$ means $`T_{jj}\in\mathbb R`$ and $`T_{kj}=T_{jk}^*`$ for $`j<k`$, i.e. $`n+2\cdot\frac{n(n-1)}{2}=n^2`$ real conditions on the $`2n^2`$ real parameters of $`M_n(\mathbb C)`$. Hence $`\dim\mathfrak{u}(n)=2n^2-n^2=n^2`$.
-
-
-**$`\mathfrak{su}(n)`$**
-
-The one-parameter subgroup and its generator are
-
-```math
-\left.
-\begin{aligned}
-g(\theta)&=e^{i\theta T},\qquad \theta\in\mathbb R,\quad T\in M_n(\mathbb C),\\[6pt]
-\left.\frac{d}{d\theta}g(\theta)\right|_{\theta=0}&=iT.
-\end{aligned}
-\right.
-\tag{5.4}
-```
-
-
-```math
-\left.
-0=\left.\frac{d}{d\theta}\bigl[g^\dagger(\theta)g(\theta)\bigr]\right|_{\theta=0}
-=i(T-T^\dagger)
-\quad\Longrightarrow\quad T^\dagger=T.
-\right.
-\tag{5.5}
-```
-
-We use the theorem $`\det(e^{i\theta T})=e^{i\theta\,\mathop{\rm tr}\nolimits\,T}`$, valid for any $`T\in M_n(\mathbb C)`$ and $`\theta\in\mathbb C`$.
-
-```math
-\left.
-0=\left.\frac{d}{d\theta}\det g(\theta)\right|_{\theta=0}
-=\left.\frac{d}{d\theta}e^{i\theta\,\mathop{\rm tr}\nolimits\,T}\right|_{\theta=0}
-=i\,\mathop{\rm tr}\nolimits\,T
-\quad\Longrightarrow\quad \mathop{\rm tr}\nolimits\,T=0.
-\right.
-\tag{5.6}
-```
-
-Thus $`T`$ is traceless and Hermitian, and the Lie algebra is
-
-```math
-\left.
-\mathfrak{su}(n)=\{iT\in M_n(\mathbb C)\mid
-\mathop{\rm tr}\nolimits\,T=0,\ T^\dagger=T\}.
-\right.
-\tag{5.7}
-```
-
-Since $`\mathop{\rm tr}\nolimits\,T=\sum_jT_{jj}\in\mathbb R`$ for Hermitian $`T`$, tracelessness $`\mathop{\rm tr}\nolimits\,T=0`$ is one further real condition. Hence $`\dim\mathfrak{su}(n)=2n^2-n^2-1=n^2-1`$.
-
-Scalar multiplication is taken over $`\mathbb R`$ to preserve anti-Hermiticity; hence $`\mathfrak{su}(n)`$ and  $`\mathfrak{u}(n)`$ are both real Lie algebras.
-
-
-
-
-<a id="ym-4"></a>
-<div style="margin-left: 2em;">
-
-$`\circ`$ Structure Constants $`f^{abc}`$
-
-Let $`\{iT^a\}`$, with $`a=1,\ldots,n^2-1`$, be a basis of the real Lie algebra $`\mathfrak{su}(n)`$.
-The structure constants $`f^{abc}`$ are defined by $`[T^a,T^b]=if^{abc}T^c`$.
-
-**Claim.** $`f^{abc}\in\mathbb R`$.
-
-Since the matrices $`T^a`$ are Hermitian,
-
-```math
-\left.
-\begin{aligned}
-([T^a,T^b])^\dagger&=-[T^a,T^b],\qquad
-\mathop{\rm tr}\nolimits [T^a,T^b]=0,\\[6pt]
-[T^a,T^b]&\in\mathfrak{su}(n),\\[6pt]
-[T^a,T^b]&=f^{abc}(iT^c),\qquad f^{abc}\in\mathbb R.
-\end{aligned}
-\right.
-\tag{5.8}
-```
-
-The expansion coefficients are real because $`\{iT^c\}`$ is a basis over $`\mathbb R`$.
-
-</div>
-
-<div style="margin-left: 2em;">
-
-$`\circ`$ Inner Product on $`\mathfrak{su}(n)`$
-
-For $`iT_1,iT_2\in\mathfrak{su}(n)`$, define
-
-```math
-\left.
-\begin{aligned}
-(\cdot,\cdot)&:\mathfrak{su}(n)\times\mathfrak{su}(n)\longrightarrow\mathbb R,\\[6pt]
-(iT_1,iT_2)&:=-2\,\mathop{\rm tr}\nolimits \bigl[(iT_1)(iT_2)\bigr]\\
-&=2\,\mathop{\rm tr}\nolimits (T_1T_2).
-\end{aligned}
-\right.
-\tag{5.9}
-```
-
-**Proof** that (5.9) satisfies the axioms of an inner product
-
-
-
-*(i) Real values.* 
-
-Using $`T_1^\dagger=T_1`$, $`T_2^\dagger=T_2`$ and cyclicity of the trace,
-
-```math
-\left.
-\begin{aligned}
-\bigl[\mathop{\rm tr}\nolimits (T_1T_2)\bigr]^*
-&=\mathop{\rm tr}\nolimits \bigl[(T_1T_2)^\dagger\bigr]
-=\mathop{\rm tr}\nolimits (T_2^\dagger T_1^\dagger)\\
-&=\mathop{\rm tr}\nolimits (T_2T_1)
-=\mathop{\rm tr}\nolimits (T_1T_2),
-\end{aligned}
-\right.
-\tag{5.10}
-```
-
-so $`(iT_1,iT_2)=2\,\mathop{\rm tr}\nolimits (T_1T_2)\in\mathbb R`$.
-
-*(ii) Symmetry.* 
-
-By cyclicity of the trace,
-
-```math
-\left.
-\begin{aligned}
-(iT_1,iT_2)&=2\,\mathop{\rm tr}\nolimits (T_1T_2)\\
-&=2\,\mathop{\rm tr}\nolimits (T_2T_1)=(iT_2,iT_1).
-\end{aligned}
-\right.
-\tag{5.11}
-```
-
-*(iii) Bilinearity.* 
-
-For $`a,b\in\mathbb R`$, $`a\,iT_1+b\,iT_2=i(aT_1+bT_2)`$, 
-and linearity of the trace gives $`(a\,iT_1+b\,iT_2,\,iT_3)=2\,\mathop{\rm tr}\nolimits \bigl[(aT_1+bT_2)T_3\bigr]=a\,(iT_1,iT_3)+b\,(iT_2,iT_3)`$. By (ii), the form is also linear in its second argument.
-
-*(iv) Positive definiteness.* Using $`T=T^\dagger`$,
-
-```math
-\left.
-\begin{aligned}
-(iT,iT)&=2\,\mathop{\rm tr}\nolimits (T^2)=2\,\mathop{\rm tr}\nolimits (T^\dagger T)\\
-&=2\sum_{j,k}|T_{jk}|^2\ge0.
-\end{aligned}
-\right.
-\tag{5.12}
-```
-
-Equality holds if and only if $`T_{jk}=0`$ for all $`j,k`$, i.e. $`iT=0`$. $`\square`$
-
-</div>
-
-<a id="ym-orthonormal"></a>
-<div style="margin-left: 2em;">
-
-$`\circ`$ Orthonormal Basis of $`\mathfrak{su}(n)`$ and Total Antisymmetry of $`f^{abc}`$
-
-Since (5.9) is an inner product on $`\mathfrak{su}(n)`$, we may choose an orthonormal basis $`\{iT^a\}`$ satisfying $`(iT^a,iT^b)=\delta^{ab}`$. Equivalently,
-
-```math
-\left.
-\boxed{\mathop{\rm tr}\nolimits (T^aT^b)=\frac12\delta^{ab}.}
-\right.
-\tag{5.13}
-```
-
-**Total antisymmetry.** With this normalization and cyclicity of the trace, we obtain
-
-```math
-\left.
-\begin{aligned}
-\mathop{\rm tr}\nolimits ([T^a,T^b]T^c)&=\frac{i}{2}f^{abc},\\
-f^{abc}&=-2i\,\mathop{\rm tr}\nolimits ([T^a,T^b]T^c),\\
-f^{bac}&=-f^{abc},\\
-f^{acb}
-&=-2i\,\mathop{\rm tr}\nolimits (T^aT^cT^b-T^cT^aT^b)\\
-&=-2i\,\mathop{\rm tr}\nolimits (T^bT^aT^c-T^aT^bT^c)
-=-f^{abc}.
-\end{aligned}
-\right.
-\tag{5.14}
-```
-
-```math
-\left.
-\boxed{
-f^{abc}=f^{[abc]}\in\mathbb R
-}
-\right.
-\tag{5.15}
-```
-
-</div>
-
-<br><br>
-
-<a id="ym-5"></a>
-<a id="local-gauge-symmetry"></a>
-#### Local Gauge Symmetry
-
-Fiber bundles provide a useful geometric picture of fields in Yang–Mills theory.
-In this picture, an internal space is a fiber which is attached to each spacetime point, and the field takes its value in that fiber.
-This makes an additional freedom explicit: we may choose a basis in each fiber,
-and this choice can vary from point to point.
-It is this local freedom of choice that leads to the  gauge symmetry.
-
-Building on this idea, we now develop the framework of gauge theory below.
-
-The field operator is defined as
-
-```math
-\left.
-\Psi(x):=\begin{pmatrix}
-\psi_1(x)\\
-\vdots\\
-\psi_n(x)
-\end{pmatrix},
-\right.
-\tag{5.16}
-```
-
-where each $`\psi_J`$ is a Dirac spinor and $`J=1,\ldots,n`$ is the index of the internal space, e.g. color, generation.
-
-Define the Dirac adjoint by
-
-```math
-\left.
-\begin{aligned}
-\bar\Psi(x)&:=\bigl(\bar\psi_1(x),\ldots,\bar\psi_n(x)\bigr),\\[6pt]
-\bar\psi_J(x)&:=\psi_J^\dagger(x)\gamma^0.
-\end{aligned}
-\right.
-\tag{5.17}
-```
-
-The Lagrangian density contains the kinetic term
-
-```math
-\left.
-\mathcal L\supset\bar\Psi\,i\gamma^\mu I_n\partial_\mu\Psi=\sum_{J=1}^{n}\bar\psi_J\,i\gamma^\mu\partial_\mu\psi_J.
-\right.
-\tag{5.18}
-```
-
-
-
-Let $`R`$ be the representation of $`SU(n)`$ on the internal space. Let $`g_{\mathrm{YM}}`$ be the coupling and $`R(\theta)`$ the representation of the local group element.
-
-To compare fields in different internal spaces, we need to establish a relation between these internal spaces.
-
-- **Wilson line**: for a path $`C:[0,1]\to\mathbb R^4`$ from $`C(0)=x`$ to $`C(1)=y`$, the Wilson line along $`C`$ maps the internal space at $`x`$ to that at $`y`$:
-
-```math
-\left.
-W_C(y,x):=\mathcal P\exp\Bigl(ig_{\mathrm{YM}}\int_0^1ds\,\dot C^\mu(s)A_\mu\bigl(C(s)\bigr)\Bigr),
-\right.
-\tag{5.19}
-```
-
-where $`A_\mu:=A_\mu^aT^a`$, with $`A_\mu^a`$ real and $`T^a`$ the generators in the representation $`R`$, is the connection and $`\dot C^\mu:=dC^\mu/ds`$. In general, $`W_C(y,x)`$ depends on the path $`C`$, not only on its endpoints $`x`$ and $`y`$.
-
-The path-ordered exponential is defined as $`\mathcal T\exp`$ in (2.12)–(2.13) with $`\tau\to s`$ and $`-i\hat H_S(\tau)\to ig_{\mathrm{YM}}\dot C^\mu(s)A_\mu(C(s))`$, so $`\mathcal P`$ puts factors with larger $`s`$ to the left.
-
-Thus $`W_C(y,x)\Psi(x)`$ lies in the internal space at $`y`$, so under a gauge transformation we require it to transform like $`\Psi(y)`$:
-
-```math
-\left.
-W_C(y,x)\Psi(x)\to R\bigl(\theta(y)\bigr)\,W_C(y,x)\Psi(x).
-\right.
-\tag{5.20}
-```
-
-Since $`\Psi(x)\to R\bigl(\theta(x)\bigr)\Psi(x)`$, the Wilson line must transform as
-
-```math
-\left.
-W_C(y,x)\to R\bigl(\theta(y)\bigr)\,W_C(y,x)\,R\bigl(\theta(x)\bigr)^{-1}.
-\right.
-\tag{5.21}
-```
-
-- **Covariant derivative on fields in the representation $`R`$**: $`D_\mu:=\partial_\mu-ig_{\mathrm{YM}}A_\mu`$.
-
-Under a gauge transformation, the covariant derivative transforms as
-
-```math
-\left.
-D_\mu\Psi\to R(\theta)\,D_\mu\Psi,\qquad\text{i.e.}\qquad D_\mu\to R(\theta)\,D_\mu\,R(\theta)^{-1}.
-\right.
-\tag{5.22}
-```
-
-**Proof.** For an infinitesimal displacement $`\delta x^\mu`$ and the straight path $`C(s):=x+s\,\delta x`$, to first order in $`\delta x`$, (5.19) gives
-
-```math
-\left.
-\begin{aligned}
-W_C(x+\delta x,x)&=I_n+ig_{\mathrm{YM}}\,\delta x^\mu A_\mu(x),\\
-\delta x^\mu D_\mu\Psi(x)&=\Psi(x+\delta x)-W_C(x+\delta x,x)\Psi(x).
-\end{aligned}
-\right.
-\tag{5.23}
-```
-
-By (5.20), both terms on the right of the second line are multiplied by $`R(\theta(x+\delta x))=R(\theta(x))+O(\delta x)`$ under a gauge transformation, so $`\delta x^\mu D_\mu\Psi(x)\to R(\theta(x))\,\delta x^\mu D_\mu\Psi(x)`$ to first order. 
-Since $`\delta x^\mu`$ is arbitrary, (5.22) follows. $`\square`$
-
-Then, by (5.22), $`A_\mu`$ must transform as
-
-```math
-\left.
-A_\mu\to R(\theta)\,A_\mu\,R(\theta)^{-1}-\frac{i}{g_{\mathrm{YM}}}\bigl(\partial_\mu R(\theta)\bigr)R(\theta)^{-1}.
-\right.
-\tag{5.24}
-```
-
-- **Field strength**: $`[D_\mu,D_\nu]=:-ig_{\mathrm{YM}}F_{\mu\nu}`$.
-
-With $`F_{\mu\nu}=:F_{\mu\nu}^aT^a`$, this gives
-
-```math
-\left.
-\begin{aligned}
-F_{\mu\nu}&=\partial_\mu A_\nu-\partial_\nu A_\mu-ig_{\mathrm{YM}}[A_\mu,A_\nu],\\
-F_{\mu\nu}^a&=\partial_\mu A_\nu^a-\partial_\nu A_\mu^a+g_{\mathrm{YM}}f^{abc}A_\mu^bA_\nu^c.
-\end{aligned}
-\right.
-\tag{5.25}
-```
-
-Under a gauge transformation, the field strength transforms as
-
-```math
-\left.
-F_{\mu\nu}\to R(\theta)\,F_{\mu\nu}\,R(\theta)^{-1}.
-\right.
-\tag{5.26}
-```
-
-**Proof.** By (5.22), $`[D_\mu,D_\nu]\to R(\theta)\,[D_\mu,D_\nu]\,R(\theta)^{-1}`$, and $`[D_\mu,D_\nu]=-ig_{\mathrm{YM}}F_{\mu\nu}`$. $`\square`$
-
- 
-
-
-
-Including the gauge field, a gauge-invariant extension of the kinetic term (5.18) is
-
-```math
-\left.
-\boxed{
-\mathcal L\supset\bar\Psi\,i\gamma^\mu D_\mu\Psi-\frac14F_{\mu\nu}^aF^{a\mu\nu}.
-}
-\right.
-\tag{5.27}
-```
-
-
-- **Covariant derivative on adjoint fields**: for a matrix-valued field $`X`$ with $`X\to R(\theta)\,X\,R(\theta)^{-1}`$, such as $`F_{\mu\nu}`$, $`D_\mu X:=\partial_\mu X-ig_{\mathrm{YM}}[A_\mu,X]`$.
-
-- **Equations of motion**: using the definitions above and $`j^\nu:=(\bar\Psi\gamma^\nu T^a\Psi)T^a`$, the field equations of (5.27) are
-
-```math
-\left.
-\boxed{
-\begin{aligned}
-i\gamma^\mu D_\mu\Psi&=0,\\
-D_\mu F^{\mu\nu}&=-g_{\mathrm{YM}}j^\nu.
-\end{aligned}
-}
-\right.
-\tag{5.28}
-```
-
-In addition, $`F_{\mu\nu}`$ satisfies the Bianchi identity $`D_\mu F_{\nu\rho}+D_\nu F_{\rho\mu}+D_\rho F_{\mu\nu}=0`$.
-
-<br><br>
-
-<a id="sm-fermions"></a>
-### 5.2 Fermions and Bosons in the Standard Model
-
-<a id="higgs-mechanism"></a>
-<a id="higgs-lagrangian"></a>
-#### General Higgs Lagrangian
-
-Let $`\Phi:=(\phi_1,\ldots,\phi_n)^T`$ be a multiplet of complex scalar fields. 
-
-For $`\mu_H^2\in\mathbb R`$ and $`\lambda_H>0`$, the Higgs Lagrangian is
-
-```math
-\left.
-\boxed{
-\begin{aligned}
-\mathcal L_{\mathrm{Higgs}}&=(\partial_\mu\Phi)^\dagger\partial^\mu\Phi-V(\Phi),\\
-V(\Phi)&=-\mu_H^2\,\Phi^\dagger\Phi+\lambda_H(\Phi^\dagger\Phi)^2 .
-\end{aligned}
-}
-\right.
-\tag{5.29}
-```
-
-The Lagrangian (5.29) depends on $`\Phi`$ only through $`\Phi^\dagger\Phi`$ and $`(\partial_\mu\Phi)^\dagger\partial^\mu\Phi`$. 
-
-For a global gauge transformation $`U\in U(n)`$,
-
-```math
-\left.
-\begin{aligned}
-\Phi'&=U\,\Phi,\\
-\Phi'^\dagger\Phi'&=\Phi^\dagger U^\dagger U\,\Phi=\Phi^\dagger\Phi,\\
-(\partial_\mu\Phi')^\dagger\partial^\mu\Phi'&=(\partial_\mu\Phi)^\dagger U^\dagger U\,\partial^\mu\Phi=(\partial_\mu\Phi)^\dagger\partial^\mu\Phi,
-\end{aligned}
-\right.
-\tag{5.30}
-```
-
-so $`\mathcal L_{\mathrm{Higgs}}`$ is invariant under global $`U(n)`$ transformations.
-
-
-
-
-
-
-
-
-
-
- - **Spontaneous Symmetry Breaking: Nonzero Vacuum Expectation Value**
-
-The classical vacuum is the field configuration of minimum energy.
-
- The energy density of (5.29) is
-
-```math
-\left.
-\mathcal H=(\partial_0\Phi)^\dagger\partial_0\Phi+\sum_{i=1}^3(\partial_i\Phi)^\dagger\partial_i\Phi+V(\Phi).
-\right.
-\tag{5.31}
-```
-
-The first two terms are nonnegative, so the classical vacuum is a constant $`\Phi=\Phi_0`$ minimizing $`V`$. 
-
-
-
-Since $`\partial V/\partial(\Phi^\dagger\Phi)=-\mu_H^2+2\lambda_H\Phi^\dagger\Phi`$ and $`\Phi^\dagger\Phi\ge0`$,
-
-```math
-\left.
-\boxed{
-\begin{aligned}
-\mu_H^2\le0:&\quad\Phi_0=0,\\
-\mu_H^2>0:&\quad\Phi_0^\dagger\Phi_0=\frac{v_{\mathrm{SM}}^2}{2},\qquad
-v_{\mathrm{SM}}:=\sqrt{\frac{\mu_H^2}{\lambda_H}},\qquad
-V(\Phi_0)=-\frac{\lambda_Hv_{\mathrm{SM}}^4}{4}.
-\end{aligned}
-}
-\right.
-\tag{5.32}
-```
-
-
-For $`\mu_H^2\le0`$ the vacuum $`\Phi_0=0`$ is invariant under all of $`U(n)`$. 
-
-From now on $`\mu_H^2>0`$: the vacua form the sphere $`\Phi_0^\dagger\Phi_0=v_{\mathrm{SM}}^2/2`$ in $`\mathbb C^n`$, and $`\Phi=0`$ is a local maximum of $`V`$.  
-These vacua are degenerate. This degeneracy is called a symmetry-enforced vacuum degeneracy, as opposed to an accidental degeneracy, in which two vacua have the same energy but no symmetry protects this equality.
-
-Physically, however, the vacuum must be unique, so in the mathematical description a physical vacuum has to be chosen by hand. We choose
-
-```math
-\left.
-\boxed{
-\Phi_0:=\frac1{\sqrt2}\begin{pmatrix}0\\\vdots\\0\\v_{\mathrm{SM}}\end{pmatrix}
-}
-\right.
-\tag{5.33}
-```
-
-and from now on $`\Phi_0`$ denotes this vacuum.
-
-This choice is arbitrary: any point of the sphere could serve as the physical vacuum.
-
-If the degeneracy is symmetry-enforced, choosing the physical vacuum by hand breaks that symmetry: not all symmetries of the Lagrangian are symmetries of the physical vacuum. Here $`\mathcal L_{\mathrm{Higgs}}`$ is invariant under all of $`U(n)`$, but $`\Phi_0`$ is not. This is spontaneous symmetry breaking. 
- 
- A symmetry transformation of the Lagrangian is unbroken if it leaves the physical vacuum invariant, and broken otherwise.
-
-
-Broken generators are denoted $`G`$, and unbroken ones are still denoted $`T`$:
-
-```math
-\left.
-\boxed{
-\begin{aligned}
-T\Phi_0&=0\qquad(\text{unbroken}),\\
-G\Phi_0&\neq0\qquad(\text{broken}).
-\end{aligned}
-}
-\right.
-\tag{5.34}
-```
-
-The $`iT`$ with $`T`$ unbroken form a representation of $`\mathfrak u(n-1)`$, so in $`\mathop{\rm tr}\nolimits\,`$-orthonormal bases,
-
-```math
-\left.
-\begin{aligned}
-G^a\Phi_0&\neq0,\qquad a=1,\ldots,2n-1,\\
-T^a\Phi_0&=0,\qquad a=2n,\ldots,n^2,\\
-\mathop{\rm tr}\nolimits (G^aG^b)&=\mathop{\rm tr}\nolimits (T^aT^b)=\frac12\delta^{ab},\qquad\mathop{\rm tr}\nolimits (G^aT^b)=0 .
-\end{aligned}
-\right.
-\tag{5.35}
-```
-
-
-
-
-
-Parametrize the $`2n`$ real fields of $`\Phi`$ by the Higgs field $`h`$ and $`\phi'^a`$, $`a=1,\ldots,2n-1`$, along the broken generators:
-
-```math
-\left.
-\boxed{
-\begin{aligned}
-\Phi&=\frac1{\sqrt2}\,e^{i\phi'^a(x)G^a}\begin{pmatrix}0\\\vdots\\0\\v_{\mathrm{SM}}+h\end{pmatrix} .
-\end{aligned}
-}
-\right.
-\tag{5.36}
-```
-
-<a id="higgs-mechanism-masses"></a>
-**Higgs Mechanism**
-
-Gauge the $`U(n)`$ symmetry (5.30) with the generators $`T^a`$, $`a=1,\ldots,n^2`$, of (5.35) (with $`T^a:=G^a`$ for $`a\le2n-1`$), gauge fields $`A_\mu^a`$, and coupling $`g_{\mathrm{YM}}`$ as in (5.22)–(5.24). Replacing $`\partial_\mu`$ by $`D_\mu`$ in (5.29) and adding the gauge kinetic term of (5.27),
-
-```math
-\left.
-\boxed{
-\begin{aligned}
-\mathcal L&=(D_\mu\Phi)^\dagger D^\mu\Phi-V(\Phi)-\frac14F_{\mu\nu}^aF^{a\mu\nu},\\
-D_\mu\Phi&=\partial_\mu\Phi-ig_{\mathrm{YM}}A_\mu\Phi,\qquad A_\mu:=A_\mu^aT^a .
-\end{aligned}
-}
-\right.
-\tag{5.37}
-```
-
-
-Substitute the parametrization (5.36) into (5.37), written as $`\Phi=(1+h/v_{\mathrm{SM}})\,U(\phi')\Phi_0`$ with $`U(\phi'):=e^{i\phi'^aG^a}`$. With $`\mu_H^2=\lambda_Hv_{\mathrm{SM}}^2`$ from (5.32) and $`U(\phi')^\dagger U(\phi')=I_n`$, the potential depends only on $`h`$:
-
-```math
-\left.
-\begin{aligned}
-\Phi^\dagger\Phi&=\frac{(v_{\mathrm{SM}}+h)^2}2,\\
-V&=\lambda_H\Bigl(\Phi^\dagger\Phi-\frac{v_{\mathrm{SM}}^2}2\Bigr)^2-\frac{\lambda_Hv_{\mathrm{SM}}^4}4\\
-&=\lambda_Hv_{\mathrm{SM}}^2h^2+\lambda_Hv_{\mathrm{SM}}\,h^3+\frac{\lambda_H}4h^4-\frac{\lambda_Hv_{\mathrm{SM}}^4}4 .
-\end{aligned}
-\right.
-\tag{5.38}
-```
-
-For the kinetic term, use $`\partial_\mu U(\phi')=U(\phi')\,U(\phi')^\dagger\partial_\mu U(\phi')`$. Since $`(\partial_\mu U(\phi')^\dagger)U(\phi')=-U(\phi')^\dagger\partial_\mu U(\phi')`$, $`A^{U(\phi')}_\mu`$ is Hermitian, so $`\Phi_0^\dagger A^{U(\phi')}_\mu\Phi_0`$ is real and the cross terms in $`(D_\mu\Phi)^\dagger D^\mu\Phi`$ cancel. With $`\Phi_0^\dagger\Phi_0=v_{\mathrm{SM}}^2/2`$,
-
-```math
-\left.
-\begin{aligned}
-D_\mu\Phi&=\frac{\partial_\mu h}{v_{\mathrm{SM}}}\,U(\phi')\Phi_0+\Bigl(1+\frac h{v_{\mathrm{SM}}}\Bigr)\bigl(\partial_\mu U(\phi')-ig_{\mathrm{YM}}A_\mu U(\phi')\bigr)\Phi_0\\
-&=\frac{\partial_\mu h}{v_{\mathrm{SM}}}\,U(\phi')\Phi_0-ig_{\mathrm{YM}}\Bigl(1+\frac h{v_{\mathrm{SM}}}\Bigr)U(\phi')A^{U(\phi')}_\mu\Phi_0,\\
-A^{U(\phi')}_\mu&:=U(\phi')^\dagger A_\mu U(\phi')+\frac i{g_{\mathrm{YM}}}U(\phi')^\dagger\partial_\mu U(\phi'),\\
-(D_\mu\Phi)^\dagger D^\mu\Phi&=\frac12\partial_\mu h\,\partial^\mu h\\
-&\quad+\Bigl(1+\frac h{v_{\mathrm{SM}}}\Bigr)^2g_{\mathrm{YM}}^2\,\Phi_0^\dagger A^{U(\phi')}_\mu A^{U(\phi')\mu}\Phi_0 .
-\end{aligned}
-\right.
-\tag{5.39}
-```
-
-Substituting (5.38) and (5.39) into (5.37),
-
-```math
-\left.
-\boxed{
-\begin{aligned}
-\mathcal L={}&\frac12\partial_\mu h\,\partial^\mu h-\frac12m_h^2h^2\\
-&-\lambda_Hv_{\mathrm{SM}}\,h^3-\frac{\lambda_H}4h^4+\frac{\lambda_Hv_{\mathrm{SM}}^4}4\\
-&+\Bigl(1+\frac h{v_{\mathrm{SM}}}\Bigr)^2g_{\mathrm{YM}}^2\,\Phi_0^\dagger A^{U(\phi')}_\mu A^{U(\phi')\mu}\Phi_0\\
-&-\frac14F_{\mu\nu}^aF^{a\mu\nu},\\
-m_h^2={}&2\lambda_Hv_{\mathrm{SM}}^2=2\mu_H^2 .
-\end{aligned}
-}
-\right.
-\tag{5.40}
-```
-
-Define the field $`A'_\mu`$ and its field strength by
-
-```math
-\left.
-\begin{aligned}
-A'_\mu&:=A^{U(\phi')}_\mu=U(\phi')^\dagger A_\mu U(\phi')+\frac i{g_{\mathrm{YM}}}U(\phi')^\dagger\partial_\mu U(\phi'),\\
-F'_{\mu\nu}&:=\partial_\mu A'_\nu-\partial_\nu A'_\mu-ig_{\mathrm{YM}}[A'_\mu,A'_\nu]=U(\phi')^\dagger F_{\mu\nu}U(\phi') .
-\end{aligned}
-\right.
-\tag{5.41}
-```
-
-Changing the field variables $`(\Phi,A_\mu)\to(h,\phi'^a,A'_\mu)`$ by (5.36) and (5.41), (5.40) becomes
-
-```math
-\left.
-\boxed{
-\begin{aligned}
-\mathcal L={}&\frac12\partial_\mu h\,\partial^\mu h-\frac12m_h^2h^2\\
-&-\lambda_Hv_{\mathrm{SM}}\,h^3-\frac{\lambda_H}4h^4+\frac{\lambda_Hv_{\mathrm{SM}}^4}4\\
-&+\Bigl(1+\frac h{v_{\mathrm{SM}}}\Bigr)^2g_{\mathrm{YM}}^2\,\Phi_0^\dagger A'_\mu A'^\mu\Phi_0\\
-&-\frac14F'^a_{\mu\nu}F'^{a\mu\nu} .
-\end{aligned}
-}
-\right.
-\tag{5.42}
-```
-
-With $`A'_\mu=A'^a_\mu T^a`$,  and $`T^a\Phi_0=0`$ for $`a\ge2n`$,
-
-```math
-\left.
-\begin{aligned}
-\mathcal L={}&\frac12\partial_\mu h\,\partial^\mu h-\frac12m_h^2h^2\\
-&-\lambda_Hv_{\mathrm{SM}}\,h^3-\frac{\lambda_H}4h^4+\frac{\lambda_Hv_{\mathrm{SM}}^4}4\\
-&+\frac12\Bigl(1+\frac h{v_{\mathrm{SM}}}\Bigr)^2\sum_{a,b=1}^{2n-1}(M^2)^{ab}A'^a_\mu A'^{b\mu}\\
-&-\frac14F'^a_{\mu\nu}F'^{a\mu\nu},\\
-(M^2)^{ab}:={}&g_{\mathrm{YM}}^2\,\Phi_0^\dagger\{G^a,G^b\}\Phi_0.
-\end{aligned}
-\right.
-\tag{5.43}
-```
-
-
-
-<br><br>
-
-<a id="sm-fermions-and-higgs"></a>
-#### Fermions and the Higgs Boson in the Standard Model
-
-| | Generation $`\alpha`$ | $`SU(2)_L`$ $`i`$ | Color $`c`$ |
-|:---:|:---:|:---:|:---:|
-| $`(\ell_L)_{\alpha i}`$ | $`1,2,3`$ | $`1,2`$ | $`1`$ |
-| $`(E_R)_\alpha`$ | $`1,2,3`$ | $`1`$ | $`1`$ |
-| $`(Q_L)_{\alpha ic}`$ | $`1,2,3`$ | $`1,2`$ | $`r,b,g`$ |
-| $`(u_R)_{\alpha c}`$ | $`1,2,3`$ | $`1`$ | $`r,b,g`$ |
-| $`(d_R)_{\alpha c}`$ | $`1,2,3`$ | $`1`$ | $`r,b,g`$ |
-| $`H_i`$ | $`1`$ | $`1,2`$ | $`1`$ |
-
-The index of a singlet (entry $`1`$) is not written explicitly.
-
-The arbitrary choices in the Standard Model are fixed as follows.
-
-- **Generators of $`SU(3)_c`$**: $`T_c^a=\frac{\lambda^a}2`$ on the color index $`c`$, where the Gell-Mann matrices $`\lambda^a`$ ($`a=1,\ldots,8`$) are
-
-```math
-\left.
-\begin{aligned}
-\lambda^1&=\begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix},&
-\lambda^2&=\begin{pmatrix}0&-i&0\\i&0&0\\0&0&0\end{pmatrix},&
-\lambda^3&=\begin{pmatrix}1&0&0\\0&-1&0\\0&0&0\end{pmatrix},\\[6pt]
-\lambda^4&=\begin{pmatrix}0&0&1\\0&0&0\\1&0&0\end{pmatrix},&
-\lambda^5&=\begin{pmatrix}0&0&-i\\0&0&0\\i&0&0\end{pmatrix},&
-\lambda^6&=\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix},\\[6pt]
-\lambda^7&=\begin{pmatrix}0&0&0\\0&0&-i\\0&i&0\end{pmatrix},&
-\lambda^8&=\frac1{\sqrt3}\begin{pmatrix}1&0&0\\0&1&0\\0&0&-2\end{pmatrix},
-\end{aligned}
-\right.
-\tag{5.44}
-```
-
-with $`c=r,b,g`$ corresponding to their rows and columns $`1,2,3`$.
-
- Up to the antisymmetry (5.15), the nonzero structure constants in $`[T_c^a,T_c^b]=if^{abc}T_c^c`$ are
-
-```math
-\left.
-\begin{aligned}
-f^{123}&=1,\\[4pt]
-f^{147}=f^{246}=f^{257}=f^{345}&=\tfrac12,\qquad
-f^{156}=f^{367}=-\tfrac12,\\[4pt]
-f^{458}=f^{678}&=\tfrac{\sqrt3}{2}.
-\end{aligned}
-\right.
-\tag{5.45}
-```
-
-- **Generators of $`SU(2)_L`$**: $`T_L^a=\frac{\sigma^a}2`$ on the index $`i`$, where the Pauli matrices $`\sigma^a`$ ($`a=1,2,3`$) are
-
-```math
-\left.
-\sigma^1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
-\sigma^2=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\qquad
-\sigma^3=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
-\right.
-\tag{5.46}
-```
-
-so that $`[T_L^a,T_L^b]=i\epsilon^{abc}T_L^c`$.
-
-- **Generator of $`U(1)_Y`$**: the hypercharge $`Y`$ are
-
-| | $`\ell_L`$ | $`E_R`$ | $`Q_L`$ | $`u_R`$ | $`d_R`$ | $`H`$ |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| $`Y`$ | $`-\frac12`$ | $`-1`$ | $`\frac16`$ | $`\frac23`$ | $`-\frac13`$ | $`\frac12`$ |
-
-- **Generators on the fields**: on the fields of the table, the generators of $`SU(3)_c`$, $`SU(2)_L`$ and $`U(1)_Y`$ are
-
-```math
-\left.
-\begin{aligned}
-\ell_L&:\quad T_c^a=I_i\otimes0\otimes I_\alpha, &
-T_L^a&=\frac{\sigma^a}{2}\otimes I_c\otimes I_\alpha, &
-Y&=-\frac12\,I_i\otimes I_c\otimes I_\alpha,\\
-E_R&:\quad T_c^a=I_i\otimes0\otimes I_\alpha, &
-T_L^a&=0\otimes I_c\otimes I_\alpha, &
-Y&=-I_i\otimes I_c\otimes I_\alpha,\\
-Q_L&:\quad T_c^a=I_i\otimes\frac{\lambda^a}{2}\otimes I_\alpha, &
-T_L^a&=\frac{\sigma^a}{2}\otimes I_c\otimes I_\alpha, &
-Y&=\frac16\,I_i\otimes I_c\otimes I_\alpha,\\
-u_R&:\quad T_c^a=I_i\otimes\frac{\lambda^a}{2}\otimes I_\alpha, &
-T_L^a&=0\otimes I_c\otimes I_\alpha, &
-Y&=\frac23\,I_i\otimes I_c\otimes I_\alpha,\\
-d_R&:\quad T_c^a=I_i\otimes\frac{\lambda^a}{2}\otimes I_\alpha, &
-T_L^a&=0\otimes I_c\otimes I_\alpha, &
-Y&=-\frac13\,I_i\otimes I_c\otimes I_\alpha,\\
-H&:\quad T_c^a=I_i\otimes0\otimes I_\alpha, &
-T_L^a&=\frac{\sigma^a}{2}\otimes I_c\otimes I_\alpha, &
-Y&=\frac12\,I_i\otimes I_c\otimes I_\alpha,
-\end{aligned}
-\right.
-\tag{5.47}
-```
-
-where $`I_i`$, $`I_c`$, $`I_\alpha`$ are the identities on the indices $`i`$, $`c`$, $`\alpha`$ (the number $`1`$ on a singlet), and $`0`$ is the generator on a singlet.
-
-- **Signs of the couplings**: $`g_s,g_2,g_1>0`$ in the covariant derivative
-
-```math
-\left.
-D_\mu=\partial_\mu-ig_sA_\mu^aT_c^a-ig_2W_\mu^aT_L^a-ig_1YB_\mu .
-\right.
-\tag{5.48}
-```
-
-- **Vacuum expectation value of $`H`$**:
-
-```math
-\left.
-\langle H\rangle=\frac1{\sqrt2}\begin{pmatrix}0\\v_{\mathrm{SM}}\end{pmatrix},\qquad v_{\mathrm{SM}}>0,
-\right.
-\tag{5.49}
-```
-
-which is $`\Phi_0`$ of (5.33) with $`n=2`$.
-
-the mass matrix of (5.43) in the basis $`(W'^1_\mu,W'^2_\mu,W'^3_\mu,B'_\mu)`$ is
-
-```math
-\left.
-M^2=\frac{v_{\mathrm{SM}}^2}4\begin{pmatrix}g_2^2&0&0&0\\0&g_2^2&0&0\\0&0&g_2^2&-g_1g_2\\0&0&-g_1g_2&g_1^2\end{pmatrix}.
-\right.
-\tag{5.50}
-```
-
-<br><br>
-
-<a id="field-redefinitions-and-flavor"></a>
-#### Yukawa Coupling and Flavor
-
-Besides the gauge interactions in the covariant derivative (5.48), the Lagrangian density contains the Yukawa terms, whose couplings $`Y_l,Y_d,Y_u`$ are complex $`3\times3`$ matrices carrying only the generation indices:
-
-```math
-\left.
-\begin{aligned}
-\mathcal L\supset{}&-\overline{(\ell_L)_\alpha}(Y_l)_{\alpha\beta}H(E_R)_\beta-\overline{(E_R)_\beta}(Y_l)^*_{\alpha\beta}H^\dagger(\ell_L)_\alpha\\
-&-\overline{(Q_L)_\alpha}(Y_d)_{\alpha\beta}H(d_R)_\beta-\overline{(d_R)_\beta}(Y_d)^*_{\alpha\beta}H^\dagger(Q_L)_\alpha\\
-&-\overline{(Q_L)_\alpha}(Y_u)_{\alpha\beta}H^c(u_R)_\beta-\overline{(u_R)_\beta}(Y_u)^*_{\alpha\beta}(H^c)^\dagger(Q_L)_\alpha,\\[6pt]
-H^c:={}&i\sigma^2H^*=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\begin{pmatrix}H_1^*\\H_2^*\end{pmatrix}=\begin{pmatrix}H_2^*\\-H_1^*\end{pmatrix},
-\end{aligned}
-\right.
-\tag{5.51}
-```
-
-where $`H=(H_1,H_2)^T`$ in the index $`i`$ and the repeated $`\alpha,\beta`$ are summed.
-
-Each Yukawa term in (5.51) is invariant under the $`SU(3)_c\times SU(2)_L\times U(1)_Y`$ gauge transformations.
-
-For example, consider the term $`-\overline{(Q_L)_\alpha}(Y_u)_{\alpha\beta}H^c(u_R)_\beta`$. A gauge transformation acts on each field $`\psi`$ of (5.47) as $`\psi\to e^{i\theta_c^aT_c^a+i\theta_L^aT_L^a+i\theta_YY}\psi`$ with real $`\theta_c^a(x)`$, $`\theta_L^a(x)`$, $`\theta_Y(x)`$. 
-
-With $`U_c:=e^{i\theta_c^a\lambda^a/2}`$ and $`U_L:=e^{i\theta_L^a\sigma^a/2}`$,
-
-```math
-\left.
-\begin{aligned}
-(Q_L)_\alpha&\to e^{\frac i6\theta_Y}(U_L\otimes U_c)(Q_L)_\alpha,\\
-(u_R)_\beta&\to e^{\frac{2i}3\theta_Y}U_c(u_R)_\beta,\\
-H&\to e^{\frac i2\theta_Y}U_LH,\\
-H^c&\to i\sigma^2\bigl(e^{\frac i2\theta_Y}U_LH\bigr)^*=e^{-\frac i2\theta_Y}\bigl[i\sigma^2U_L^*(i\sigma^2)^\dagger\bigr]i\sigma^2H^*=e^{-\frac i2\theta_Y}U_LH^c,\\
-\overline{(Q_L)_\alpha}H^c(u_R)_\beta&\to e^{i(-\frac16-\frac12+\frac23)\theta_Y}\,\overline{(Q_L)_\alpha}(U_L\otimes U_c)^\dagger(U_L\otimes U_c)H^c(u_R)_\beta=\overline{(Q_L)_\alpha}H^c(u_R)_\beta,
-\end{aligned}
-\right.
-\tag{5.52}
-```
-
-where $`i\sigma^2U_L^*(i\sigma^2)^\dagger=U_L`$ because $`i\sigma^2(\sigma^a)^*(i\sigma^2)^\dagger=-\sigma^a`$ by (5.46).
-
-With the generation indices written explicitly, the Lagrangian density of the Standard Model contains the fermion kinetic terms, with the covariant derivative (5.48) and the generators (5.47), and the Yukawa terms (5.51):
-
-```math
-\left.
-\begin{aligned}
-\mathcal L\supset{}&\overline{(\ell_L)_\alpha}\,i\gamma^\mu\Bigl(\partial_\mu-ig_2W_\mu^a\frac{\sigma^a}2+\frac i2g_1B_\mu\Bigr)(\ell_L)_\alpha\\
-&+\overline{(E_R)_\alpha}\,i\gamma^\mu\bigl(\partial_\mu+ig_1B_\mu\bigr)(E_R)_\alpha\\
-&+\overline{(Q_L)_\alpha}\,i\gamma^\mu\Bigl(\partial_\mu-ig_sA_\mu^a\frac{\lambda^a}2-ig_2W_\mu^a\frac{\sigma^a}2-\frac i6g_1B_\mu\Bigr)(Q_L)_\alpha\\
-&+\overline{(u_R)_\alpha}\,i\gamma^\mu\Bigl(\partial_\mu-ig_sA_\mu^a\frac{\lambda^a}2-\frac{2i}3g_1B_\mu\Bigr)(u_R)_\alpha\\
-&+\overline{(d_R)_\alpha}\,i\gamma^\mu\Bigl(\partial_\mu-ig_sA_\mu^a\frac{\lambda^a}2+\frac i3g_1B_\mu\Bigr)(d_R)_\alpha\\[6pt]
-&-\overline{(\ell_L)_\alpha}(Y_l)_{\alpha\beta}H(E_R)_\beta-\overline{(E_R)_\beta}(Y_l)^*_{\alpha\beta}H^\dagger(\ell_L)_\alpha\\
-&-\overline{(Q_L)_\alpha}(Y_d)_{\alpha\beta}H(d_R)_\beta-\overline{(d_R)_\beta}(Y_d)^*_{\alpha\beta}H^\dagger(Q_L)_\alpha\\
-&-\overline{(Q_L)_\alpha}(Y_u)_{\alpha\beta}H^c(u_R)_\beta-\overline{(u_R)_\beta}(Y_u)^*_{\alpha\beta}(H^c)^\dagger(Q_L)_\alpha,
-\end{aligned}
-\right.
-\tag{5.53}
-```
-
-where $`\sigma^a/2`$ acts on the index $`i`$, $`\lambda^a/2`$ on the index $`c`$, and the repeated $`\alpha,\beta`$ are summed.
-
-
-
-
-
-
-
-
-
-
-
-- **Generation transformation**: with a constant $`S_\psi\in U(3)`$ for each field, acting only on the generation index,
-
-```math
-\left.
-(\psi)_\alpha\to(S_\psi)_{\alpha\beta}(\psi)_\beta,\qquad\psi=\ell_L,E_R,Q_L,u_R,d_R .
-\right.
-\tag{5.54}
-```
-
-Inserting $`S_\psi S_\psi^\dagger=I_\alpha`$ into the kinetic and Yukawa terms of (5.53),
-
-```math
-\left.
-\begin{aligned}
-\overline{(\psi)_\alpha}\,i\gamma^\mu D_\mu(\psi)_\alpha
-&=\overline{(\psi)_\alpha}(S_\psi S_\psi^\dagger)_{\alpha\beta}\,i\gamma^\mu D_\mu(\psi)_\beta
-=\overline{(S_\psi^\dagger\psi)_\alpha}\,i\gamma^\mu D_\mu(S_\psi^\dagger\psi)_\alpha,\\
-\overline{(\ell_L)_\alpha}(Y_l)_{\alpha\beta}H(E_R)_\beta
-&=\overline{(\ell_L)_\alpha}(S_{\ell_L}S_{\ell_L}^\dagger Y_lS_{E_R}S_{E_R}^\dagger)_{\alpha\beta}H(E_R)_\beta\\
-&=\overline{(S_{\ell_L}^\dagger\ell_L)_\alpha}(S_{\ell_L}^\dagger Y_lS_{E_R})_{\alpha\beta}H(S_{E_R}^\dagger E_R)_\beta,
-\end{aligned}
-\right.
-\tag{5.55}
-```
-
-and likewise for the other terms of (5.51), where $`S_\psi^\dagger`$ commutes with $`i\gamma^\mu D_\mu`$ because $`S_\psi`$ is constant and acts only on the generation index. Replacing the fields by $`S_\psi\psi`$ as in (5.54) turns each $`S_\psi^\dagger\psi`$ into $`\psi`$, so the kinetic terms are unchanged and (5.51) keeps its form with the Yukawa matrices replaced by
-
-```math
-\left.
-Y_l\to S_{\ell_L}^\dagger Y_lS_{E_R},\qquad Y_d\to S_{Q_L}^\dagger Y_dS_{d_R},\qquad Y_u\to S_{Q_L}^\dagger Y_uS_{u_R} .
-\right.
-\tag{5.56}
-```
-
-Since (5.54) only changes the field variables, Yukawa matrices related by (5.56) describe the same physics. The parametrization of the Yukawa interactions by $`Y_l,Y_d,Y_u`$ is therefore redundant: the number of physical parameters is smaller than the number of real parameters in $`Y_l,Y_d,Y_u`$.
-
-**Parametrization of the Yukawa Couplings: Singular Value Decomposition**
-
-<div style="margin-left: 2em;">
-
-$`\circ`$ Leptons
-
-By the singular value decomposition, the complex $`3\times3`$ matrix $`Y_l`$ can be written as
-
-```math
-\left.
-Y_l=S_1\begin{pmatrix}y_1&0&0\\0&y_2&0\\0&0&y_3\end{pmatrix}S_2^\dagger,\qquad S_1,S_2\in U(3),\qquad 0\le y_1\le y_2\le y_3,
-\right.
-\tag{5.57}
-```
-
-where $`y_1^2,y_2^2,y_3^2`$ are the eigenvalues of $`Y_l^\dagger Y_l`$.
-
-- **Orbit**: For fixed $`Y_{l,\mathrm{diag}}:=\mathop{\rm diag}\nolimits (y_1,y_2,y_3)`$, the orbit of $`Y_{l,\mathrm{diag}}`$ is the image of the map
-
-```math
-\left.
-\begin{aligned}
-\mathcal F_l: U(3)\times U(3)&\to M_3(\mathbb C),\\
-(S_1,S_2)&\mapsto S_1Y_{l,\mathrm{diag}}S_2^\dagger,
-\end{aligned}
-\right.
-\tag{5.58}
-```
-
-where $`M_3(\mathbb C)`$ is the space of complex $`3\times3`$ matrices, of real dimension $`18`$. The question is the real dimension of the orbit.
-
-- **Stabilizer**: The subgroup of pairs $`(S_1,S_2)`$ with $`S_1Y_{l,\mathrm{diag}}S_2^\dagger=Y_{l,\mathrm{diag}}`$.
-
-For $`0<y_1<y_2<y_3`$, the stabilizer condition and its Hermitian conjugate give $`S_1Y_{l,\mathrm{diag}}^2S_1^\dagger=Y_{l,\mathrm{diag}}^2=S_2Y_{l,\mathrm{diag}}^2S_2^\dagger`$. The diagonal entries of $`Y_{l,\mathrm{diag}}^2`$ are distinct, so $`S_1`$ and $`S_2`$ are diagonal, and since $`Y_{l,\mathrm{diag}}`$ is invertible, the stabilizer is
-
-```math
-\left.
-S_1=S_2=\mathop{\rm diag}\nolimits (e^{i\varphi_1},e^{i\varphi_2},e^{i\varphi_3}),\qquad \varphi_k\in\mathbb R .
-\right.
-\tag{5.59}
-```
-
-The orbit is $`U(3)\times U(3)`$ modulo the stabilizer, so its real dimension is $`2\dim U(3)-3=18-3=15`$. The spectrum of $`Y_l^\dagger Y_l`$ fixes the ordered singular values, so by (5.57) every $`Y_l`$ belongs to exactly one orbit, and for $`0<y_1<y_2<y_3`$ the real parameters of $`Y_l`$ split as $`18=15+3`$: $`15`$ along the orbit and the $`3`$ singular values. When singular values coincide or vanish, the stabilizer is larger and the orbit has dimension less than $`15`$.
-
-Under (5.56), $`S_{\ell_L}`$ and $`S_{E_R}`$ move $`Y_l`$ along its orbit. In particular, the generation transformation (5.54) with $`S_{\ell_L}=S_1`$ and $`S_{E_R}=S_2`$ gives
-
-```math
-\left.
-\boxed{Y_l\to S_{\ell_L}^\dagger Y_lS_{E_R}=\begin{pmatrix}y_1&0&0\\0&y_2&0\\0&0&y_3\end{pmatrix}}\,.
-\right.
-\tag{5.60}
-```
-
-The $`15`$ real parameters along the orbit are therefore unphysical generation degrees of freedom, and $`Y_l`$ has $`3`$ physical parameters, $`y_1,y_2,y_3`$.
-
-Excluding the unphysical generation degrees of freedom, what remains is flavor: for $`y_1<y_2<y_3`$ the three generations are physically distinct, and in the basis of (5.60), called the flavor basis, the generation index $`\alpha=1,2,3`$ of $`\ell_L`$ and $`E_R`$ labels the flavors $`e,\mu,\tau`$.
-
-</div>
-
-<div style="margin-left: 2em;">
-
-$`\circ`$ Quarks
-
-The matrices $`Y_d`$ and $`Y_u`$ have the singular value decompositions
-
-```math
-\left.
-\begin{aligned}
-Y_d&=S_3\begin{pmatrix}y_d&0&0\\0&y_s&0\\0&0&y_b\end{pmatrix}S_4^\dagger,&&0\le y_d\le y_s\le y_b,\\
-Y_u&=S_5\begin{pmatrix}y_u&0&0\\0&y_c&0\\0&0&y_t\end{pmatrix}S_6^\dagger,&&0\le y_u\le y_c\le y_t,
-\end{aligned}
-\right.
-\tag{5.61}
-```
-
-with $`S_3,S_4,S_5,S_6\in U(3)`$. Unlike $`Y_l`$, they share $`S_{Q_L}`$ in (5.56), which can remove only one of the left matrices $`S_3`$ and $`S_5`$. The generation transformation (5.54) with $`S_{Q_L}=S_3`$, $`S_{d_R}=S_4`$ and $`S_{u_R}=S_6`$ gives
-
-```math
-\left.
-\boxed{Y_d\to\begin{pmatrix}y_d&0&0\\0&y_s&0\\0&0&y_b\end{pmatrix},\qquad Y_u\to V_{\mathrm{CKM}}^\dagger\begin{pmatrix}y_u&0&0\\0&y_c&0\\0&0&y_t\end{pmatrix}},\qquad V_{\mathrm{CKM}}:=S_5^\dagger S_3\in U(3).
-\right.
-\tag{5.62}
-```
-
-The generation transformations that keep the form (5.62) keep the diagonal matrices $`Y_dY_d^\dagger`$, $`Y_d^\dagger Y_d`$ and $`Y_u^\dagger Y_u`$, whose entries are distinct for $`0<y_d<y_s<y_b`$ and $`0<y_u<y_c<y_t`$, so $`S_{Q_L},S_{d_R},S_{u_R}`$ are diagonal; keeping $`Y_d`$ also requires $`S_{d_R}=S_{Q_L}`$. These transformations, and their action on $`V_{\mathrm{CKM}}`$ by (5.56), are
-
-```math
-\left.
-\begin{aligned}
-&S_{Q_L}=S_{d_R}=\mathop{\rm diag}\nolimits (e^{i\varphi_1},e^{i\varphi_2},e^{i\varphi_3}),\qquad S_{u_R}=\mathop{\rm diag}\nolimits (e^{i\varphi'_1},e^{i\varphi'_2},e^{i\varphi'_3}),\\
-&(V_{\mathrm{CKM}})_{\alpha\beta}\to e^{i(\varphi_\beta-\varphi'_\alpha)}(V_{\mathrm{CKM}})_{\alpha\beta}.
-\end{aligned}
-\right.
-\tag{5.63}
-```
-
-Of the $`9`$ real parameters of $`V_{\mathrm{CKM}}`$, $`3`$ angles and $`6`$ phases, (5.63) removes $`5`$ phases, since $`V_{\mathrm{CKM}}`$ is unchanged when all six $`\varphi_\alpha,\varphi'_\alpha`$ are equal. $`V_{\mathrm{CKM}}`$ therefore has $`3`$ angles and $`1`$ phase, and $`Y_d,Y_u`$ have $`6+4=10`$ physical parameters out of their $`36`$ real parameters; with the $`3`$ of $`Y_l`$, the Yukawa interactions (5.51) have $`13`$ physical parameters out of $`54`$.
-
-In the basis of (5.62), the generation indices of $`d_R`$ and $`u_R`$ label the flavors $`d,s,b`$ and $`u,c,t`$, and that of $`Q_L`$ labels $`d,s,b`$ in $`Y_d`$; in $`Y_u`$, the flavors $`u,c,t`$ are labeled by the index of $`V_{\mathrm{CKM}}Q_L`$. Unless $`V_{\mathrm{CKM}}`$ is diagonal, the generation index of $`Q_L`$ cannot label the flavors of $`Y_d`$ and $`Y_u`$ at the same time.
-
-</div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 <br><br>

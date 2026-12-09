@@ -1,360 +1,1584 @@
-> English, part 5/5 · [Complete file](QFT.md) · [1](QFT-en-part-01.md) · [2](QFT-en-part-02.md) · [3](QFT-en-part-03.md) · [4](QFT-en-part-04.md) · [5](QFT-en-part-05.md)
+> English, part 5/6 · [Complete file](QFT.md) · [1](QFT-en-part-01.md) · [2](QFT-en-part-02.md) · [3](QFT-en-part-03.md) · [4](QFT-en-part-04.md) · [5](QFT-en-part-05.md) · [6](QFT-en-part-06.md)
 
-<a id="boltzmann-equation"></a>
-### 8.3 Boltzmann Equation
+<a id="qft-ch6"></a>
+## 6. New Physics Beyond the Standard Model
+
+
+
+<a id="seesaw-mechanism"></a>
+### 6.1 Seesaw Mechanism
+
+<a id="type-i-seesaw"></a>
+#### Type-I Seesaw
+
+**Fields and Lagrangian**
+
+Extend the Standard Model by $`n`$ right-handed neutrino fields. 
+
+- **Right-handed neutrinos**: $`N_{IR}`$, $`I=1,\ldots,n`$, are four-component chiral spinors with $`P_RN_{IR}=N_{IR}`$ and are singlets of $`SU(3)_c\times SU(2)_L\times U(1)_Y`$.
+- **Flavor multiplets**: $`N_R:=(N_{1R},\ldots,N_{nR})^T`$ and $`\nu_L:=(\nu_{eL},\nu_{\mu L},\nu_{\tau L})^T`$. The lepton doublets $`\ell_{\alpha L}`$, charged singlets $`E_{\alpha R}`$ and Higgs doublet $`H`$ are those of Section 5.4.
+
+
+
+
+The conjugate Higgs doublet and the additional terms in the Lagrangian are
+
+```math
+\left.
+H^c:=i\sigma^2H^*
+=\begin{pmatrix}H^{0*}\\-H^-\end{pmatrix}
+\sim\Bigl(\mathbf2,-\frac12\Bigr),\qquad H^-:=(H^+)^*,
+\right.
+\tag{6.1}
+```
+
+```math
+\left.
+\begin{aligned}
+\mathcal L_{\mathrm I}
+={}&\mathcal L_{\mathrm{SM}}
++\overline{N_R}\,i\gamma^\mu\partial_\mu N_R\\
+&-\left(\overline{\ell_{\alpha L}}\,(Y_\nu)_{\alpha I}H^cN_{IR}
++\frac12\overline{N_R^c}\,M_RN_R+\mathrm{h.c.}\right).
+\end{aligned}
+\right.
+\tag{6.2}
+```
+
+The coupling and mass matrices satisfy
+
+```math
+\left.
+Y_\nu\in\mathbb C^{3\times n},\qquad M_R\in\mathbb C^{n\times n},\qquad M_R^T=M_R.
+\right.
+\tag{6.3}
+```
+
+Repeated flavor indices are summed. The Yukawa matrix $`Y_\nu`$ is dimensionless and $`M_R`$ has mass dimension one. Under the electroweak transformation of Section 5.4,
+
+```math
+\left.
+\begin{aligned}
+\ell_L'&=e^{-i\theta_Y/2}U(\theta)\ell_L,
+& (H^c)'&=e^{-i\theta_Y/2}U(\theta)H^c,
+& N_R'&=N_R,\\
+\overline{\ell_L'}\,Y_\nu(H^c)'N_R'
+&=\overline{\ell_L}\,Y_\nu H^cN_R.
+\end{aligned}
+\right.
+\tag{6.4}
+```
+
+The Majorana term is gauge invariant. Its flavor matrix can be taken symmetric because $`\overline{N_{IR}^c}N_{JR}=\overline{N_{JR}^c}N_{IR}`$.
+
+**Mass Terms after Symmetry Breaking**
+
+In the unitary gauge,
+
+```math
+\left.
+H=\frac1{\sqrt2}\begin{pmatrix}0\\v_{\mathrm{SM}}+h\end{pmatrix},\qquad
+H^c=\frac1{\sqrt2}\begin{pmatrix}v_{\mathrm{SM}}+h\\0\end{pmatrix}.
+\right.
+\tag{6.5}
+```
+
+The charged-lepton and Dirac neutrino mass matrices are
+
+```math
+\left.
+M_l=\frac{v_{\mathrm{SM}}}{\sqrt2}Y_l,\qquad M_D:=\frac{v_{\mathrm{SM}}}{\sqrt2}Y_\nu.
+\right.
+\tag{6.6}
+```
+
+Here $`v_{\mathrm{SM}}\simeq246\,\mathrm{GeV}`$, as in Section 5.4. With $`l_L:=(l_{eL},l_{\mu L},l_{\tau L})^T`$,
+
+```math
+\left.
+\begin{aligned}
+-\mathcal L_{\mathrm{mass}+h}
+={}&\overline{l_L}M_lE_R+\overline{\nu_L}M_DN_R
++\frac12\overline{N_R^c}M_RN_R\\
+&+\frac h{v_{\mathrm{SM}}}\left(\overline{l_L}M_lE_R+\overline{\nu_L}M_DN_R\right)
++\mathrm{h.c.}
+\end{aligned}
+\right.
+\tag{6.7}
+```
+
+Using the charge-conjugation identity
+
+```math
+\left.
+\overline{\nu_L}M_DN_R=\overline{N_R^c}M_D^T\nu_L^c,
+\right.
+\tag{6.8}
+```
+
+define
+
+```math
+\left.
+\Psi_L:=\begin{pmatrix}\nu_L\\N_R^c\end{pmatrix},\qquad
+\Psi_L^c=\begin{pmatrix}\nu_L^c\\N_R\end{pmatrix}.
+\right.
+\tag{6.9}
+```
+
+In this basis the symmetric mass matrix is
+
+```math
+\left.
+\mathcal M:=\begin{pmatrix}0_{3\times3}&M_D\\M_D^T&M_R\end{pmatrix}=\mathcal M^T.
+\right.
+\tag{6.10}
+```
+
+The mass terms become
+
+```math
+\left.
+-\mathcal L_{\mathrm{mass}}
+=\overline{l_L}M_lE_R+\frac12\overline{\Psi_L}\,\mathcal M\Psi_L^c+\mathrm{h.c.}
+\right.
+\tag{6.11}
+```
+
+**Flavor Basis and Takagi Factorization**
+
+For constant unitary matrices $`R_\ell,R_E\in U(3)`$ and $`R_N\in U(n)`$, write the old fields in terms of new fields as
+
+```math
+\left.
+\ell_L=R_\ell\ell_L',\qquad E_R=R_EE_R',\qquad N_R=R_NN_R'.
+\right.
+\tag{6.12}
+```
+
+The mass matrices then transform as
+
+```math
+\left.
+M_l'=R_\ell^\dagger M_lR_E,\qquad
+M_D'=R_\ell^\dagger M_DR_N,\qquad
+M_R'=R_N^TM_RR_N.
+\right.
+\tag{6.13}
+```
+
+These transformations preserve the kinetic and gauge terms. We use the charged-lepton mass basis of Section 5.4,
+
+```math
+\left.
+M_l=D_l:=\mathop{\rm diag}\nolimits (m_e,m_\mu,m_\tau).
+\right.
+\tag{6.14}
+```
+
+Since $`\mathcal M`$ is complex symmetric, there exists $`\mathcal U\in U(3+n)`$ such that
+
+```math
+\left.
+\begin{gathered}
+\mathcal M=\mathcal U D\mathcal U^T,\qquad
+\mathcal U^\dagger\mathcal M\mathcal U^*=D,\\[3pt]
+D:=\mathop{\rm diag}\nolimits (D_\nu,D_N),\\
+D_\nu:=\mathop{\rm diag}\nolimits (m_1,m_2,m_3),\qquad
+D_N:=\mathop{\rm diag}\nolimits (M_1,\ldots,M_n),
+\end{gathered}
+\right.
+\tag{6.15}
+```
+
+where all masses are nonnegative. We label the three light states by $`i=1,2,3`$ and the $`n`$ heavy states by $`I=1,\ldots,n`$; the light labels allow either normal or inverted ordering. The field transformation and the diagonal mass terms are
+
+```math
+\left.
+\Psi_L=\mathcal U\Psi_L^m,\qquad
+\Psi_L^m:=\begin{pmatrix}\nu_L^m\\(N_R^m)^c\end{pmatrix},\qquad
+\Psi_L^c=\mathcal U^*(\Psi_L^m)^c.
+\right.
+\tag{6.16}
+```
+
+In the mass basis the mass terms become
+
+```math
+\left.
+-\mathcal L_{\mathrm{mass}}
+=\overline{l_L}D_lE_R
++\frac12\overline{\nu_L^m}D_\nu(\nu_L^m)^c
++\frac12\overline{(N_R^m)^c}D_NN_R^m+\mathrm{h.c.}
+\right.
+\tag{6.17}
+```
+
+Equivalently, one may first block diagonalize and then Takagi diagonalize each block:
+
+```math
+\left.
+\Psi_L=W\begin{pmatrix}\nu_L^{\mathrm b}\\(N_R^{\mathrm b})^c\end{pmatrix},\qquad
+W^\dagger\mathcal MW^*=\begin{pmatrix}M_\nu&0\\0&M_N\end{pmatrix}.
+\right.
+\tag{6.18}
+```
+
+The Takagi factorizations of the two blocks are
+
+```math
+\left.
+M_\nu=UD_\nu U^T,\qquad M_N=U_ND_NU_N^T.
+\right.
+\tag{6.19}
+```
+
+The full mixing matrix is
+
+```math
+\left.
+\mathcal U=W\begin{pmatrix}U&0\\0&U_N\end{pmatrix},\qquad
+W\in U(3+n),\quad U\in U(3),\quad U_N\in U(n).
+\right.
+\tag{6.20}
+```
+
+The matrices $`M_\nu`$ and $`M_N`$ refer to the block-diagonal basis; $`M_N`$ is generally different from the original block $`M_R`$.
+
+**Rank and Parameter Counting**
+
+The zero active-active block implies
+
+```math
+\left.
+\mathcal M\begin{pmatrix}a\\0\end{pmatrix}=0
+\quad\text{for }a\in\ker M_D^T,\qquad
+\mathop{\rm rank}\nolimits\,\mathcal M\le\min(2n,3+n).
+\right.
+\tag{6.21}
+```
+
+If $`M_R`$ is invertible, block elimination gives the exact rank identity
+
+```math
+\left.
+\begin{aligned}
+&\begin{pmatrix}I_3&-M_DM_R^{-1}\\0&I_n\end{pmatrix}
+\mathcal M
+\begin{pmatrix}I_3&0\\-M_R^{-1}M_D^T&I_n\end{pmatrix}
+=\begin{pmatrix}-M_DM_R^{-1}M_D^T&0\\0&M_R\end{pmatrix},\\
+&\mathop{\rm rank}\nolimits\,\mathcal M
+=n+\mathop{\rm rank}\nolimits (-M_DM_R^{-1}M_D^T).
+\end{aligned}
+\right.
+\tag{6.22}
+```
+
+This congruence is not a unitary mass diagonalization. For generic matrices, the light rank is $`r=\min(n,3)`$ and there are $`3-r`$ massless light states. In particular, $`n=2`$ gives the minimal seesaw with one massless light neutrino at tree level:
+
+```math
+\left.
+m_1=0\quad\text{(normal ordering)},\qquad
+m_3=0\quad\text{(inverted ordering)}.
+\right.
+\tag{6.23}
+```
+
+For the following counts, take $`n\ge1`$, generic rank and nondegenerate nonzero masses. Before quotienting by field redefinitions, the numbers of independent real parameters are
+
+```math
+\left.
+\begin{aligned}
+N(M_D)&=6n,\qquad N(M_R)=n(n+1),\qquad N(\mathcal M)=n^2+7n,\\
+N(D)&=n+r=\min(2n,3+n),\\
+N(\mathcal U)_{\mathrm{constrained}}
+&=n^2+7n-(n+r).
+\end{aligned}
+\right.
+\tag{6.24}
+```
+
+The last line counts independent non-mass parameters of $`\mathcal M`$ at fixed $`D`$, with the zero-block constraint imposed and Takagi stabilizers removed. It is not the dimension of an unconstrained $`U(3+n)`$ matrix.
+
+For nondegenerate charged-lepton masses, the remaining basis freedom is
+
+```math
+\left.
+\begin{aligned}
+\ell_L&=P\ell_L',\qquad E_R=PE_R',\qquad N_R=R_NN_R',\\
+P&:=\mathop{\rm diag}\nolimits (e^{i\phi_e},e^{i\phi_\mu},e^{i\phi_\tau}),
+\qquad R_N\in U(n).
+\end{aligned}
+\right.
+\tag{6.25}
+```
+
+Under these transformations the mass matrices become
+
+```math
+\left.
+M_D'=P^\dagger M_DR_N,\qquad M_R'=R_N^TM_RR_N.
+\right.
+\tag{6.26}
+```
+
+There are $`3+n^2`$ redundant real parameters. Excluding the three charged-lepton masses,
+
+```math
+\left.
+\begin{aligned}
+N_{\nu,\mathrm{phys}}&=(n^2+7n)-(3+n^2)=7n-3,\\
+N_{\mathrm{masses}}&=n+r,\qquad
+N_{\mathrm{mixing}}=6n-r-3.
+\end{aligned}
+\right.
+\tag{6.27}
+```
+
+Thus $`n=2`$ has four nonzero masses and seven mixing parameters, while $`n=3`$ has six masses and twelve mixing parameters.
+
+**Charged Currents and the PMNS Matrix**
+
+Write the upper blocks of $`\mathcal U`$ as
+
+```math
+\left.
+K:=W_{11}U,\qquad R:=W_{12}U_N.
+\right.
+\tag{6.28}
+```
+
+The weak-interaction neutrino field is then
+
+```math
+\left.
+\nu_{\alpha L}=K_{\alpha i}\nu_{iL}^m+R_{\alpha I}(N_{IR}^m)^c.
+\right.
+\tag{6.29}
+```
+
+In the charged-lepton mass basis, the leptonic charged current of Section 5.4 becomes
+
+```math
+\left.
+\mathcal L_{\mathrm{CC}}^\ell
+=\frac{g_2}{\sqrt2}W_\mu^-
+\overline{l_{\alpha L}}\gamma^\mu
+\left[K_{\alpha i}\nu_{iL}^m+R_{\alpha I}(N_{IR}^m)^c\right]
++\mathrm{h.c.}
+\right.
+\tag{6.30}
+```
+
+Following the coefficient definition, set $`U_{\mathrm{PMNS}}:=K`$. Unitarity of $`\mathcal U`$ and its zero-block relation give
+
+```math
+\left.
+U_{\mathrm{PMNS}}U_{\mathrm{PMNS}}^\dagger
+=I_3-RR^\dagger.
+\right.
+\tag{6.31}
+```
+
+The vanishing active-active block of the mass matrix gives
+
+```math
+\left.
+KD_\nu K^T+RD_NR^T=0_{3\times3}.
+\right.
+\tag{6.32}
+```
+
+The light charged-current matrix $`U_{\mathrm{PMNS}}`$ is generally nonunitary; the Takagi matrix $`U`$ is unitary.
+
+**Exact Parametrization of Light-Heavy Mixing**
+
+Choose the singlet flavor basis so that the heavy block after block diagonalization is $`M_N=D_N`$, hence $`U_N=I_n`$. In the coordinate patch where $`W_{11}`$ is invertible, use the block-unitary freedom to write
+
+```math
+\left.
+\begin{aligned}
+X&\in\mathbb C^{3\times n},\qquad
+A_X:=(I_3+XX^\dagger)^{-1/2},\qquad
+B_X:=(I_n+X^\dagger X)^{-1/2},\\
+A_XX&=XB_X.
+\end{aligned}
+\right.
+\tag{6.33}
+```
+
+The resulting unitary matrix is
+
+```math
+\left.
+W(X):=\begin{pmatrix}A_X&A_XX\\-X^\dagger A_X&B_X\end{pmatrix},
+\qquad W^\dagger W=WW^\dagger=I_{3+n}.
+\right.
+\tag{6.34}
+```
+
+The square roots are the positive Hermitian roots. The upper-left block of $`\mathcal M=W\,\mathop{\rm diag}\nolimits (M_\nu,D_N)W^T`$ is
+
+```math
+\left.
+0=A_X(M_\nu+XD_NX^T)A_X^T
+\quad\Longleftrightarrow\quad
+M_\nu=-XD_NX^T=UD_\nu U^T.
+\right.
+\tag{6.35}
+```
+
+The other blocks give
+
+```math
+\left.
+\begin{aligned}
+M_D&=A_XXD_N(B_X^T)^{-1},\\
+M_R&=B_X\left[D_N-(X^\dagger X)D_N(X^\dagger X)^T\right]B_X^T.
+\end{aligned}
+\right.
+\tag{6.36}
+```
+
+For positive heavy masses, elimination of $`X`$ from the light block also yields
+
+```math
+\left.
+\begin{aligned}
+M_\nu
+&=-A_X^{-1}M_DB_X^TD_N^{-1}B_XM_D^T(A_X^T)^{-1}\\
+&=-A_X^{-1}M_D
+\left(M_R+X^\dagger M_D+M_D^TX^*\right)^{-1}
+M_D^T(A_X^T)^{-1}.
+\end{aligned}
+\right.
+\tag{6.37}
+```
+
+Here $`D_N`$ is the physical heavy spectrum. Neither $`M_R=D_N`$ nor $`X=M_DM_R^{-1}`$ is an exact identity in this basis.
+
+**Construction from Masses and Mixing Parameters**
+
+Take generic light rank $`r=\min(n,3)`$ and positive $`M_I`$. Let $`P_\nu`$ project onto the nonzero entries of $`D_\nu`$, and choose a complex $`3\times n`$ matrix $`O`$ with
+
+```math
+\left.
+P_\nu:=\mathop{\rm diag}\nolimits (p_1,p_2,p_3),\qquad
+p_i:=\begin{cases}1,&m_i>0,\\0,&m_i=0,\end{cases}.
+\right.
+\tag{6.38}
+```
+
+The matrix $`O`$ satisfies
+
+```math
+\left.
+P_\nu O=O,\qquad OO^T=P_\nu.
+\right.
+\tag{6.39}
+```
+
+Then
+
+```math
+\left.
+X=iU\sqrt{D_\nu}\,OD_N^{-1/2},\qquad
+-XD_NX^T=U\sqrt{D_\nu}\,OO^T\sqrt{D_\nu}\,U^T=UD_\nu U^T.
+\right.
+\tag{6.40}
+```
+
+The orthogonality condition uses a transpose, not a Hermitian conjugate. For $`n>3`$ it does not require $`O^TO=I_n`$. The exact reconstruction is
+
+```math
+\left.
+(D_\nu,D_N,U,O)\ \longrightarrow\ X\ \longrightarrow\ W(X)
+\ \longrightarrow\
+\mathcal M=W\begin{pmatrix}UD_\nu U^T&0\\0&D_N\end{pmatrix}W^T.
+\right.
+\tag{6.41}
+```
+
+After removing the three charged-lepton phases and the $`U(3-r)`$ freedom in the massless subspace, the parameter counts are
+
+```math
+\left.
+\begin{aligned}
+N(U)&=9-(3-r)^2-3,\qquad
+N(O)=2rn-r(r+1),\\
+N(U)+N(O)&=6n-r-3,\qquad
+(n+r)+N(U)+N(O)=7n-3.
+\end{aligned}
+\right.
+\tag{6.42}
+```
+
+For $`n=2`$ and normal ordering,
+
+```math
+\left.
+D_\nu=\mathop{\rm diag}\nolimits (0,m_2,m_3),\qquad
+D_N=\mathop{\rm diag}\nolimits (M_1,M_2).
+\right.
+\tag{6.43}
+```
+
+A compatible choice for $`O`$ is
+
+```math
+\left.
+O(z)=\begin{pmatrix}0&0\\\cos z&-\sin z\\\sin z&\cos z\end{pmatrix},\qquad
+z\in\mathbb C,\qquad O^TO=I_2,\qquad OO^T=\mathop{\rm diag}\nolimits (0,1,1).
+\right.
+\tag{6.44}
+```
+
+For inverted ordering one may use
+
+```math
+\left.
+D_\nu=\mathop{\rm diag}\nolimits (m_1,m_2,0).
+\right.
+\tag{6.45}
+```
+
+A compatible choice for $`O`$ is
+
+```math
+\left.
+O(z)=\begin{pmatrix}\cos z&-\sin z\\\sin z&\cos z\\0&0\end{pmatrix},\qquad
+OO^T=\mathop{\rm diag}\nolimits (1,1,0).
+\right.
+\tag{6.46}
+```
+
+Discrete column signs can be absorbed into the heavy Majorana fields. For three massive light states, a phase convention for the unitary matrix $`U`$ is
+
+```math
+\left.
+U=\begin{pmatrix}
+c_{12}c_{13}&s_{12}c_{13}&s_{13}e^{-i\delta}\\
+-s_{12}c_{23}-c_{12}s_{23}s_{13}e^{i\delta}
+&c_{12}c_{23}-s_{12}s_{23}s_{13}e^{i\delta}&s_{23}c_{13}\\
+s_{12}s_{23}-c_{12}c_{23}s_{13}e^{i\delta}
+&-c_{12}s_{23}-s_{12}c_{23}s_{13}e^{i\delta}&c_{23}c_{13}
+\end{pmatrix}
+\mathop{\rm diag}\nolimits (e^{i\rho},e^{i\sigma},1).
+\right.
+\tag{6.47}
+```
+
+Here $`c_{ij}:=\cos\theta_{ij}`$ and $`s_{ij}:=\sin\theta_{ij}`$.
+
+For $`n=2`$, one Majorana phase is removable by rephasing the massless state. One can take $`\rho=0`$ in either ordering, after a common charged-lepton rephasing when needed. Thus $`U`$ contains three angles, one Dirac phase and one Majorana phase; together with the complex $`z`$ there are seven mixing parameters. The exact charged-current matrix is
+
+```math
+\left.
+\begin{aligned}
+U_{\mathrm{PMNS}}&=A_XU\\
+&=U\left(I_3+\sqrt{D_\nu}\,OD_N^{-1}O^\dagger\sqrt{D_\nu}\right)^{-1/2}.
+\end{aligned}
+\right.
+\tag{6.48}
+```
+
+**Seesaw Limit and Casas–Ibarra Form**
+
+The conventional seesaw regime has invertible $`M_R`$ and
+
+```math
+\left.
+\frac{\sigma_{\max}(M_D)}{\sigma_{\min}(M_R)}\ll1,\qquad
+\epsilon_X:=\sigma_{\max}(X)\ll1,
+\right.
+\tag{6.49}
+```
+
+where $`\sigma_{\max}`$ and $`\sigma_{\min}`$ denote the largest and smallest singular values. Expanding the exact parametrization,
+
+```math
+\left.
+A_X=I_3-\frac12XX^\dagger+\mathcal O(\epsilon_X^4),\qquad
+B_X=I_n-\frac12X^\dagger X+\mathcal O(\epsilon_X^4).
+\right.
+\tag{6.50}
+```
+
+The block rotation then takes the form
+
+```math
+\left.
+W=\begin{pmatrix}I_3-\frac12XX^\dagger&X\\-X^\dagger&I_n-\frac12X^\dagger X\end{pmatrix}
++\mathcal O(\epsilon_X^3).
+\right.
+\tag{6.51}
+```
+
+To leading order in this basis,
+
+```math
+\left.
+M_D\simeq XD_N,\qquad M_R\simeq D_N,\qquad
+X\simeq M_DM_R^{-1}\simeq M_DD_N^{-1}.
+\right.
+\tag{6.52}
+```
+
+The zero-block identity therefore gives
+
+```math
+\left.
+M_\nu=UD_\nu U^T\simeq-M_DM_R^{-1}M_D^T
+\simeq-\frac{v_{\mathrm{SM}}^2}{2}\,Y_\nu D_N^{-1}Y_\nu^T.
+\right.
+\tag{6.53}
+```
+
+The charged-current matrix satisfies
+
+```math
+\left.
+\begin{aligned}
+U_{\mathrm{PMNS}}&=\left(I_3-\frac12XX^\dagger\right)U+\mathcal O(\epsilon_X^4),\\
+U_{\mathrm{PMNS}}U_{\mathrm{PMNS}}^\dagger
+&=I_3-XX^\dagger+\mathcal O(\epsilon_X^4).
+\end{aligned}
+\right.
+\tag{6.54}
+```
+
+Thus $`U_{\mathrm{PMNS}}\simeq U`$ only after neglecting second-order light-heavy mixing. Substituting the exact expression for $`X`$ into $`M_D\simeq XD_N`$ gives the Casas–Ibarra form,
+
+```math
+\left.
+\begin{aligned}
+M_D&\simeq iU\sqrt{D_\nu}\,O\sqrt{D_N},\qquad M_R\simeq D_N,\\
+Y_\nu&\simeq\frac{i\sqrt2}{v_{\mathrm{SM}}}\,U\sqrt{D_\nu}\,O\sqrt{D_N}.
+\end{aligned}
+\right.
+\tag{6.55}
+```
+
+The matrix $`O`$ satisfies
+
+```math
+\left.
+P_\nu O=O,\quad OO^T=P_\nu.
+\right.
+\tag{6.56}
+```
+
+The construction of $`X`$ is exact; these expressions for $`M_D`$ and $`Y_\nu`$ are leading-order approximations. In particular,
+
+```math
+\left.
+\epsilon_X=\sigma_{\max}\!\left(\sqrt{D_\nu}\,OD_N^{-1/2}\right).
+\right.
+\tag{6.57}
+```
+
+Since $`O`$ is complex orthogonal rather than unitary, $`m_i\ll M_I`$ alone does not ensure small light-heavy mixing.
 
 <br><br>
 
-## Appendix A. Summary of Feynman Rules
+<a id="type-ii-seesaw"></a>
+#### Type-II Seesaw
 
-<a id="sm-feynman-rules"></a>
-### A.1 Feynman Diagrams of the Standard Model
+<br><br>
 
-**Scope and Gauge**
+<a id="type-iii-seesaw"></a>
+#### Type-III Seesaw
 
-- **Theory**: the minimal Standard Model of [Section 5.3](QFT-en-part-04.md#electroweak-theory) and [Section 5.4](QFT-en-part-04.md#qcd), with gauge group $`SU(3)_c\times SU(2)_L\times U(1)_Y`$, three generations of quarks and leptons in the mass bases of Section 5.3, and the Higgs doublet $`H`$. There are no right-handed neutrinos, so the neutrinos are massless; the seesaw fields of [Chapter 6](QFT-en-part-04.md#qft-ch6) are not included.
-- **Electroweak gauge**: the unitary gauge $`H=(0,v_{\mathrm{SM}}+h)^T/\sqrt2`$ of Section 5.3, with $`v_{\mathrm{SM}}\simeq246\,\mathrm{GeV}`$. The electroweak bosons are $`W^\pm_\mu`$, $`Z_\mu`$, $`A^{\mathrm{em}}_\mu`$ and $`h`$; there are no Goldstone fields.
-- **Photon and gluons**: the covariant gauge fixing of [Section 4.3](QFT-en-part-03.md#feynman-diagrams), with one parameter $`\xi`$ for $`A^{\mathrm{em}}_\mu`$ and for the gluons $`A^a_\mu`$ of Section 5.4 (separate parameters may be used),
+<br><br>
 
-```math
-\left.
-\mathcal L_{\mathrm{gf}}=-\frac1{2\xi}\bigl(\partial^\mu A^{\mathrm{em}}_\mu\bigr)^2-\frac1{2\xi}\bigl(\partial^\mu A^a_\mu\bigr)^2 .
-\right.
-\tag{A.1}
-```
+<a id="leptogenesis"></a>
+#### Leptogenesis
 
-- **Order**: tree level, with the tree-level masses of [Section 5.2](QFT-en-part-03.md#sm-fermions) and Section 5.3.
-  - Tree graphs contain no closed loops, so the Faddeev--Popov ghosts of [Section 3.2](QFT-en-part-02.md#path-integrals-in-field-theory) and the counterterms of [Chapter 7](QFT-en-part-04.md#qft-ch7) do not enter.
-  - These rules are not a loop-ready set: loop calculations in a renormalizable gauge need additional Goldstone, ghost and counterterm rules, which are not given here.
-  - Widths are not included. The propagators below are the fixed-order tree-level ones; predictions near the $`W^\pm`$, $`Z`$, $`h`$ or $`t`$ resonance require an appropriate treatment of the width, such as a resummation of the self-energy.
+<br><br>
 
-These choices hold only in this subsection.
+<a id="lmu-ltau-gauge-symmetry"></a>
+### 6.2 $`U(1)_{L_\mu-L_\tau}`$ Gauge Symmetry
 
-**Fields and Free Lagrangian**
+The lepton doublets $`\ell_{\alpha L}`$, charged singlets $`E_{\alpha R}`$, Higgs doublet $`H`$, gauge fields $`W_\mu^a,B_\mu`$ with couplings $`g_2,g_1`$, and Yukawa matrix $`Y_l`$ are those of Section 5.4.
 
-- **Fermions**: $`\psi_f`$ as in the neutral currents of Section 5.3: $`\psi_f=q_f`$ for $`f=u,d,s,c,b,t`$ (color triplets), $`\psi_f=l_f`$ for $`f=e,\mu,\tau`$, and $`\psi_{\nu_\alpha}=\nu_{\alpha L}`$. Here $`m_f`$ is the mass of $`\psi_f`$, with $`m_{\nu_\alpha}=0`$; $`Q_f`$ is the charge of [Section 5.3](QFT-en-part-04.md#qed), and $`T_f^3`$ is that of Section 5.3.
-- **Vector fields**: $`A^{\mathrm{em}}_\mu`$, $`Z_\mu`$, $`W^\pm_\mu`$ of Section 5.3 and the gluons $`A^a_\mu`$, $`a=1,\ldots,8`$. For each of them write $`X_{\mu\nu}:=\partial_\mu X_\nu-\partial_\nu X_\mu`$.
-- **Scalar**: the Higgs field $`h`$.
-
-Inverting the definitions of $`W^\pm_\mu`$, $`Z_\mu`$ and $`A^{\mathrm{em}}_\mu`$ in Section 5.3,
-
-```math
-\left.
-W^1_\mu=\frac{W^+_\mu+W^-_\mu}{\sqrt2},\qquad
-W^2_\mu=\frac{i\bigl(W^+_\mu-W^-_\mu\bigr)}{\sqrt2},\qquad
-W^3_\mu=c_WZ_\mu+s_WA^{\mathrm{em}}_\mu,\qquad
-B_\mu=-s_WZ_\mu+c_WA^{\mathrm{em}}_\mu .
-\right.
-\tag{A.2}
-```
-
-Since $`W^1_\mu W^{1\nu}+W^2_\mu W^{2\nu}=W^+_\mu W^{-\nu}+W^-_\mu W^{+\nu}`$ and $`(W^3_\mu,B_\mu)\mapsto(Z_\mu,A^{\mathrm{em}}_\mu)`$ is a rotation, the quadratic parts of the gauge kinetic terms, the mass terms of the Gauge-Boson Masses part of Section 5.3, the Higgs mass of Section 5.2 and $`\mathcal L_{\mathrm{gf}}`$ give
+The terms of the Standard Model Lagrangian density that contain lepton fields are
 
 ```math
 \left.
 \begin{aligned}
-\mathcal L_0={}&\sum_f\bar\psi_f\bigl(i\gamma^\mu\partial_\mu-m_f\bigr)\psi_f
--\frac14A^{\mathrm{em}}_{\mu\nu}A^{\mathrm{em}\,\mu\nu}-\frac1{2\xi}\bigl(\partial^\mu A^{\mathrm{em}}_\mu\bigr)^2
--\frac14A^a_{\mu\nu}A^{a\mu\nu}-\frac1{2\xi}\bigl(\partial^\mu A^a_\mu\bigr)^2\\
-&-\frac12W^+_{\mu\nu}W^{-\mu\nu}+m_W^2W^+_\mu W^{-\mu}
--\frac14Z_{\mu\nu}Z^{\mu\nu}+\frac12m_Z^2Z_\mu Z^\mu
-+\frac12\partial_\mu h\,\partial^\mu h-\frac12m_h^2h^2 .
+\mathcal L_{\mathrm{SM}}^\ell
+&=\sum_{\alpha=e,\mu,\tau}\Bigl(\overline{\ell_{\alpha L}}\,i\gamma^\mu D_\mu\ell_{\alpha L}
++\overline{E_{\alpha R}}\,i\gamma^\mu D_\mu E_{\alpha R}\Bigr)\\
+&\quad-\sum_{\alpha,\beta=e,\mu,\tau}\Bigl(\overline{\ell_{\alpha L}}\,(Y_l)_{\alpha\beta}\,H\,E_{\beta R}+\mathrm{h.c.}\Bigr).
 \end{aligned}
 \right.
-\tag{A.3}
+\tag{6.58}
 ```
 
-**Interaction Lagrangian**
-
-Write $`\mathcal L_{\mathrm{SM}}+\mathcal L_{\mathrm{gf}}=\mathcal L_0+\mathcal L_{\mathrm{int}}`$. From Sections 5.2--5.4, with $`\lambda_H=m_h^2/(2v_{\mathrm{SM}}^2)`$ and the constant $`\lambda_Hv_{\mathrm{SM}}^4/4`$ dropped,
+The two covariant derivatives are
 
 ```math
 \left.
 \begin{aligned}
-\mathcal L_{\mathrm{int}}={}&\mathcal L_{\mathrm{NC}}+\mathcal L_{\mathrm{CC}}
-+g_sA^a_\mu\sum_{f}\bar q_f\gamma^\mu T^aq_f
--\sum_f\frac{m_f}{v_{\mathrm{SM}}}\,h\,\bar\psi_f\psi_f\\
-&+\Bigl(\frac{2h}{v_{\mathrm{SM}}}+\frac{h^2}{v_{\mathrm{SM}}^2}\Bigr)\Bigl(m_W^2W^+_\mu W^{-\mu}+\frac12m_Z^2Z_\mu Z^\mu\Bigr)
--\frac{m_h^2}{2v_{\mathrm{SM}}}h^3-\frac{m_h^2}{8v_{\mathrm{SM}}^2}h^4\\
-&+\mathcal L_{3g}+\mathcal L_{4g}+\mathcal L_{3W}+\mathcal L_{4W},
+D_\mu\ell_{\alpha L}&=\Bigl(\partial_\mu-ig_2W_\mu^a\frac{\sigma^a}2+\frac i2g_1B_\mu\Bigr)\ell_{\alpha L},\\
+D_\mu E_{\alpha R}&=\bigl(\partial_\mu+ig_1B_\mu\bigr)E_{\alpha R}.
 \end{aligned}
 \right.
-\tag{A.4}
+\tag{6.59}
 ```
 
-where $`\mathcal L_{\mathrm{NC}}`$ and $`\mathcal L_{\mathrm{CC}}`$ are the currents of Section 5.3, and the cubic and quartic parts of $`-\frac14F^a_{\mu\nu}F^{a\mu\nu}`$ in Section 5.4 are
+In the flavor basis of Section 5.4,
 
 ```math
 \left.
-\mathcal L_{3g}=-g_sf^{abc}\bigl(\partial_\mu A^a_\nu\bigr)A^{b\mu}A^{c\nu},\qquad
-\mathcal L_{4g}=-\frac{g_s^2}4f^{abc}f^{ade}A^b_\mu A^c_\nu A^{d\mu}A^{e\nu},
+Y_l=\frac{\sqrt2}{v_{\mathrm{SM}}}\,\mathop{\rm diag}\nolimits (m_e,m_\mu,m_\tau).
 \right.
-\tag{A.5}
+\tag{6.60}
 ```
 
-using the antisymmetry of $`f^{abc}A^{b\mu}A^{c\nu}`$ in $`\mu,\nu`$. Since $`W^a_{\mu\nu}`$ of Section 5.3 has the form of $`F^a_{\mu\nu}`$ with $`g_s\to g_2`$ and $`f^{abc}\to\epsilon^{abc}`$, $`\mathcal L_{3W}`$ and $`\mathcal L_{4W}`$ are $`\mathcal L_{3g}`$ and $`\mathcal L_{4g}`$ with these replacements, $`A^a_\mu\to W^a_\mu`$ and $`a=1,2,3`$; $`B_\mu`$ has no self-interactions.
+#### $`U(1)_{L_\mu-L_\tau}`$ Gauge Symmetry Transformations
 
-**From the Lagrangian to the Rules**
+Let $`\theta:\mathbb R^4\to\mathbb R`$ and introduce a real gauge field $`Z'_\mu`$ with coupling $`g_{Z'}>0`$. The lepton fields and $`Z'_\mu`$ transform as
 
-By [Section 4.1](QFT-en-part-03.md#interaction-picture) and [Section 4.2](QFT-en-part-03.md#s-matrix-and-wick-theorem), for interactions without derivatives $`\hat{\mathcal H}_{\mathrm{int}}=-\hat{\mathcal L}_{\mathrm{int}}`$, and the order-$`n`$ term of $`\hat S`$ is
 
 ```math
 \left.
-\frac{i^n}{n!}\int d^4x_1\cdots d^4x_n\,\mathcal T\bigl[\hat{\mathcal L}_{\mathrm{int}}(x_1)\cdots\hat{\mathcal L}_{\mathrm{int}}(x_n)\bigr].
+\begin{aligned}
+\ell_{\alpha L}'(x)&=e^{iQ_\alpha\theta(x)}\ell_{\alpha L}(x),\\
+E_{\alpha R}'(x)&=e^{iQ_\alpha\theta(x)}E_{\alpha R}(x),\\
+(Z'_\mu)'(x)&=Z'_\mu(x)+\frac1{g_{Z'}}\partial_\mu\theta(x).
+\end{aligned}
 \right.
-\tag{A.6}
+\tag{6.61}
 ```
 
-Wick's theorem pairs the fields: a contraction between two factors gives a propagator of $`\mathcal L_0`$, a contraction with an external state gives an external factor, and each factor $`i\int d^4x\,\hat{\mathcal L}_{\mathrm{int}}`$ gives a vertex, its $`x`$-integral imposing four-momentum conservation. The $`1/n!`$ cancels against the permutations of the $`n`$ vertices. 
-
-$`\mathcal L_{3g}`$ and $`\mathcal L_{3W}`$ contain derivatives, and the massive vector fields are constrained (Section 1.8), so $`\hat{\mathcal H}_{\mathrm{int}}\neq-\hat{\mathcal L}_{\mathrm{int}}`$ and the time-ordered products of $`\partial_\mu\hat A_\nu`$ and of massive vector fields contain noncovariant contact terms. At tree level these two effects cancel (not derived here). The rules below are the covariant ones, which also follow from the functional integral of [Chapter 3](QFT-en-part-02.md#qft-ch3) with weight $`e^{iS}`$.
-
-**Vertex Rule**
-
-- **Legs**: leg $`j=1,\ldots,n`$ of a vertex sits on a boson field of $`\mathcal L_{\mathrm{int}}`$ ($`h`$, $`A^{\mathrm{em}}_\mu`$, $`Z_\mu`$, $`W^+_\mu`$, $`W^-_\mu`$ or $`A^a_\mu`$), with four-momentum $`k_j`$ flowing into the vertex and wave function $`\varepsilon_j`$: a vector $`\varepsilon_j^\mu`$, and $`1`$ for $`h`$. A gluon leg also carries an adjoint index $`a_j`$.
-- **Vertex factor**: replace each boson field by the plane waves of its legs,
+The $`U(1)_{L_\mu-L_\tau}`$ charges are
 
 ```math
 \left.
-\phi(x)\to\sum_{j\text{ on }\phi}c_j\,\varepsilon_j\,e^{-ik_j\cdot x},\qquad
-A^a_\mu(x)\to\sum_{j\text{ on }A}c_j\,\delta^{aa_j}\varepsilon_{j\mu}\,e^{-ik_j\cdot x},
+Q_\alpha=\begin{cases}
+0, & \alpha=e,\\
+1, & \alpha=\mu,\\
+-1, & \alpha=\tau.
+\end{cases}
 \right.
-\tag{A.7}
+\tag{6.62}
 ```
 
-so that $`\partial_\mu\to-ik_{j\mu}`$ on leg $`j`$, and keep the term proportional to $`c_1\cdots c_n`$:
+The remaining Standard Model fields are unchanged.
+
+The covariant derivatives in (6.59) become
 
 ```math
 \left.
-\boxed{i\int d^4x\,\mathcal L_{\mathrm{int}}\Big|_{c_1c_2\cdots c_n}=(2\pi)^4\delta^{(4)}\Bigl(\sum_{j=1}^nk_j\Bigr)\,i\mathcal V(\varepsilon_1,\ldots,\varepsilon_n).}
+\begin{aligned}
+D_\mu\ell_{\alpha L}&=\Bigl(\partial_\mu-ig_2W_\mu^a\frac{\sigma^a}2+\frac i2g_1B_\mu-ig_{Z'}Q_\alpha Z'_\mu\Bigr)\ell_{\alpha L},\\
+D_\mu E_{\alpha R}&=\bigl(\partial_\mu+ig_1B_\mu-ig_{Z'}Q_\alpha Z'_\mu\bigr)E_{\alpha R}.
+\end{aligned}
 \right.
-\tag{A.8}
+\tag{6.63}
 ```
 
-The vertex factor is the tensor $`i\mathcal V`$, obtained by removing the $`\varepsilon_j`$; purely bosonic vertices below are written with lower Lorentz indices. The term linear in every $`c_j`$ sums over all ways of attaching the legs to identical fields, which gives the combinatorial factors of identical fields.
 
-- **Fermion bilinears**: a term $`\bar\psi_{f'}\Gamma\psi_f`$, with $`\Gamma`$ a matrix in spinor and color space multiplying boson fields, gives the matrix $`i\Gamma`$, with its boson legs as above; the fermion line enters the vertex as $`\psi_f`$ and leaves it as $`\psi_{f'}`$.
+#### Lagrangian
 
-**Charged and Colored Lines**
 
-- **Charge of $`W^\pm`$**: for $`\theta^3=\theta_Y=\theta`$ constant and $`\theta^1=\theta^2=0`$, the transformation of Section 5.3 is $`e^{i\theta Q}`$. The infinitesimal transformation of the gauge field in Section 5.4, with $`f^{abc}\to\epsilon^{abc}`$, gives $`\delta W^1_\mu=\theta W^2_\mu`$ and $`\delta W^2_\mu=-\theta W^1_\mu`$, so
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<br><br>
+
+<a id="qft-ch7"></a>
+## 7. Renormalization
+
+<a id="forest-formula"></a>
+### 7.1 Forest Formula
+
+<a id="graph-definitions"></a>
+#### Basic Definitions of Graphs
+
+- **Graph**: a Feynman graph $`\mathcal G`$ consists of a finite set $`V(\mathcal G)`$ of vertices, a finite set $`I(\mathcal G)`$ of internal lines, each joining two vertices (possibly the same vertex), and a finite set $`E(\mathcal G)`$ of external lines, each attached to one vertex.
+  - Several internal lines may join the same pair of vertices.
+  - $`\mathcal G`$ is connected if any two vertices are joined by a chain of internal lines. A loop is a closed chain of internal lines.
+  - For connected $`\mathcal G`$, the number of loops is $`L(\mathcal G)=|I(\mathcal G)|-|V(\mathcal G)|+1`$, where $`|\cdot|`$ is the number of elements; for a disconnected graph, $`L`$ is the sum over its connected components.
+- **1PI**: $`\mathcal G`$ is one-particle irreducible (1PI) if it is connected and stays connected when any one internal line is cut.
+  - Equivalently, $`\mathcal G`$ is connected and every internal line lies on a loop.
+- **Subgraph**: a nonempty set $`I(\gamma)\subseteq I(\mathcal G)`$ of internal lines, together with the set $`V(\gamma)`$ of their endpoints, defines a subgraph $`\gamma`$ of $`\mathcal G`$, written $`\gamma\subseteq\mathcal G`$.
+  - The external lines of $`\gamma`$ are the external lines of $`\mathcal G`$ attached to $`V(\gamma)`$ and the internal lines of $`\mathcal G`$ outside $`I(\gamma)`$ with an endpoint in $`V(\gamma)`$; such an internal line with both endpoints in $`V(\gamma)`$ counts as two external lines of $`\gamma`$.
+- **Spanning tree**: for connected $`\mathcal G`$, a maximal set of internal lines containing no loop.
+  - Its lines connect all vertices of $`\mathcal G`$, and there are $`|V(\mathcal G)|-1`$ of them.
+  - Each of the remaining $`L(\mathcal G)`$ internal lines closes exactly one loop with lines of the tree. With independent loop momenta assigned to these lines, momentum conservation at the vertices fixes the momenta of the tree lines.
+- **Reduced graph**: for $`\gamma\subseteq\mathcal G`$, the reduced graph $`\mathcal G/\gamma`$ is obtained by contracting each connected component of $`\gamma`$ to a point: the lines $`I(\gamma)`$ are removed, the vertices of each connected component of $`\gamma`$ are merged into a single vertex, and all other internal and external lines of $`\mathcal G`$ are kept.
+  - $`I(\mathcal G/\gamma)=I(\mathcal G)\setminus I(\gamma)`$ and $`L(\mathcal G/\gamma)=L(\mathcal G)-L(\gamma)`$.
+  - If $`\mathcal G`$ is 1PI, so is $`\mathcal G/\gamma`$.
+- **Renormalization part**: a 1PI subgraph $`\gamma\subseteq\mathcal G`$ whose superficial degree of divergence $`\omega(\gamma)`$, namely $`d\,L(\gamma)`$ plus the degree of the integrand of $`\gamma`$ in its loop momenta, satisfies $`\omega(\gamma)\ge0`$; $`\gamma=\mathcal G`$ is allowed.
+- **Nested, disjoint, overlapping**: two subgraphs $`\gamma_1,\gamma_2\subseteq\mathcal G`$ are nested if $`\gamma_1\subseteq\gamma_2`$ or $`\gamma_2\subseteq\gamma_1`$, disjoint if $`V(\gamma_1)\cap V(\gamma_2)=\emptyset`$, and overlapping otherwise.
+- **Forest**: a set of renormalization parts of $`\mathcal G`$, any two of which are nested or disjoint; the empty set is a forest.
+
+<br><br>
+
+<a id="r-operation-recursion"></a>
+#### $`\mathcal{L}_{CT}`$ and R-Operation Recursion Formula
+
+Original Lagrangian : $`\mathcal L`$
+
+**1-Loop Level**
+
+- **Divergent part**: for a 1PI graph $`\mathcal G`$, $`T\circ\mathcal G`$ is the divergent part of $`\mathcal G`$, a polynomial in the external momenta of $`\mathcal G`$.
+- **Counterterm Feynman rule**: the counterterm vertex associated with $`\mathcal G`$ has the Feynman rule $`C(\mathcal G):=-T\circ\mathcal G`$.
+- **Counterterm Lagrangian**: $`\mathcal L_{CT}^{(\mathcal G)}`$ is the term of the counterterm Lagrangian whose Feynman rule is $`C(\mathcal G)`$.
+
+At one loop, the steps are:
+
+1. From the Feynman rules of $`\mathcal L`$, find the divergent 1PI graphs $`\mathcal G`$ with $`L(\mathcal G)=1`$ and compute their divergent parts $`T\circ\mathcal G`$.
+   - A one-loop 1PI graph has no renormalization part other than itself, so it diverges only if $`\omega(\mathcal G)\ge0`$.
+2. For each such $`\mathcal G`$, read off $`\mathcal L_{CT}^{(\mathcal G)}`$ from its Feynman rule $`C(\mathcal G)=-T\circ\mathcal G`$: its fields are those of the external lines of $`\mathcal G`$, and each power of an external momentum in $`C(\mathcal G)`$ comes from one derivative.
+3. The Lagrangian with the one-loop counterterms is
 
 ```math
 \left.
-\delta W^\pm_\mu=\pm i\theta\,W^\pm_\mu .
+\mathcal L+\sum_{\mathcal G}\mathcal L_{CT}^{(\mathcal G)},
 \right.
-\tag{A.9}
+\tag{7.1}
 ```
 
-Thus $`W^+_\mu`$ has charge $`+e`$ in the sense of Section 5.3, and, like a field $`\psi_f`$ of charge $`Q_fe`$, it annihilates the particle of that charge: a leg on $`W^+_\mu`$ is an incoming $`W^+`$ or an outgoing $`W^-`$, and a leg on $`W^-_\mu`$ is an incoming $`W^-`$ or an outgoing $`W^+`$.
-- **Internal $`W`$ lines**: an internal $`W`$ line joins a $`W^+_\mu`$ leg of one vertex to a $`W^-_\nu`$ leg of another. If $`k`$ flows into the first vertex through its $`W^+_\mu`$ leg, then $`-k`$ flows into the second through its $`W^-_\nu`$ leg.
-- **Fermion lines**: arrows show the flow of fermion number, and the momentum of a fermion propagator points along the arrow. Along each line, write the factors in the order opposite to the arrow, as in [Section 7.2](QFT-en-part-04.md#qed-renormalization). For an external antifermion the arrow points opposite to its motion.
-- **Color**: quark colors are $`c,c'\in\{1,2,3\}`$, as in Section 7.2. In $`(T^a)_{c'c}`$, $`c`$ is the color of the quark line entering the vertex and $`c'`$ that of the line leaving it; all other vertices on quark lines carry $`\delta_{c'c}`$.
+where $`\mathcal G`$ runs over the one-loop 1PI graphs of $`\mathcal L`$; a graph that does not diverge has $`T\circ\mathcal G=0`$ and contributes nothing.
 
-**Propagators**
 
-The contractions of the fields of $`\mathcal L_0`$, Fourier transformed as in [Section 0.1](QFT-en-part-01.md#fourier-transform), are those of Section 4.3, with $`\delta^{ab}`$ for gluons. In $`\mathcal L_0`$, $`W^1_\mu`$ and $`W^2_\mu`$ are real Proca fields of mass $`m_W`$, so
+
+
+
+
+
+
+
+
+
+
+
+<br><br>
+
+<a id="qed-renormalization"></a>
+### 7.2 QED Renormalization
+
+**Gauge-Fixed Lagrangian**
+
+With the covariant gauge fixing of (4.22), the QED Lagrangian (formerly Eq. 5.73) for Dirac fields $`\psi_f`$ of charge $`Q_fe`$ and mass $`m_f`$ is
 
 ```math
 \left.
-\langle0|\mathcal T[\hat W^+_\mu\hat W^-_\nu]|0\rangle=\frac12\Bigl(\langle0|\mathcal T[\hat W^1_\mu\hat W^1_\nu]|0\rangle+\langle0|\mathcal T[\hat W^2_\mu\hat W^2_\nu]|0\rangle\Bigr),\qquad
-\langle0|\mathcal T[\hat W^\pm_\mu\hat W^\pm_\nu]|0\rangle=0 .
+\mathcal L
+=\sum_f\bar\psi_f\bigl(i\gamma^\mu\partial_\mu-m_f\bigr)\psi_f
+-\frac14F_{\mu\nu}F^{\mu\nu}
+-\frac1{2\xi}(\partial_\mu A^\mu)^2
++eA_\mu\sum_fQ_f\,\bar\psi_f\gamma^\mu\psi_f .
 \right.
-\tag{A.10}
+\tag{7.2}
 ```
 
-Since $`\nu_{\alpha L}=P_L\nu_{\alpha L}`$ and $`\overline{\nu_{\alpha L}}=\overline{\nu_{\alpha L}}P_R`$, the neutrino contraction is $`P_L\widetilde S_F(p)P_R`$ at $`m=0`$, and $`P_L\not pP_R=P_L\not p`$. With $`p`$ the momentum of the line,
+The Faddeev--Popov ghosts decouple, as noted after (3.82).
+
+
+**Feynman Rules**
+
+The momentum-space factors contributing to $`i\mathcal M`$ are
 
 ```math
 \left.
 \begin{array}{l|l}
-\text{line}&\text{factor}\\ \hline
-\psi_f,\ f\neq\nu_\alpha,\ p\text{ along the arrow}&\dfrac{i(\not p+m_f)}{p^2-m_f^2+i\varepsilon}\quad(\times\,\delta_{c'c}\text{ for quarks})\\[12pt]
-\nu_{\alpha L},\ p\text{ along the arrow}&\dfrac{iP_L\not p}{p^2+i\varepsilon}\\[12pt]
-A^{\mathrm{em}}_\mu\text{ to }A^{\mathrm{em}}_\nu&\dfrac{-i}{p^2+i\varepsilon}\left[\eta_{\mu\nu}-(1-\xi)\dfrac{p_\mu p_\nu}{p^2+i\varepsilon}\right]\\[12pt]
-A^a_\mu\text{ to }A^b_\nu&\delta^{ab}\,\dfrac{-i}{p^2+i\varepsilon}\left[\eta_{\mu\nu}-(1-\xi)\dfrac{p_\mu p_\nu}{p^2+i\varepsilon}\right]\\[12pt]
-W^+_\mu\text{ to }W^-_\nu&\dfrac{-i}{p^2-m_W^2+i\varepsilon}\left(\eta_{\mu\nu}-\dfrac{p_\mu p_\nu}{m_W^2}\right)\\[12pt]
-Z_\mu\text{ to }Z_\nu&\dfrac{-i}{p^2-m_Z^2+i\varepsilon}\left(\eta_{\mu\nu}-\dfrac{p_\mu p_\nu}{m_Z^2}\right)\\[12pt]
-h&\dfrac{i}{p^2-m_h^2+i\varepsilon}
+\text{element}&\text{factor}\\ \hline
+\text{fermion propagator, momentum }p\text{ along the arrow}&\dfrac{i(\not p+m_f)}{p^2-m_f^2+i\varepsilon}\\[12pt]
+\text{photon propagator}&\dfrac{-i}{p^2+i\varepsilon}\left[\eta_{\mu\nu}-(1-\xi)\dfrac{p_\mu p_\nu}{p^2+i\varepsilon}\right]\\[12pt]
+\text{fermion-photon vertex}&ieQ_f\gamma^\mu\\[4pt]
+\text{incoming / outgoing fermion}&u^s(p)\ /\ \bar u^s(p)\\
+\text{incoming / outgoing antifermion}&\bar v^s(p)\ /\ v^s(p)\\
+\text{incoming / outgoing photon}&\epsilon^r_\mu(p)\ /\ \epsilon^{r*}_\mu(p)
 \end{array}
 \right.
-\tag{A.11}
+\tag{7.3}
 ```
 
-**External Lines**
+For the electron, $`Q_f=-1`$ and the vertex is $`-ie\gamma^\mu`$. Along each fermion line, write the factors in the order opposite to the arrow, so that the spinor indices form a matrix product. Impose four-momentum conservation at every vertex and integrate each loop momentum with $`\int d^4\ell/(2\pi)^4`$, continued to $`\int d^d\ell/(2\pi)^d`$ in $`d=4-\epsilon`$ dimensions. Each closed fermion loop gives a factor $`-1`$ and a Dirac trace; exchanging identical external fermions changes the sign, as in [Section 4.3](QFT-en-part-03.md#feynman-diagrams).
 
-The fields have unit pole residue at tree level, so by Section 4.3 and the charge assignment above,
+**Tree Level: $`e^+e^-\to q\bar q`$**
 
-```math
-\left.
-\begin{array}{l|ll}
-\text{external state}&\text{incoming}&\text{outgoing}\\ \hline
-\text{fermion}&u^s(p)&\bar u^s(p)\\
-\text{antifermion}&\bar v^s(p)&v^s(p)\\
-\gamma,\ g,\ Z&\epsilon^r_\mu(p)&\epsilon^{r*}_\mu(p)\\
-W^+&\epsilon^r_\mu(p)\text{ on a }W^+_\mu\text{ leg}&\epsilon^{r*}_\mu(p)\text{ on a }W^-_\mu\text{ leg}\\
-W^-&\epsilon^r_\mu(p)\text{ on a }W^-_\mu\text{ leg}&\epsilon^{r*}_\mu(p)\text{ on a }W^+_\mu\text{ leg}\\
-h&1&1
-\end{array}
-\right.
-\tag{A.12}
-```
+<p align="center"><img src="figures/ee-to-qqbar.svg" alt="Tree-level s-channel diagram for e+ e- to q qbar" width="440"></p>
 
-External quarks and gluons also carry their color and adjoint indices. $`W^\pm`$ and $`Z`$ have the three polarizations of [Section 1.8](QFT-en-part-02.md#proca-field), and $`\gamma`$ and $`g`$ the two physical ones. Neutrinos use the $`m=0`$ spinors of [Section 1.7](QFT-en-part-02.md#dirac-field); through the $`P_L`$ in their vertices, only $`P_Lu^s`$ and $`P_Lv^s`$ contribute.
+Time runs from left to right. Arrows on the fermion lines show the fermion-number flow; grey arrows show the four-momenta.
 
-**Vertices: Fermions**
-
-The rows follow from $`\mathcal L_{\mathrm{NC}}`$, $`\mathcal L_{\mathrm{CC}}`$, the quark--gluon term and the $`h\bar\psi_f\psi_f`$ term. Since $`P_R\gamma^\mu=\gamma^\mu P_L`$, $`\overline{q_{fL}}\gamma^\mu q_{f'L}=\bar q_f\gamma^\mu P_Lq_{f'}`$, and with $`(W^+_\mu)^*=W^-_\mu`$ the Hermitian conjugate in $`\mathcal L_{\mathrm{CC}}`$ is
-
-```math
-\left.
-\frac{g_2}{\sqrt2}\,W^-_\mu\Bigl(\sum_{\alpha=e,\mu,\tau}\bar l_\alpha\gamma^\mu P_L\nu_{\alpha L}
-+\sum_{f=u,c,t}\ \sum_{f'=d,s,b}V^*_{ff'}\,\bar q_{f'}\gamma^\mu P_Lq_f\Bigr).
-\right.
-\tag{A.13}
-```
-
-With "in" the fermion line entering the vertex along its arrow, "out" the line leaving it, and the boson leg carrying the index $`\mu`$,
-
-```math
-\left.
-\begin{array}{lll|l}
-\text{in}&\text{out}&\text{boson}&i\mathcal V\\ \hline
-\psi_f&\psi_f&A^{\mathrm{em}}_\mu&ieQ_f\gamma^\mu\\[4pt]
-\psi_f&\psi_f&Z_\mu&i\dfrac{g_2}{c_W}\gamma^\mu\bigl(T_f^3P_L-Q_fs_W^2\bigr)\\[10pt]
-q_f,\ \text{color }c&q_f,\ \text{color }c'&A^a_\mu&ig_s\gamma^\mu(T^a)_{c'c}\\[4pt]
-q_{f'},\ f'=d,s,b&q_f,\ f=u,c,t&W^+_\mu&i\dfrac{g_2}{\sqrt2}V_{ff'}\gamma^\mu P_L\\[10pt]
-q_f,\ f=u,c,t&q_{f'},\ f'=d,s,b&W^-_\mu&i\dfrac{g_2}{\sqrt2}V^*_{ff'}\gamma^\mu P_L\\[10pt]
-l_\alpha&\nu_{\alpha L}&W^+_\mu&i\dfrac{g_2}{\sqrt2}\gamma^\mu P_L\\[10pt]
-\nu_{\alpha L}&l_\alpha&W^-_\mu&i\dfrac{g_2}{\sqrt2}\gamma^\mu P_L\\[10pt]
-\psi_f&\psi_f&h&-i\dfrac{m_f}{v_{\mathrm{SM}}}
-\end{array}
-\right.
-\tag{A.14}
-```
-
-The $`Z`$ vertex equals $`i\frac{g_2}{c_W}\gamma^\mu\bigl[(T_f^3-Q_fs_W^2)P_L-Q_fs_W^2P_R\bigr]`$; for $`\nu_{\alpha L}`$ it is $`i\frac{g_2}{2c_W}\gamma^\mu P_L`$. The photon vertex of the electron is $`-ie\gamma^\mu`$, as in Section 7.2. The neutral and $`h`$ vertices are flavor diagonal, and the neutrinos have no $`\gamma`$ or $`h`$ vertex.
-
-**Vertices: Higgs and Gauge Bosons**
-
-The $`h`$ terms of $`\mathcal L_{\mathrm{int}}`$ contain no derivatives. Attaching the legs to identical fields gives a factor $`2`$ for $`ZZ`$ and for $`hh`$, $`2\cdot2`$ for $`hhZZ`$, $`3!`$ for $`h^3`$ and $`4!`$ for $`h^4`$. With $`m_W=g_2v_{\mathrm{SM}}/2`$ and $`m_Z=m_W/c_W`$,
-
-```math
-\left.
-\begin{array}{l|l}
-\text{legs}&i\mathcal V\\ \hline
-h\,W^+_\mu W^-_\nu&i\dfrac{2m_W^2}{v_{\mathrm{SM}}}\eta_{\mu\nu}=ig_2m_W\eta_{\mu\nu}\\[10pt]
-h\,Z_\mu Z_\nu&i\dfrac{2m_Z^2}{v_{\mathrm{SM}}}\eta_{\mu\nu}=i\dfrac{g_2m_Z}{c_W}\eta_{\mu\nu}\\[10pt]
-h\,h\,W^+_\mu W^-_\nu&i\dfrac{2m_W^2}{v_{\mathrm{SM}}^2}\eta_{\mu\nu}=i\dfrac{g_2^2}{2}\eta_{\mu\nu}\\[10pt]
-h\,h\,Z_\mu Z_\nu&i\dfrac{2m_Z^2}{v_{\mathrm{SM}}^2}\eta_{\mu\nu}=i\dfrac{g_2^2}{2c_W^2}\eta_{\mu\nu}\\[10pt]
-h\,h\,h&-i\dfrac{3m_h^2}{v_{\mathrm{SM}}}\\[10pt]
-h\,h\,h\,h&-i\dfrac{3m_h^2}{v_{\mathrm{SM}}^2}
-\end{array}
-\right.
-\tag{A.15}
-```
-
-**Vertices: Gauge-Boson Self-Interactions**
-
-Define
+Label the spins of $`e^-,e^+,q,\bar q`$ by $`s,s',r,r'`$ and the colors of $`q,\bar q`$ by $`c,c'\in\{1,2,3\}`$; the photon vertex is diagonal in color, and $`p_1+p_2=k_1+k_2`$. Reading each fermion line against its arrow with (7.3),
 
 ```math
 \left.
 \begin{aligned}
-\mathcal Y^{(3)}_{\mu\nu\rho}(k_1,k_2,k_3)&:=\eta_{\mu\nu}(k_1-k_2)_\rho+\eta_{\nu\rho}(k_2-k_3)_\mu+\eta_{\rho\mu}(k_3-k_1)_\nu,\\
-\mathcal Y^{(4)}_{\mu\nu,\rho\sigma}&:=2\eta_{\mu\nu}\eta_{\rho\sigma}-\eta_{\mu\rho}\eta_{\nu\sigma}-\eta_{\mu\sigma}\eta_{\nu\rho}.
+i\mathcal M
+={}&\bigl[\bar v^{s'}(p_2)\,(-ie\gamma^\mu)\,u^s(p_1)\bigr]\,
+\frac{-i}{(p_1+p_2)^2+i\varepsilon}
+\left[\eta_{\mu\nu}-(1-\xi)\frac{(p_1+p_2)_\mu(p_1+p_2)_\nu}{(p_1+p_2)^2+i\varepsilon}\right]\\[6pt]
+&\times\bigl[\bar u^r(k_1)\,(ieQ_q\gamma^\nu)\,v^{r'}(k_2)\bigr]\,\delta_{cc'} .
 \end{aligned}
 \right.
-\tag{A.16}
+\tag{7.4}
 ```
 
-**(1) Gluons**
 
-Label the legs $`j=1,2,3,4`$ by $`(a_1,\mu),(a_2,\nu),(a_3,\rho),(a_4,\sigma)`$ with momenta $`k_j`$ into the vertex. In $`\mathcal L_{3g}`$ the rule sums over the assignments $`\pi\in S_3`$ of the legs to the three fields, the first being the differentiated one. By $`f^{a_{\pi(1)}a_{\pi(2)}a_{\pi(3)}}=\mathop{\rm sgn}\nolimits (\pi)f^{a_1a_2a_3}`$,
+**Superficial Degree of Divergence**
+
+For a connected QED graph, let $`V`$ be the number of vertices, $`I_\gamma,I_F`$ the numbers of internal photon and fermion lines, and $`E_\gamma,E_F`$ the numbers of external photon and fermion lines. Each vertex of (7.2) joins two fermion lines and one photon line and carries no derivative. Counting line ends, and counting powers of loop momenta at $`d=4`$ with photon propagators $`\sim\ell^{-2}`$ and fermion propagators $`\sim\ell^{-1}`$,
+
+```math
+\left.
+2V=2I_F+E_F,\qquad V=2I_\gamma+E_\gamma,\qquad L=I_\gamma+I_F-V+1.
+\right.
+\tag{7.5}
+```
+
+The superficial degree of divergence is
+
+```math
+\left.
+\omega=4L-2I_\gamma-I_F=2I_\gamma+3I_F-4V+4 .
+\right.
+\tag{7.6}
+```
+
+Eliminating $`I_\gamma=\tfrac12(V-E_\gamma)`$ and $`I_F=V-\tfrac12E_F`$,
+
+```math
+\left.
+\omega=4-E_\gamma-\frac32E_F .
+\right.
+\tag{7.7}
+```
+
+The dependence on $`V`$ cancels because $`[e]=0`$ in four dimensions.
+
+**Two External Legs**
+
+Every vertex conserves fermion number, so $`E_F`$ is even and two external legs means $`(E_F,E_\gamma)=(2,0)`$ or $`(0,2)`$. Let $`-i\Sigma(p)`$ and $`i\Pi^{\mu\nu}(p)`$ be the sums of amputated 1PI graphs with two external fermion lines and with two external photon lines, where $`p`$ is the external momentum.
+
+**(1) Fermion Propagator**
+
+```math
+\left.
+E_F=2,\qquad E_\gamma=0\qquad\Longrightarrow\qquad\omega=1 .
+\right.
+\tag{7.8}
+```
+
+<p align="center"><img src="figures/fermion-self-energy.svg" alt="One-loop fermion self-energy" width="322"></p>
+
+The one-loop graph of $`-i\Sigma(p)`$ for a fermion $`f`$: the internal fermion carries $`\ell`$ along its arrow and the photon carries $`p-\ell`$.
+
+Let $`-i\Sigma_2(p)`$ be the $`O(e^2)`$ part of $`-i\Sigma(p)`$. Starting at the vertex $`\nu`$ and reading the line against the arrow with (7.3),
 
 ```math
 \left.
 \begin{aligned}
-i\mathcal V(\varepsilon_1,\varepsilon_2,\varepsilon_3)
-&=i\,(-g_s)\,(-i)\,f^{a_1a_2a_3}\sum_{\pi\in S_3}\,\mathop{\rm sgn}\nolimits (\pi)\,\bigl(k_{\pi(1)}\cdot\varepsilon_{\pi(2)}\bigr)\bigl(\varepsilon_{\pi(1)}\cdot\varepsilon_{\pi(3)}\bigr)\\
-&=g_sf^{a_1a_2a_3}\,\mathcal Y^{(3)}_{\mu\nu\rho}(k_1,k_2,k_3)\,\varepsilon_1^\mu\varepsilon_2^\nu\varepsilon_3^\rho .
+-i\Sigma_2(p)
+=\int\frac{d^4\ell}{(2\pi)^4}\,
+&(ieQ_f\gamma^\nu)\,\frac{i(\not\ell+m_f)}{\ell^2-m_f^2+i\varepsilon}\,(ieQ_f\gamma^\mu)\\[6pt]
+&\times\frac{-i}{(p-\ell)^2+i\varepsilon}\left[\eta_{\mu\nu}-(1-\xi)\frac{(p-\ell)_\mu(p-\ell)_\nu}{(p-\ell)^2+i\varepsilon}\right].
 \end{aligned}
 \right.
-\tag{A.17}
+\tag{7.9}
 ```
 
-In $`\mathcal L_{4g}`$ the $`4!`$ assignments fall into six classes of four equal terms, since $`f^{abc}f^{ade}A^b_\mu A^c_\nu A^{d\mu}A^{e\nu}`$ is invariant under $`(b,c)\leftrightarrow(d,e)`$ and under the simultaneous exchanges $`b\leftrightarrow c`$, $`d\leftrightarrow e`$. Writing the summed adjoint index of the result as $`b`$,
+For a quark, (7.9) multiplies the identity in color.
+
+In $`d=4-\epsilon`$ dimensions, replace $`d^4\ell/(2\pi)^4`$ by $`d^d\ell/(2\pi)^d`$, let the coupling carry the factor of $`\mu`$, $`e\to\mu^{\epsilon/2}e`$, and continue the $`\gamma`$ matrices to $`d`$ dimensions with $`\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}I_4`$ and $`\eta^\mu{}_\mu=d`$. Collecting $`(ieQ_f)^2\,i\,(-i)=-e^2Q_f^2`$ and using $`\gamma^\nu\gamma_\nu=d\,I_4`$, $`\gamma^\nu\not a\gamma_\nu=-(d-2)\not a`$ and, for $`\ell=p-k`$, $`\not k(\not\ell+m_f)\not k=2(k\cdot p)\not k+k^2(m_f-\not p-\not k)`$, where $`k^2`$ cancels one factor $`\mathcal P_\gamma`$,
 
 ```math
 \left.
-\boxed{
 \begin{aligned}
-A^{a_1}_\mu A^{a_2}_\nu A^{a_3}_\rho:\quad i\mathcal V&=g_sf^{a_1a_2a_3}\,\mathcal Y^{(3)}_{\mu\nu\rho}(k_1,k_2,k_3),\\
-A^{a_1}_\mu A^{a_2}_\nu A^{a_3}_\rho A^{a_4}_\sigma:\quad i\mathcal V&=-ig_s^2\Bigl[f^{a_1a_2b}f^{a_3a_4b}\bigl(\eta_{\mu\rho}\eta_{\nu\sigma}-\eta_{\mu\sigma}\eta_{\nu\rho}\bigr)
-+f^{a_1a_3b}f^{a_2a_4b}\bigl(\eta_{\mu\nu}\eta_{\rho\sigma}-\eta_{\mu\sigma}\eta_{\nu\rho}\bigr)\\
-&\qquad+f^{a_1a_4b}f^{a_2a_3b}\bigl(\eta_{\mu\nu}\eta_{\rho\sigma}-\eta_{\mu\rho}\eta_{\nu\sigma}\bigr)\Bigr].
-\end{aligned}}
+-i\Sigma_2(p)
+={}&-\mu^{\epsilon}e^2Q_f^2\int\frac{d^d\ell}{(2\pi)^d}\left[
+\frac{\gamma^\nu(\not\ell+m_f)\gamma_\nu}{\mathcal P_1\mathcal P_\gamma}
+-(1-\xi)\,\frac{\not k(\not\ell+m_f)\not k}{\mathcal P_1\mathcal P_\gamma^2}\right]\\
+={}&-\mu^{\epsilon}e^2Q_f^2\int\frac{d^d\ell}{(2\pi)^d}\biggl\{
+\frac{d\,m_f-(d-2)\not\ell}{\mathcal P_1\mathcal P_\gamma}
+-(1-\xi)\biggl[\frac{m_f-\not p-\not k}{\mathcal P_1\mathcal P_\gamma}
++\frac{2(k\cdot p)\not k}{\mathcal P_1\mathcal P_\gamma^2}\biggr]\biggr\}.
+\end{aligned}
 \right.
-\tag{A.18}
+\tag{7.10}
 ```
 
-**(2) Electroweak Gauge Bosons**
-
-$`\mathcal L_{3W}`$ and $`\mathcal L_{4W}`$ give the vertices of (1) with $`g_s\to g_2`$, $`f^{abc}\to\epsilon^{abc}`$, for legs on $`W^a_\mu`$, $`a=1,2,3`$. By the inverted definitions above, a leg on $`W^+_\mu`$, $`W^-_\mu`$, $`Z_\mu`$ or $`A^{\mathrm{em}}_\mu`$ is a leg on $`W^a_\mu`$ with the isospin vector $`n_+^a`$, $`n_-^a`$, $`c_Wn_3^a`$ or $`s_Wn_3^a`$ in place of $`\delta^{aa_j}`$, where
+The denominator factors and photon momentum are
 
 ```math
 \left.
-n_\pm:=\frac1{\sqrt2}(1,\pm i,0),\qquad n_3:=(0,0,1),\qquad (x\times y)^a:=\epsilon^{abc}x^by^c .
+\mathcal P_1:={}\ell^2-m_f^2+i\varepsilon,\qquad
+\mathcal P_\gamma:=k^2+i\varepsilon,\qquad
+k:=p-\ell .
 \right.
-\tag{A.19}
+\tag{7.11}
 ```
 
-These satisfy, with no complex conjugation in $`x^ay^a`$,
+Combine the denominators with a Feynman parameter $`x`$:
 
 ```math
 \left.
-n_+\times n_-=-i\,n_3,\qquad n_\pm\times n_3=\pm i\,n_\pm,\qquad
-n_+^an_-^a=n_3^an_3^a=1,\qquad n_\pm^an_\pm^a=n_\pm^an_3^a=0 .
+\begin{aligned}
+\frac{1}{\mathcal P_1\mathcal P_\gamma}
+&=\int_0^1\frac{dx}{\bigl[x\mathcal P_\gamma+(1-x)\mathcal P_1\bigr]^2},\\
+\frac{1}{\mathcal P_1\mathcal P_\gamma^2}
+&=\int_0^1\frac{2x\,dx}{\bigl[x\mathcal P_\gamma+(1-x)\mathcal P_1\bigr]^3}.
+\end{aligned}
 \right.
-\tag{A.20}
+\tag{7.12}
 ```
 
-Hence $`\epsilon^{abc}n_+^an_-^bn_3^c=n_+^a(n_-\times n_3)^a=-i`$, so the three-boson vertex is $`-ig_2`$ times $`c_W`$ or $`s_W`$, with $`g_2s_W=e`$. Let $`x_j`$ be the isospin vector of leg $`j`$. In the four-boson vertex the three terms carry $`(x_1\times x_2)^b(x_3\times x_4)^b`$, $`(x_1\times x_3)^b(x_2\times x_4)^b`$ and $`(x_1\times x_4)^b(x_2\times x_3)^b`$. For legs $`W^+W^+W^-W^-`$, in this order, the first vanishes and the other two equal $`(n_+\times n_-)^b(n_+\times n_-)^b=-1`$. For legs $`W^+W^-`$ followed by two neutral legs, the first vanishes and the other two equal $`(n_+\times n_3)^b(n_-\times n_3)^b=1`$, times $`c_W^2`$, $`s_W^2`$ or $`c_Ws_W`$. With all momenta into the vertex,
+The combined denominator is
 
 ```math
 \left.
-\begin{array}{l|l}
-\text{legs}&i\mathcal V\\ \hline
-W^+_\mu(k_1)\,W^-_\nu(k_2)\,A^{\mathrm{em}}_\rho(k_3)&-ie\,\mathcal Y^{(3)}_{\mu\nu\rho}(k_1,k_2,k_3)\\[4pt]
-W^+_\mu(k_1)\,W^-_\nu(k_2)\,Z_\rho(k_3)&-ig_2c_W\,\mathcal Y^{(3)}_{\mu\nu\rho}(k_1,k_2,k_3)\\[4pt]
-W^+_\mu\,W^+_\nu\,W^-_\rho\,W^-_\sigma&ig_2^2\,\mathcal Y^{(4)}_{\mu\nu,\rho\sigma}\\[4pt]
-W^+_\mu\,W^-_\nu\,Z_\rho\,Z_\sigma&-ig_2^2c_W^2\,\mathcal Y^{(4)}_{\mu\nu,\rho\sigma}\\[4pt]
-W^+_\mu\,W^-_\nu\,A^{\mathrm{em}}_\rho\,A^{\mathrm{em}}_\sigma&-ie^2\,\mathcal Y^{(4)}_{\mu\nu,\rho\sigma}\\[4pt]
-W^+_\mu\,W^-_\nu\,Z_\rho\,A^{\mathrm{em}}_\sigma&-ieg_2c_W\,\mathcal Y^{(4)}_{\mu\nu,\rho\sigma}
-\end{array}
+x\mathcal P_\gamma+(1-x)\mathcal P_1
+=(\ell-xp)^2-\Delta_{\Sigma,f}+i\varepsilon,\qquad
+\Delta_{\Sigma,f}:=(1-x)\bigl(m_f^2-xp^2\bigr).
 \right.
-\tag{A.21}
+\tag{7.13}
 ```
 
-For example, for an incoming $`W^+`$ of momentum $`p`$ and an outgoing $`W^+`$ of momentum $`p'`$ at a $`W^+W^-A^{\mathrm{em}}`$ vertex, the $`W^+_\mu`$ leg has $`k_1=p`$ and $`\varepsilon_1=\epsilon(p)`$, and the $`W^-_\nu`$ leg has $`k_2=-p'`$ and $`\varepsilon_2=\epsilon^*(p')`$.
-
-These tables exhaust $`\mathcal L_{\mathrm{int}}`$. In particular, at tree level no vertex contains only neutral gauge bosons, and $`h`$ couples neither to $`\gamma`$ nor to gluons.
-
-**Assembling Diagrams**
-
-1. Draw every connected tree graph with the given external lines and the vertices above; each internal $`W`$ line joins a $`W^+`$ leg to a $`W^-`$ leg.
-2. Fix the internal momenta by four-momentum conservation at each vertex.
-3. Multiply the vertex factors, propagators and external factors. Lorentz indices are raised and lowered with $`\eta`$, so that each repeated Lorentz index occurs once up and once down; e.g. an external vector on the leg $`\mu`$ of a vertex gives $`i\mathcal V_{\mu\cdots}\,\epsilon^{r\mu}(p)`$ with $`\epsilon^{r\mu}=\eta^{\mu\nu}\epsilon^r_\nu`$, and a vector propagator $`D_{\alpha\beta}`$ of the table joins the vertex factors $`i\mathcal V_{\cdots\mu}`$ and $`i\mathcal V'_{\nu\cdots}`$ of its two ends through $`\eta^{\mu\alpha}D_{\alpha\beta}\eta^{\beta\nu}`$. Contract the spinor indices along each fermion line against the arrow, the colors along each quark line, and the adjoint indices of internal gluons with $`\delta^{ab}`$.
-4. Exchanging identical external fermions changes the sign, as in Section 4.3. Tree graphs have symmetry factor $`1`$, because the factors from identical fields are already in the vertices.
-5. The sum is $`i\mathcal M_{fi}`$ of Section 4.2. Cross sections and decay rates follow from [Section 4.6](QFT-en-part-03.md#cross-sections-and-decay-rates), with $`C_{\mathrm{id}}`$ for identical final particles.
-
-**Example: $`t\to bW^+`$**
-
-Let the $`t`$ have momentum $`p`$, spin $`s`$, color $`c`$, the $`b`$ momentum $`p'`$, spin $`s'`$, color $`c'`$, and the $`W^+`$ momentum $`k`$, polarization $`r`$, with $`p=p'+k`$. The outgoing $`W^+`$ sits on a $`W^-_\mu`$ leg, and the line enters as $`q_t`$ and leaves as $`q_b`$, so
+Shift $`\ell\to\ell+xp`$, so that $`k\to(1-x)p-\ell`$, drop the terms odd in $`\ell`$, and replace $`\ell^\mu\ell^\nu`$ by $`\eta^{\mu\nu}\ell^2/d`$. The numerators of (7.10) become
 
 ```math
 \left.
-i\mathcal M=\bar u^{s'}(p')\Bigl(i\frac{g_2}{\sqrt2}V^*_{tb}\gamma^\mu P_L\Bigr)u^s(p)\,\epsilon^{r*}_\mu(k)\,\delta_{c'c} .
+\begin{aligned}
+d\,m_f-(d-2)\not\ell\ &\to\ d\,m_f-(d-2)x\not p,\\[4pt]
+m_f-\not p-\not k\ &\to\ m_f-(2-x)\not p,\\[4pt]
+2(k\cdot p)\not k\ &\to\ 2(1-x)^2p^2\not p+2(p\cdot\ell)\not\ell
+\ \to\ 2(1-x)^2p^2\not p+\frac2d\,\ell^2\not p,
+\end{aligned}
 \right.
-\tag{A.22}
+\tag{7.14}
 ```
+
+so that
+
+```math
+\left.
+\begin{aligned}
+-i\Sigma_2(p)
+={}&-\mu^{\epsilon}e^2Q_f^2\int_0^1dx\int\frac{d^d\ell}{(2\pi)^d}\,\biggl\{
+\frac{d\,m_f-(d-2)x\not p-(1-\xi)\bigl[m_f-(2-x)\not p\bigr]}{\bigl(\ell^2-\Delta_{\Sigma,f}+i\varepsilon\bigr)^2}\\[6pt]
+&-(1-\xi)\,\frac{2x\bigl[2(1-x)^2p^2+\frac2d\,\ell^2\bigr]\not p}{\bigl(\ell^2-\Delta_{\Sigma,f}+i\varepsilon\bigr)^3}\biggr\}.
+\end{aligned}
+\right.
+\tag{7.15}
+```
+
+After Wick rotation, for $`\Delta>0`$ and continued to $`\Delta<0`$ through $`\Delta-i\varepsilon`$, with $`n=2,3`$,
+
+```math
+\left.
+\begin{aligned}
+\int\frac{d^d\ell}{(2\pi)^d}\,\frac{1}{(\ell^2-\Delta+i\varepsilon)^n}
+&=\frac{(-1)^n\,i}{(4\pi)^{d/2}}\,\frac{\Gamma\bigl(n-\frac d2\bigr)}{\Gamma(n)}\,(\Delta-i\varepsilon)^{\frac d2-n},\\[6pt]
+\int\frac{d^d\ell}{(2\pi)^d}\,\frac{\ell^2}{(\ell^2-\Delta+i\varepsilon)^n}
+&=\frac{(-1)^{n-1}\,i}{(4\pi)^{d/2}}\,\frac d2\,\frac{\Gamma\bigl(n-1-\frac d2\bigr)}{\Gamma(n)}\,(\Delta-i\varepsilon)^{\frac d2-n+1}.
+\end{aligned}
+\right.
+\tag{7.16}
+```
+
+Applying (7.16) to (7.15),
+
+```math
+\left.
+\begin{aligned}
+\Sigma_2(p)
+={}&\frac{\mu^{\epsilon}e^2Q_f^2}{(4\pi)^{d/2}}\int_0^1dx\,\biggl\{
+\Bigl[d\,m_f-(d-2)x\not p-(1-\xi)\bigl(m_f-2(1-x)\not p\bigr)\Bigr]\\[6pt]
+&\times\Gamma\Bigl(2-\frac d2\Bigr)(\Delta_{\Sigma,f}-i\varepsilon)^{\frac d2-2}\\[6pt]
+&+2(1-\xi)\,x(1-x)^2p^2\not p\;
+\Gamma\Bigl(3-\frac d2\Bigr)(\Delta_{\Sigma,f}-i\varepsilon)^{\frac d2-3}\biggr\}.
+\end{aligned}
+\right.
+\tag{7.17}
+```
+
+With $`d=4-\epsilon`$, $`\Gamma(\epsilon/2)=2/\epsilon-\gamma_E+O(\epsilon)`$ and $`2/\bar\epsilon:=2/\epsilon-\gamma_E+\ln4\pi`$,
+
+```math
+\left.
+\begin{aligned}
+\Sigma_2(p)={}&\frac{e^2Q_f^2}{16\pi^2}\int_0^1dx\,\biggl\{
+\Bigl[4m_f-2x\not p-(1-\xi)\bigl(m_f-2(1-x)\not p\bigr)\Bigr]
+\left[\frac2{\bar\epsilon}-\ln\frac{\Delta_{\Sigma,f}-i\varepsilon}{\mu^2}\right]\\[6pt]
+&-2m_f+2x\not p+\frac{2(1-\xi)\,x(1-x)\,p^2\not p}{m_f^2-xp^2-i\varepsilon}\biggr\}+O(\epsilon)\\[6pt]
+={}&\frac{e^2Q_f^2}{16\pi^2}\,\frac2\epsilon\,\bigl[(3+\xi)m_f-\xi\not p\bigr]+(\text{finite as }\epsilon\to0).
+\end{aligned}
+\right.
+\tag{7.18}
+```
+
+**(2) Photon Propagator**
+
+```math
+\left.
+E_\gamma=2,\qquad E_F=0\qquad\Longrightarrow\qquad\omega=2 .
+\right.
+\tag{7.19}
+```
+
+<p align="center"><img src="figures/photon-self-energy.svg" alt="One-loop photon self-energy" width="298"></p>
+
+The one-loop graph of $`i\Pi^{\mu\nu}(p)`$, with a closed loop of a fermion $`f`$: the loop momenta $`\ell+p`$ and $`\ell`$ run along the arrows.
+
+Let $`i\Pi_2^{\mu\nu}(p)`$ be the $`O(e^2)`$ part of $`i\Pi^{\mu\nu}(p)`$. Starting at the vertex $`\mu`$ and reading the loop against the arrows with (7.3),
+
+```math
+\left.
+\begin{aligned}
+i\Pi_2^{\mu\nu}(p)
+=\sum_fN_{\mathrm c,f}\,(-1)\int\frac{d^4\ell}{(2\pi)^4}\,
+\mathop{\rm tr}\nolimits \biggl[
+&(ieQ_f\gamma^\mu)\,\frac{i(\not\ell+m_f)}{\ell^2-m_f^2+i\varepsilon}\\[6pt]
+&\times(ieQ_f\gamma^\nu)\,\frac{i(\not\ell+\not p+m_f)}{(\ell+p)^2-m_f^2+i\varepsilon}\biggr],
+\end{aligned}
+\right.
+\tag{7.20}
+```
+
+where the factor $`-1`$ and the Dirac trace come from the closed fermion loop, and $`N_{\mathrm c,f}`$ is the number of colors of $`f`$ ($`1`$ for a lepton, $`3`$ for a quark) from the color trace.
+
+In $`d=4-\epsilon`$ dimensions, replace $`d^4\ell/(2\pi)^4`$ by $`d^d\ell/(2\pi)^d`$ and let the coupling carry the factor of $`\mu`$, $`e\to\mu^{\epsilon/2}e`$. Collecting $`(-1)(ieQ_f)^2i^2=-e^2Q_f^2`$ and using $`\mathop{\rm tr}\nolimits (\gamma^\mu\gamma^\nu)=4\eta^{\mu\nu}`$, $`\mathop{\rm tr}\nolimits (\gamma^\mu\gamma^\rho\gamma^\nu\gamma^\sigma)=4(\eta^{\mu\rho}\eta^{\nu\sigma}-\eta^{\mu\nu}\eta^{\rho\sigma}+\eta^{\mu\sigma}\eta^{\rho\nu})`$ and the vanishing of traces of an odd number of $`\gamma`$ matrices,
+
+```math
+\left.
+\begin{aligned}
+i\Pi_2^{\mu\nu}(p)
+={}&-\mu^{\epsilon}e^2\sum_fN_{\mathrm c,f}Q_f^2\int\frac{d^d\ell}{(2\pi)^d}\,
+\frac{\mathop{\rm tr}\nolimits \bigl[\gamma^\mu(\not\ell+m_f)\gamma^\nu(\not\ell+\not p+m_f)\bigr]}{\mathcal P_1\mathcal P_2}\\
+={}&-4\mu^{\epsilon}e^2\sum_fN_{\mathrm c,f}Q_f^2\int\frac{d^d\ell}{(2\pi)^d}\,\frac{1}{\mathcal P_1\mathcal P_2}\\
+&\times\Bigl\{\ell^\mu(\ell+p)^\nu+\ell^\nu(\ell+p)^\mu-\eta^{\mu\nu}\bigl[\ell\cdot(\ell+p)-m_f^2\bigr]\Bigr\}.
+\end{aligned}
+\right.
+\tag{7.21}
+```
+
+The two fermion denominators are
+
+```math
+\left.
+\mathcal P_1:={}\ell^2-m_f^2+i\varepsilon,\qquad
+\mathcal P_2:=(\ell+p)^2-m_f^2+i\varepsilon .
+\right.
+\tag{7.22}
+```
+
+Combine the denominators with a Feynman parameter $`x`$:
+
+```math
+\left.
+\begin{aligned}
+\frac{1}{\mathcal P_1\mathcal P_2}
+&=\int_0^1\frac{dx}{\bigl[x\mathcal P_2+(1-x)\mathcal P_1\bigr]^2}
+=\int_0^1\frac{dx}{\bigl[(\ell+xp)^2-\Delta_f+i\varepsilon\bigr]^2},\\[6pt]
+\Delta_f&:=m_f^2-x(1-x)p^2 .
+\end{aligned}
+\right.
+\tag{7.23}
+```
+
+Shift $`\ell\to\ell-xp`$ and drop the terms odd in $`\ell`$, which integrate to zero; then replace $`\ell^\mu\ell^\nu`$ by $`\eta^{\mu\nu}\ell^2/d`$ under the integral. The numerator of (7.21) becomes
+
+```math
+\left.
+\begin{aligned}
+&\ell^\mu(\ell+p)^\nu+\ell^\nu(\ell+p)^\mu-\eta^{\mu\nu}\bigl[\ell\cdot(\ell+p)-m_f^2\bigr]\\[4pt]
+&\quad\to\ 2\ell^\mu\ell^\nu-\eta^{\mu\nu}\ell^2-2x(1-x)p^\mu p^\nu+\eta^{\mu\nu}\bigl[x(1-x)p^2+m_f^2\bigr]\\[4pt]
+&\quad\to\ 2x(1-x)\bigl(p^2\eta^{\mu\nu}-p^\mu p^\nu\bigr)+\eta^{\mu\nu}\Bigl[\frac{2-d}{d}\,\ell^2+\Delta_f\Bigr],
+\end{aligned}
+\right.
+\tag{7.24}
+```
+
+so that
+
+```math
+\left.
+\begin{aligned}
+i\Pi_2^{\mu\nu}(p)
+={}&-4\mu^{\epsilon}e^2\sum_fN_{\mathrm c,f}Q_f^2\int_0^1dx\int\frac{d^d\ell}{(2\pi)^d}\,
+\frac{1}{\bigl(\ell^2-\Delta_f+i\varepsilon\bigr)^2}\\[6pt]
+&\times\Bigl\{2x(1-x)\bigl(p^2\eta^{\mu\nu}-p^\mu p^\nu\bigr)+\eta^{\mu\nu}\Bigl[\frac{2-d}{d}\,\ell^2+\Delta_f\Bigr]\Bigr\}.
+\end{aligned}
+\right.
+\tag{7.25}
+```
+
+After Wick rotation, for $`\Delta>0`$ and continued to $`\Delta<0`$ through $`\Delta-i\varepsilon`$,
+
+```math
+\left.
+\begin{aligned}
+\int\frac{d^d\ell}{(2\pi)^d}\,\frac{1}{(\ell^2-\Delta+i\varepsilon)^2}
+&=\frac{i}{(4\pi)^{d/2}}\,\Gamma\Bigl(2-\frac d2\Bigr)(\Delta-i\varepsilon)^{\frac d2-2},\\
+\int\frac{d^d\ell}{(2\pi)^d}\,\frac{\ell^2}{(\ell^2-\Delta+i\varepsilon)^2}
+&=-\frac{i}{(4\pi)^{d/2}}\,\frac d2\,\Gamma\Bigl(1-\frac d2\Bigr)(\Delta-i\varepsilon)^{\frac d2-1}.
+\end{aligned}
+\right.
+\tag{7.26}
+```
+
+Their combination in the term proportional to $`\eta^{\mu\nu}`$ is
+
+```math
+\left.
+\int\frac{d^d\ell}{(2\pi)^d}\,\frac{\frac{2-d}{d}\,\ell^2+\Delta}{(\ell^2-\Delta+i\varepsilon)^2}
+=\frac{i\,(\Delta-i\varepsilon)^{\frac d2-1}}{(4\pi)^{d/2}}\Bigl[\Bigl(\frac d2-1\Bigr)\Gamma\Bigl(1-\frac d2\Bigr)+\Gamma\Bigl(2-\frac d2\Bigr)\Bigr]=0,
+\right.
+\tag{7.27}
+```
+
+where the cancellation uses $`\Gamma(2-\tfrac d2)=(1-\tfrac d2)\Gamma(1-\tfrac d2)`$. Only the transverse term of (7.25) survives:
+
+```math
+\left.
+\begin{aligned}
+i\Pi_2^{\mu\nu}(p)
+={}&-4\mu^{\epsilon}e^2\sum_fN_{\mathrm c,f}Q_f^2\int_0^1dx\,2x(1-x)\bigl(p^2\eta^{\mu\nu}-p^\mu p^\nu\bigr)\\[6pt]
+&\times\frac{i}{(4\pi)^{d/2}}\,\Gamma\Bigl(2-\frac d2\Bigr)(\Delta_f-i\varepsilon)^{\frac d2-2} .
+\end{aligned}
+\right.
+\tag{7.28}
+```
+
+With $`d=4-\epsilon`$, $`\Gamma(\epsilon/2)=2/\epsilon-\gamma_E+O(\epsilon)`$ and $`2/\bar\epsilon`$ as in (7.18),
+
+```math
+\left.
+\begin{aligned}
+\Pi_2^{\mu\nu}(p)&=\bigl(p^2\eta^{\mu\nu}-p^\mu p^\nu\bigr)\,\Pi_2(p^2),\\[6pt]
+\Pi_2(p^2)&=-\frac{e^2}{2\pi^2}\sum_fN_{\mathrm c,f}Q_f^2\int_0^1dx\,x(1-x)\left[\frac2{\bar\epsilon}-\ln\frac{\Delta_f-i\varepsilon}{\mu^2}\right]+O(\epsilon).
+\end{aligned}
+\right.
+\tag{7.29}
+```
+
+**Three External Legs**
+
+Three external legs means $`(E_F,E_\gamma)=(2,1)`$ or $`(0,3)`$. Let $`ieQ_f\Gamma^\mu(p',p)`$ be the sum of amputated 1PI graphs with an incoming fermion of momentum $`p`$, an outgoing fermion of momentum $`p':=p+q`$, and an incoming photon of momentum $`q`$ and index $`\mu`$. Write $`\Gamma^\mu=\gamma^\mu+\Lambda^\mu`$.
+
+**(1) Vertex**
+
+```math
+\left.
+E_F=2,\qquad E_\gamma=1\qquad\Longrightarrow\qquad\omega=0 .
+\right.
+\tag{7.30}
+```
+
+<p align="center"><img src="figures/vertex.svg" alt="One-loop QED vertex" width="370"></p>
+
+The one-loop graph of $`ieQ_f\Lambda^\mu(p',p)`$ for a fermion $`f`$: the internal fermions carry $`\ell`$ and $`\ell+q`$ along their arrows and the internal photon carries $`p-\ell`$.
+
+Let $`\Lambda_2^\mu(p',p)`$ be the $`O(e^2)`$ part of $`\Lambda^\mu(p',p)`$. Starting at the vertex $`\nu`$ and reading the line against the arrow with (7.3),
+
+```math
+\left.
+\begin{aligned}
+ieQ_f\Lambda_2^\mu(p',p)
+=\int\frac{d^4\ell}{(2\pi)^4}\,
+&(ieQ_f\gamma^\nu)\,\frac{i(\not\ell+\not q+m_f)}{(\ell+q)^2-m_f^2+i\varepsilon}\,(ieQ_f\gamma^\mu)\\[6pt]
+&\times\frac{i(\not\ell+m_f)}{\ell^2-m_f^2+i\varepsilon}\,(ieQ_f\gamma^\rho)\\[6pt]
+&\times\frac{-i}{(p-\ell)^2+i\varepsilon}\left[\eta_{\nu\rho}-(1-\xi)\frac{(p-\ell)_\nu(p-\ell)_\rho}{(p-\ell)^2+i\varepsilon}\right].
+\end{aligned}
+\right.
+\tag{7.31}
+```
+
+For a quark, (7.31) multiplies the identity in color.
+
+In $`d=4-\epsilon`$ dimensions, continue as for (7.10), with the stripped coupling $`ieQ_f`$ also carrying $`\mu^{\epsilon/2}`$. Collecting $`(ieQ_f)^3\,i\cdot i\cdot(-i)=(ieQ_f)(-ie^2Q_f^2)`$,
+
+```math
+\left.
+\begin{aligned}
+\Lambda_2^\mu(p',p)
+={}&-i\mu^{\epsilon}e^2Q_f^2\int\frac{d^d\ell}{(2\pi)^d}\biggl[
+\frac{\gamma^\nu(\not\ell'+m_f)\gamma^\mu(\not\ell+m_f)\gamma_\nu}{\mathcal P_1\mathcal P_1'\mathcal P_\gamma}\\
+&-(1-\xi)\,\frac{\not k(\not\ell'+m_f)\gamma^\mu(\not\ell+m_f)\not k}{\mathcal P_1\mathcal P_1'\mathcal P_\gamma^2}\biggr].
+\end{aligned}
+\right.
+\tag{7.32}
+```
+
+The momenta and denominator factors are
+
+```math
+\left.
+\begin{aligned}
+\ell':={}&\ell+q,\qquad k:=p-\ell,\\
+\mathcal P_1:={}&\ell^2-m_f^2+i\varepsilon,\qquad
+\mathcal P_1':=\ell'^2-m_f^2+i\varepsilon,\qquad
+\mathcal P_\gamma:=k^2+i\varepsilon .
+\end{aligned}
+\right.
+\tag{7.33}
+```
+
+Combine the denominators with Feynman parameters $`x,y,z`$:
+
+```math
+\left.
+\begin{aligned}
+\frac{1}{\mathcal P_1\mathcal P_1'\mathcal P_\gamma}
+&=2\int dF\,\frac{1}{\bigl[x\mathcal P_1+y\mathcal P_1'+z\mathcal P_\gamma\bigr]^3},\\
+\frac{1}{\mathcal P_1\mathcal P_1'\mathcal P_\gamma^2}
+&=6\int dF\,\frac{z}{\bigl[x\mathcal P_1+y\mathcal P_1'+z\mathcal P_\gamma\bigr]^4}.
+\end{aligned}
+\right.
+\tag{7.34}
+```
+
+The simplex measure is
+
+```math
+\left.
+\int dF:=\int_0^1dx\int_0^1dy\int_0^1dz\;\delta(x+y+z-1).
+\right.
+\tag{7.35}
+```
+
+Completing the square gives
+
+```math
+\left.
+\begin{aligned}
+x\mathcal P_1+y\mathcal P_1'+z\mathcal P_\gamma
+&=(\ell+yq-zp)^2-\Delta_{V,f}+i\varepsilon,\\
+\Delta_{V,f}&:=(1-z)m_f^2-xz\,p^2-yz\,p'^2-xy\,q^2 .
+\end{aligned}
+\right.
+\tag{7.36}
+```
+
+Shift $`\ell\to\ell+A`$, so that $`\ell'\to\ell+A'`$ and $`k\to K-\ell`$, with $`A:=(1-x)p-yp'`$, $`A':=(1-y)p'-xp`$ and $`K:=xp+yp'`$. Drop the terms odd in $`\ell`$ and replace $`\ell^\alpha\ell^\beta`$ by $`\eta^{\alpha\beta}\ell^2/d`$; with $`\not\ell\not\ell=\ell^2`$, the numerators of (7.32) become
+
+```math
+\left.
+\begin{aligned}
+\gamma^\nu(\not\ell'+m_f)\gamma^\mu(\not\ell+m_f)\gamma_\nu\ &\to\ \frac{(d-2)^2}{d}\,\ell^2\gamma^\mu+N^\mu,\\
+\not k(\not\ell'+m_f)\gamma^\mu(\not\ell+m_f)\not k\ &\to\ (\ell^2)^2\gamma^\mu+\ell^2N_2^\mu+N_0^\mu.
+\end{aligned}
+\right.
+\tag{7.37}
+```
+
+The numerator coefficients are
+
+```math
+\left.
+\begin{aligned}
+N^\mu&:=\gamma^\nu(\not A'+m_f)\gamma^\mu(\not A+m_f)\gamma_\nu,\\
+N_0^\mu&:=\not K(\not A'+m_f)\gamma^\mu(\not A+m_f)\not K,\\
+N_2^\mu&:=-\gamma^\mu(\not A+m_f)\not K-\not K(\not A'+m_f)\gamma^\mu\\
+&\quad\ +\frac1d\Bigl[N^\mu-(d-2)\not K\gamma^\mu\not K\\
+&\qquad\quad-\gamma^\nu(\not A'+m_f)\gamma^\mu\gamma_\nu\not K-\not K\gamma^\nu\gamma^\mu(\not A+m_f)\gamma_\nu\Bigr],
+\end{aligned}
+\right.
+\tag{7.38}
+```
+
+so that
+
+```math
+\left.
+\begin{aligned}
+\Lambda_2^\mu(p',p)
+={}&-i\mu^{\epsilon}e^2Q_f^2\int dF\int\frac{d^d\ell}{(2\pi)^d}\,\biggl\{
+\frac{2\bigl[\frac{(d-2)^2}{d}\,\ell^2\gamma^\mu+N^\mu\bigr]}{\bigl(\ell^2-\Delta_{V,f}+i\varepsilon\bigr)^3}\\[6pt]
+&-6(1-\xi)\,z\,\frac{(\ell^2)^2\gamma^\mu+\ell^2N_2^\mu+N_0^\mu}{\bigl(\ell^2-\Delta_{V,f}+i\varepsilon\bigr)^4}\biggr\}.
+\end{aligned}
+\right.
+\tag{7.39}
+```
+
+After Wick rotation, for $`\Delta>0`$ and continued to $`\Delta<0`$ through $`\Delta-i\varepsilon`$, the integrals (7.16) generalize to
+
+```math
+\left.
+\int\frac{d^d\ell}{(2\pi)^d}\,\frac{(\ell^2)^a}{(\ell^2-\Delta+i\varepsilon)^n}
+=\frac{(-1)^{n+a}\,i}{(4\pi)^{d/2}}\,
+\frac{\Gamma\bigl(a+\frac d2\bigr)\,\Gamma\bigl(n-a-\frac d2\bigr)}{\Gamma\bigl(\frac d2\bigr)\,\Gamma(n)}\,
+(\Delta-i\varepsilon)^{\frac d2+a-n}.
+\right.
+\tag{7.40}
+```
+
+Applying (7.40) to (7.39),
+
+```math
+\left.
+\begin{aligned}
+\Lambda_2^\mu(p',p)
+={}&\frac{\mu^{\epsilon}e^2Q_f^2}{(4\pi)^{d/2}}\int dF\,\biggl\{
+\Bigl[\frac{(d-2)^2}{2}-(1-\xi)\,z\,\frac{d(d+2)}{4}\Bigr]
+\Gamma\Bigl(2-\frac d2\Bigr)(\Delta_{V,f}-i\varepsilon)^{\frac d2-2}\,\gamma^\mu\\[6pt]
+&-\Gamma\Bigl(3-\frac d2\Bigr)(\Delta_{V,f}-i\varepsilon)^{\frac d2-3}
+\Bigl[N^\mu-(1-\xi)\,z\,\frac d2\,N_2^\mu\Bigr]\\[6pt]
+&-(1-\xi)\,z\,\Gamma\Bigl(4-\frac d2\Bigr)(\Delta_{V,f}-i\varepsilon)^{\frac d2-4}\,N_0^\mu\biggr\}.
+\end{aligned}
+\right.
+\tag{7.41}
+```
+
+With $`d=4-\epsilon`$, $`\Gamma(\epsilon/2)=2/\epsilon-\gamma_E+O(\epsilon)`$, $`2/\bar\epsilon`$ as in (7.18), and $`N^\mu`$, $`N_2^\mu`$ in the finite terms taken at $`d=4`$,
+
+```math
+\left.
+\begin{aligned}
+\Lambda_2^\mu(p',p)={}&\frac{e^2Q_f^2}{16\pi^2}\int dF\,\biggl\{
+\bigl[2-6(1-\xi)z\bigr]\gamma^\mu\left[\frac2{\bar\epsilon}-\ln\frac{\Delta_{V,f}-i\varepsilon}{\mu^2}\right]
+-\bigl[4-5(1-\xi)z\bigr]\gamma^\mu\\
+&-\frac{N^\mu-2(1-\xi)z\,N_2^\mu}{\Delta_{V,f}-i\varepsilon}
+-\frac{(1-\xi)z\,N_0^\mu}{(\Delta_{V,f}-i\varepsilon)^2}\biggr\}+O(\epsilon)\\
+={}&\frac{e^2Q_f^2}{16\pi^2}\,\frac2\epsilon\,\xi\gamma^\mu+(\text{finite as }\epsilon\to0).
+\end{aligned}
+\right.
+\tag{7.42}
+```
+
+The numerator coefficients in the finite terms reduce to
+
+```math
+\left.
+\begin{aligned}
+N^\mu\big|_{d=4}={}&-2\not A\gamma^\mu\not A'+4m_f(A+A')^\mu-2m_f^2\gamma^\mu,\\
+N_2^\mu\big|_{d=4}={}&\frac14N^\mu\big|_{d=4}-\gamma^\mu\not A\not K-\not K\not A'\gamma^\mu-\frac12\not K\gamma^\mu\not K-(A+A')^\mu\not K-m_fK^\mu .
+\end{aligned}
+\right.
+\tag{7.43}
+```
+
+For $`m_f>0`$ the parameter integrals converge at nonexceptional Euclidean momenta. At real Minkowski momenta the Feynman prescription defines the boundary value, which can be singular at a pinch even with both fermion legs off shell. For $`p^2=p'^2=m_f^2`$ the endpoint $`z\to1`$ can give a logarithmic soft divergence. With (7.18), the results satisfy $`q_\mu\Lambda_2^\mu(p+q,p)=\Sigma_2(p)-\Sigma_2(p+q)`$, as required by the Ward identity.
+
+**(2) Three Photons**
+
+```math
+\left.
+E_\gamma=3,\qquad E_F=0\qquad\Longrightarrow\qquad\omega=1 .
+\right.
+\tag{7.44}
+```
+
+The graphs with the two orientations of the fermion loop cancel (Furry's theorem), so the sum of 1PI graphs with three external photons vanishes.
+
+<br><br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a id="qft-ch8"></a>
+## 8. Cosmology
+
+<a id="geometry-of-the-universe"></a>
+### 8.1 Geometry of the Universe
+
+<a id="cosmology-experimental-facts"></a>
+#### Experimental Facts
+
+1. Hubble's law: the universe is expanding.
+2. The cosmic microwave background (CMB) is isotropic.
+3. The large-scale distribution of galaxies is homogeneous.
+
+<br><br>
+
+<a id="flrw-metric"></a>
+#### FLRW Metric
+
+```math
+\left.
+ds^2=dt^2-a(t)^2\left[\frac{dr^2}{1-kr^2}+r^2\bigl(d\theta^2+\sin^2\theta\,d\phi^2\bigr)\right]
+\right.
+\tag{8.1}
+```
+
+<br><br>
+
+<a id="evolution-of-the-universe"></a>
+### 8.2 Evolution of the Universe
+
+<a id="cosmology-dynamics"></a>
+#### Dynamics
+
+```math
+\left.
+\left(\frac{\dot a}{a}\right)^2=\frac{8\pi G}{3}\rho-\frac{k}{a^2}
+\right.
+\tag{8.2}
+```
+
+<br><br>
+
+<a id="dark-matter"></a>
+#### Dark Matter
+
+**Experimental Results**
+
+<br><br>
+
+<a id="dark-energy"></a>
+#### Dark Energy
+
+<br><br>
+
+<a id="cosmic-evolution"></a>
+#### Cosmic Evolution
+
+1. Radiation-dominated era (the early universe)
+2. Matter-dominated era
+3. Dark-energy-dominated era
+
+<br><br>
+
