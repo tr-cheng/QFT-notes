@@ -4918,23 +4918,19 @@ In cases (1) and (2), $`\hat U_S(t,0)`$ commutes with $`\hat H_S(t)`$, so $`\hat
 <a id="canonical-commutation-relations"></a>
 ### 2.2 Canonical Quantization
 
-Consider a field $`\phi:\mathbb R^4\to\mathbb R^n`$ without Dirac constraints, with components $`\phi_a`$.
-
-The Lagrangian density is a smooth function
+Consider a real field $`\phi:\mathbb R^4\to\mathbb R^n`$ with components $`\phi_\alpha`$ ($`\alpha=1,\ldots,n`$) and a regular Lagrangian density (no Dirac constraints), i.e. a smooth function
 
 ```math
 \left.
 \begin{aligned}
 \mathcal L:\mathbb R^n\times(\mathbb R^n)^4&\to\mathbb R,\\
-(x,y^\mu)&\mapsto\mathcal L(x,y^\mu),
+(x,y_\mu)&\mapsto\mathcal L(x,y_\mu),
 \end{aligned}
 \right.
 \tag{2.26}
 ```
 
-where $`y^\mu\in\mathbb R^n`$, $`\mu=0,\ldots,3`$.
-
-Write $`\mathcal L|_\phi`$ and $`\frac{\partial\mathcal L}{\partial y^\mu_a}\big|_\phi`$ for $`\mathcal L`$ and its partial derivatives evaluated at $`\bigl(\phi(x),\partial_\mu\phi(x)\bigr)`$; they are functions of $`x`$.
+where the arguments $`x\in\mathbb R^n`$ and $`y_\mu\in\mathbb R^n`$ ($`\mu=0,\ldots,3`$) have components $`x_\alpha`$ and $`y_{\alpha\mu}`$, with $`\det\bigl(\partial^2\mathcal L/\partial y_{\alpha0}\partial y_{\beta0}\bigr)\neq0`$. Write $`\mathcal L|_\phi`$ and $`\frac{\partial\mathcal L}{\partial y_{\alpha\mu}}\big|_\phi`$ for $`\mathcal L`$ and its partial derivatives evaluated at $`\bigl(\phi(x),\partial_\mu\phi(x)\bigr)`$; they are functions of the spacetime point $`x=(t,\mathbf x)`$.
 
 The Lagrangian is
 
@@ -4945,141 +4941,360 @@ L(t):=\int d^3x\,\mathcal L|_\phi(t,\mathbf x).
 \tag{2.27}
 ```
 
-At each fixed time, the field values form an infinite set of generalized coordinates:
+In the first viewpoint of [Section 1.4](#classical-dynamics), at each fixed time $`t`$ the field values form an infinite set of generalized coordinates:
 
 ```math
 \left.
-i\longleftrightarrow(a,\mathbf x),
+a\longleftrightarrow(\alpha,\mathbf x),
 \qquad
-q_i(t)\longleftrightarrow\phi_a(t,\mathbf x).
+q_a(t)\longleftrightarrow\phi_\alpha(t,\mathbf x).
 \right.
 \tag{2.28}
 ```
 
-**Conjugate momentum**
+**Conjugate Momentum**
 
-The momentum density conjugate to $`\phi_a(t,\mathbf x)`$ is
+As in (1.88), the momentum density conjugate to $`\phi_\alpha(t,\mathbf x)`$ is
 
 ```math
 \left.
-\pi_a(t,\mathbf x)
-:=
-\frac{\partial\mathcal L}{\partial y^0_a}\Big|_\phi(t,\mathbf x).
+\pi_\alpha(t,\mathbf x):=\frac{\delta L(t)}{\delta\dot\phi_\alpha(t,\mathbf x)}=\frac{\partial\mathcal L}{\partial y_{\alpha0}}\Big|_\phi(t,\mathbf x).
 \right.
 \tag{2.29}
 ```
 
-**Poisson brackets and commutation relations**
+**Poisson Brackets and Commutation Relations**
 
-The classical fields obey the equal-time canonical Poisson brackets
+Extending the Poisson bracket (1.27) to functionals $`F,G`$ of the fields at equal time $`t`$,
 
 ```math
 \left.
-\begin{aligned}
-\{\phi_a(t,\mathbf x),\pi_b(t,\mathbf y)\}_{\mathrm{PB}}
-&=\delta_{ab}\delta^{(3)}(\mathbf x-\mathbf y),\\
-\{\phi_a(t,\mathbf x),\phi_b(t,\mathbf y)\}_{\mathrm{PB}}
-&=\{\pi_a(t,\mathbf x),\pi_b(t,\mathbf y)\}_{\mathrm{PB}}=0.
-\end{aligned}
+\{F,G\}_{\mathrm{PB}}:=\sum_{\alpha=1}^{n}\int d^3z\left(
+\frac{\delta F}{\delta\phi_\alpha(t,\mathbf z)}\frac{\delta G}{\delta\pi_\alpha(t,\mathbf z)}
+-\frac{\delta F}{\delta\pi_\alpha(t,\mathbf z)}\frac{\delta G}{\delta\phi_\alpha(t,\mathbf z)}
+\right).
 \right.
 \tag{2.30}
 ```
 
-Canonical quantization promotes the fields and their conjugate momenta to operators and replaces these fundamental Poisson brackets according to
-
-```math
-\left.
-\{\ ,\ \}_{\mathrm{PB}}
-\longrightarrow
-\frac{1}{i}[\ ,\ ].
-\right.
-\tag{2.31}
-```
-
-Thus,
+Using $`\delta\phi_\alpha(t,\mathbf x)/\delta\phi_\beta(t,\mathbf z)=\delta_{\alpha\beta}\delta^{(3)}(\mathbf x-\mathbf z)`$ and similarly for $`\pi_\alpha`$, the classical fields obey the equal-time canonical Poisson brackets
 
 ```math
 \left.
 \begin{aligned}
-[\hat\phi_a(t,\mathbf x),\hat\pi_b(t,\mathbf y)]
-&=i\,\delta_{ab}\delta^{(3)}(\mathbf x-\mathbf y),\\
-[\hat\phi_a(t,\mathbf x),\hat\phi_b(t,\mathbf y)]
-&=[\hat\pi_a(t,\mathbf x),\hat\pi_b(t,\mathbf y)]=0.
+\{\phi_\alpha(t,\mathbf x),\pi_\beta(t,\mathbf y)\}_{\mathrm{PB}}
+&=\delta_{\alpha\beta}\delta^{(3)}(\mathbf x-\mathbf y),\\
+\{\phi_\alpha(t,\mathbf x),\phi_\beta(t,\mathbf y)\}_{\mathrm{PB}}
+&=\{\pi_\alpha(t,\mathbf x),\pi_\beta(t,\mathbf y)\}_{\mathrm{PB}}=0.
 \end{aligned}
+\right.
+\tag{2.31}
+```
+
+Canonical quantization promotes $`\phi_\alpha,\pi_\alpha`$ to Hermitian operators and replaces the fundamental Poisson brackets according to
+
+```math
+\left.
+\{\ ,\ \}_{\mathrm{PB}}\longrightarrow\frac{1}{i}[\ ,\ ].
 \right.
 \tag{2.32}
 ```
 
-Here $`\delta_{ab}\delta^{(3)}(\mathbf x-\mathbf y)`$ generalizes the Kronecker delta $`\delta_{ij}`$ to the field labels $`(a,\mathbf x)`$.
+In the Schrödinger picture, the time-independent field operators satisfy
+
+```math
+\left.
+\begin{aligned}
+[\hat\phi_{S,\alpha}(\mathbf x),\hat\pi_{S,\beta}(\mathbf y)]
+&=i\,\delta_{\alpha\beta}\delta^{(3)}(\mathbf x-\mathbf y),\\
+[\hat\phi_{S,\alpha}(\mathbf x),\hat\phi_{S,\beta}(\mathbf y)]
+&=[\hat\pi_{S,\alpha}(\mathbf x),\hat\pi_{S,\beta}(\mathbf y)]=0.
+\end{aligned}
+\right.
+\tag{2.33}
+```
+
+By the unitary transformation (2.23) and unitarity (2.21) of $`\hat U_S(t,0)`$, the Heisenberg-picture operators $`\hat\phi_{H,\alpha}(t,\mathbf x)`$ and $`\hat\pi_{H,\beta}(t,\mathbf y)`$ obey the same equal-time commutation relations:
+
+```math
+\left.
+\begin{aligned}
+[\hat\phi_{H,\alpha}(t,\mathbf x),\hat\pi_{H,\beta}(t,\mathbf y)]
+&=i\,\delta_{\alpha\beta}\delta^{(3)}(\mathbf x-\mathbf y),\\
+[\hat\phi_{H,\alpha}(t,\mathbf x),\hat\phi_{H,\beta}(t,\mathbf y)]
+&=[\hat\pi_{H,\alpha}(t,\mathbf x),\hat\pi_{H,\beta}(t,\mathbf y)]=0,
+\end{aligned}
+\right.
+\tag{2.34}
+```
+
+where $`\delta_{\alpha\beta}\delta^{(3)}(\mathbf x-\mathbf y)`$ generalizes the Kronecker delta $`\delta_{ab}`$ to the continuous labels $`(\alpha,\mathbf x)`$.
 
 <br><br>
 
 <a id="free-real-scalar-field-quantization"></a>
 #### Quantization of the Free Real Scalar Field
 
-For a free field of mass $`m`$, use the Lorentz-invariant measure $`d\Pi_{\mathbf p}`$ and positive-energy four-momentum $`p`$:
+Consider a free real scalar field ($`n=1`$) of mass $`m`$, with Lagrangian and Hamiltonian (1.129)–(1.133) for $`V(\phi)=\tfrac12m^2\phi^2`$. We work in the Heisenberg picture and omit the subscript $`H`$ below; since the field is real, $`\hat\phi^\dagger=\hat\phi`$ and $`\hat\pi^\dagger=\hat\pi`$. (In perturbation theory, the free Heisenberg field coincides with the interaction-picture field $`\hat\phi_I`$ of [Section 4.1](#interaction-picture).)
+
+**Heisenberg Equations of Motion**
+
+The Hamiltonian is
 
 ```math
 \left.
-E_{\mathbf p}=\sqrt{\mathbf p^2+m^2},\qquad p^0=E_{\mathbf p},\qquad d\Pi_{\mathbf p}:=\frac{d^3p}{(2\pi)^3\,2E_{\mathbf p}}.
-\right.
-\tag{2.33}
-```
-
-The free field has the mode expansion
-
-```math
-\left.
-\hat\phi_I(x)=\int d\Pi_{\mathbf p}\left(\hat a_{\mathbf p}e^{-ip\cdot x}+\hat a_{\mathbf p}^\dagger e^{+ip\cdot x}\right).
-\right.
-\tag{2.34}
-```
-
-The vacuum is normalized to one. The creation operators define covariantly normalized one-particle states:
-
-```math
-\left.
-[\hat a_{\mathbf p},\hat a_{\mathbf q}^\dagger]=2E_{\mathbf p}(2\pi)^3\delta^{(3)}(\mathbf p-\mathbf q),\qquad
-[\hat a_{\mathbf p},\hat a_{\mathbf q}]=[\hat a_{\mathbf p}^\dagger,\hat a_{\mathbf q}^\dagger]=0.
+\hat H=\int d^3y\left(\frac12\hat\pi(t,\mathbf y)^2+\frac12|\boldsymbol\nabla\hat\phi(t,\mathbf y)|^2+\frac12m^2\hat\phi(t,\mathbf y)^2\right).
 \right.
 \tag{2.35}
 ```
 
-The vacuum and one-particle states satisfy
+Since $`\hat\phi`$ and $`\hat\pi`$ have no explicit time dependence, the Heisenberg equation (2.25) and the equal-time commutators (2.34) give
 
 ```math
 \left.
-\hat a_{\mathbf p}|0\rangle=0,\qquad |\mathbf p\rangle:=\hat a_{\mathbf p}^\dagger|0\rangle.
+\begin{aligned}
+\dot{\hat\phi}(t,\mathbf x)
+&=i[\hat H,\hat\phi(t,\mathbf x)]
+=\frac{i}{2}\int d^3y\,\bigl(-2i\,\hat\pi(t,\mathbf y)\,\delta^{(3)}(\mathbf y-\mathbf x)\bigr)
+=\hat\pi(t,\mathbf x),\\[4pt]
+\dot{\hat\pi}(t,\mathbf x)
+&=i[\hat H,\hat\pi(t,\mathbf x)]
+=\frac{i}{2}\int d^3y\,\Bigl(2i\,\boldsymbol\nabla_{\mathbf y}\hat\phi(t,\mathbf y)\cdot\boldsymbol\nabla_{\mathbf y}\delta^{(3)}(\mathbf y-\mathbf x)
++2i\,m^2\hat\phi(t,\mathbf y)\,\delta^{(3)}(\mathbf y-\mathbf x)\Bigr)\\
+&=\bigl(\nabla^2-m^2\bigr)\hat\phi(t,\mathbf x),
+\end{aligned}
 \right.
 \tag{2.36}
 ```
 
-Their inner product is
+where the spatial derivative term is integrated by parts with vanishing boundary terms. Combining the two lines recovers the operator Klein–Gordon equation
 
 ```math
 \left.
-\langle\mathbf p|\mathbf q\rangle=2E_{\mathbf p}(2\pi)^3\delta^{(3)}(\mathbf p-\mathbf q).
+(\Box+m^2)\hat\phi(x)=0.
 \right.
 \tag{2.37}
 ```
 
-Normal ordering, denoted by colons, places creation operators to the left of annihilation operators. With the vacuum energy subtracted,
+**Mode Expansion and Commutation Relations**
+
+For a positive-energy on-shell four-momentum $`p`$ as in (1.144), define the Lorentz-invariant phase-space measure $`d\Pi_{\mathbf p}`$:
 
 ```math
 \left.
-:\hat H_0:=\int d\Pi_{\mathbf p}\,E_{\mathbf p}\,\hat a_{\mathbf p}^\dagger\hat a_{\mathbf p},\qquad
-:\hat{\mathbf P}:=\int d\Pi_{\mathbf p}\,\mathbf p\,\hat a_{\mathbf p}^\dagger\hat a_{\mathbf p}.
+E_{\mathbf p}:=\sqrt{\mathbf p^2+m^2},\qquad p^0=E_{\mathbf p},\qquad d\Pi_{\mathbf p}:=\frac{d^3p}{(2\pi)^3\,2E_{\mathbf p}}.
 \right.
 \tag{2.38}
 ```
 
-The number operator is
+Its Lorentz invariance follows from
 
 ```math
 \left.
-\hat N=\int d\Pi_{\mathbf p}\,\hat a_{\mathbf p}^\dagger\hat a_{\mathbf p}.
+\int d\Pi_{\mathbf p}=\int\frac{d^4p}{(2\pi)^4}\,(2\pi)\,\delta(p^2-m^2)\,\theta(p^0),
 \right.
 \tag{2.39}
+```
+
+since $`d^4p`$, $`p^2-m^2`$, and the sign of $`p^0`$ on the mass shell $`p^2=m^2`$ are invariant under $`SO(1,3)^+`$.
+
+Promoting the amplitudes of the classical expansion (1.145) to operators, $`a(\mathbf p)\to\sqrt{2E_{\mathbf p}}\,\hat a_{\mathbf p}`$, gives
+
+```math
+\left.
+\begin{aligned}
+\hat\phi(x)&=\int\frac{d^3p}{(2\pi)^3}\frac{1}{\sqrt{2E_{\mathbf p}}}\left(\hat a_{\mathbf p}e^{-ip\cdot x}+\hat a_{\mathbf p}^\dagger e^{+ip\cdot x}\right),\\
+\hat\pi(x)&=\dot{\hat\phi}(x)=-i\int\frac{d^3p}{(2\pi)^3}\sqrt{\frac{E_{\mathbf p}}{2}}\left(\hat a_{\mathbf p}e^{-ip\cdot x}-\hat a_{\mathbf p}^\dagger e^{+ip\cdot x}\right).
+\end{aligned}
+\right.
+\tag{2.40}
+```
+
+Forming the combination $`E_{\mathbf p}\hat\phi(x)+i\hat\pi(x)`$, multiplying by $`e^{+ip\cdot x}`$, and integrating over $`\mathbf x`$ eliminates the $`e^{+iq\cdot x}`$ term (since $`E_{-\mathbf p}=E_{\mathbf p}`$), yielding the inversion formulas
+
+```math
+\left.
+\begin{aligned}
+\hat a_{\mathbf p}
+&=\frac{1}{\sqrt{2E_{\mathbf p}}}\int d^3x\,e^{+ip\cdot x}\bigl(E_{\mathbf p}\hat\phi(x)+i\hat\pi(x)\bigr)
+=\frac{i}{\sqrt{2E_{\mathbf p}}}\int d^3x\,e^{+ip\cdot x}\overleftrightarrow{\partial_0}\hat\phi(x),\\
+\hat a_{\mathbf p}^\dagger
+&=\frac{1}{\sqrt{2E_{\mathbf p}}}\int d^3x\,e^{-ip\cdot x}\bigl(E_{\mathbf p}\hat\phi(x)-i\hat\pi(x)\bigr),
+\end{aligned}
+\right.
+\tag{2.41}
+```
+
+where $`f\overleftrightarrow{\partial_0}g:=f(\partial_0g)-(\partial_0f)g`$.
+
+Substituting (2.41) into $`[\hat a_{\mathbf p},\hat a_{\mathbf q}^\dagger]`$ at equal time $`x^0=y^0=t`$ and using (2.34),
+
+```math
+\left.
+\begin{aligned}
+[\hat a_{\mathbf p},\hat a_{\mathbf q}^\dagger]
+&=\frac{1}{2\sqrt{E_{\mathbf p}E_{\mathbf q}}}\int d^3x\,d^3y\,e^{i(p\cdot x-q\cdot y)}
+\bigl[E_{\mathbf p}\hat\phi(t,\mathbf x)+i\hat\pi(t,\mathbf x),\ E_{\mathbf q}\hat\phi(t,\mathbf y)-i\hat\pi(t,\mathbf y)\bigr]\\
+&=\frac{E_{\mathbf p}+E_{\mathbf q}}{2\sqrt{E_{\mathbf p}E_{\mathbf q}}}\int d^3x\,d^3y\,e^{i(p\cdot x-q\cdot y)}\,\delta^{(3)}(\mathbf x-\mathbf y)\\
+&=\frac{E_{\mathbf p}+E_{\mathbf q}}{2\sqrt{E_{\mathbf p}E_{\mathbf q}}}\,e^{i(E_{\mathbf p}-E_{\mathbf q})t}(2\pi)^3\delta^{(3)}(\mathbf p-\mathbf q)
+=(2\pi)^3\delta^{(3)}(\mathbf p-\mathbf q).
+\end{aligned}
+\right.
+\tag{2.42}
+```
+
+Similarly,
+
+```math
+\left.
+\begin{aligned}
+[\hat a_{\mathbf p},\hat a_{\mathbf q}]
+&=\frac{E_{\mathbf q}-E_{\mathbf p}}{2\sqrt{E_{\mathbf p}E_{\mathbf q}}}\int d^3x\,d^3y\,e^{i(p\cdot x+q\cdot y)}\,\delta^{(3)}(\mathbf x-\mathbf y)\\
+&=\frac{E_{\mathbf q}-E_{\mathbf p}}{2\sqrt{E_{\mathbf p}E_{\mathbf q}}}\,e^{i(E_{\mathbf p}+E_{\mathbf q})t}(2\pi)^3\delta^{(3)}(\mathbf p+\mathbf q)=0,
+\end{aligned}
+\right.
+\tag{2.43}
+```
+
+and $`[\hat a_{\mathbf p}^\dagger,\hat a_{\mathbf q}^\dagger]=0`$ by Hermitian conjugation. Thus the equal-time field commutators (2.34) are equivalent to the mode commutation relations
+
+```math
+\left.
+[\hat a_{\mathbf p},\hat a_{\mathbf q}^\dagger]=(2\pi)^3\delta^{(3)}(\mathbf p-\mathbf q),
+\qquad
+[\hat a_{\mathbf p},\hat a_{\mathbf q}]=[\hat a_{\mathbf p}^\dagger,\hat a_{\mathbf q}^\dagger]=0.
+\right.
+\tag{2.44}
+```
+
+(Conversely, substituting (2.44) into (2.40) recovers (2.34): the integrands in $`[\hat\phi,\hat\phi]`$ and $`[\hat\pi,\hat\pi]`$ are odd under $`\mathbf p\to-\mathbf p`$, while $`[\hat\phi(t,\mathbf x),\hat\pi(t,\mathbf y)]=i\int\frac{d^3p}{(2\pi)^3}e^{i\mathbf p\cdot(\mathbf x-\mathbf y)}=i\delta^{(3)}(\mathbf x-\mathbf y)`$.)
+
+**Hamiltonian, Momentum, and Number Operator**
+
+Substituting (2.40) into the Hamiltonian (2.35) and integrating over $`\mathbf x`$ gives $`\delta^{(3)}(\mathbf p\pm\mathbf q)`$. For the $`\hat a_{\mathbf p}\hat a_{-\mathbf p}`$ and $`\hat a_{\mathbf p}^\dagger\hat a_{-\mathbf p}^\dagger`$ terms, the coefficients are proportional to $`-E_{\mathbf p}^2+\mathbf p^2+m^2=0`$, so they cancel identically. For the $`\hat a_{\mathbf p}^\dagger\hat a_{\mathbf p}`$ and $`\hat a_{\mathbf p}\hat a_{\mathbf p}^\dagger`$ terms, the time phases cancel and $`\tfrac12(E_{\mathbf p}^2+\mathbf p^2+m^2)=E_{\mathbf p}^2`$, giving
+
+```math
+\left.
+\begin{aligned}
+\hat H
+&=\int\frac{d^3p}{(2\pi)^3}\,\frac{E_{\mathbf p}}{2}\bigl(\hat a_{\mathbf p}^\dagger\hat a_{\mathbf p}+\hat a_{\mathbf p}\hat a_{\mathbf p}^\dagger\bigr)\\
+&=\int\frac{d^3p}{(2\pi)^3}\,E_{\mathbf p}\,\hat a_{\mathbf p}^\dagger\hat a_{\mathbf p}
++(2\pi)^3\delta^{(3)}(\mathbf 0)\int\frac{d^3p}{(2\pi)^3}\,\frac12E_{\mathbf p}.
+\end{aligned}
+\right.
+\tag{2.45}
+```
+
+The second term is the divergent vacuum (zero-point) energy.
+
+From (1.138)–(1.139), the spatial momentum operator is $`\hat P^i=-\hat P_i=-\int d^3x\,\hat\pi\,\partial_i\hat\phi`$, i.e. $`\hat{\mathbf P}=-\int d^3x\,\hat\pi\,\boldsymbol\nabla\hat\phi`$. Substituting (2.40), the $`\hat a_{\mathbf p}\hat a_{-\mathbf p}`$ and $`\hat a_{\mathbf p}^\dagger\hat a_{-\mathbf p}^\dagger`$ integrands are odd under $`\mathbf p\to-\mathbf p`$ and vanish, leaving
+
+```math
+\left.
+\hat{\mathbf P}=\int\frac{d^3p}{(2\pi)^3}\,\frac{\mathbf p}{2}\bigl(\hat a_{\mathbf p}^\dagger\hat a_{\mathbf p}+\hat a_{\mathbf p}\hat a_{\mathbf p}^\dagger\bigr).
+\right.
+\tag{2.46}
+```
+
+Normal ordering, denoted by colons, places all creation operators $`\hat a^\dagger`$ to the left of all annihilation operators $`\hat a`$. Subtracting the vacuum energy, the normal-ordered Hamiltonian, spatial momentum, four-momentum, and number operator are
+
+```math
+\left.
+\begin{aligned}
+:\hat H:&=\int\frac{d^3p}{(2\pi)^3}\,E_{\mathbf p}\,\hat a_{\mathbf p}^\dagger\hat a_{\mathbf p},
+\qquad
+:\hat{\mathbf P}:=\int\frac{d^3p}{(2\pi)^3}\,\mathbf p\,\hat a_{\mathbf p}^\dagger\hat a_{\mathbf p},\\
+:\hat P^\mu:&=\int\frac{d^3p}{(2\pi)^3}\,p^\mu\,\hat a_{\mathbf p}^\dagger\hat a_{\mathbf p},
+\qquad
+\hat N:=\int\frac{d^3p}{(2\pi)^3}\,\hat a_{\mathbf p}^\dagger\hat a_{\mathbf p}.
+\end{aligned}
+\right.
+\tag{2.47}
+```
+
+By (2.44), they obey
+
+```math
+\left.
+\begin{aligned}
+[:\hat P^\mu:,\hat a_{\mathbf q}^\dagger]&=q^\mu\,\hat a_{\mathbf q}^\dagger,
+&\qquad
+[:\hat P^\mu:,\hat a_{\mathbf q}]&=-q^\mu\,\hat a_{\mathbf q},\\
+[\hat N,\hat a_{\mathbf q}^\dagger]&=+\hat a_{\mathbf q}^\dagger,
+&\qquad
+[\hat N,\hat a_{\mathbf q}]&=-\hat a_{\mathbf q}.
+\end{aligned}
+\right.
+\tag{2.48}
+```
+
+**Fock Space**
+
+The vacuum state $`|0\rangle`$ is defined by $`\hat a_{\mathbf p}|0\rangle=0`$ for all $`\mathbf p`$, with normalization $`\langle 0|0\rangle=1`$, so $`:\hat P^\mu:|0\rangle=0`$ and $`\hat N|0\rangle=0`$. Acting with creation operators, with a factor $`\sqrt{2E_{\mathbf p}}`$ for each particle, defines the covariantly normalized one-particle and $`n`$-particle states:
+
+```math
+\left.
+\begin{aligned}
+\hat a_{\mathbf p}|0\rangle&=0,\qquad \langle 0|0\rangle=1,\\
+|\mathbf p\rangle&:=\sqrt{2E_{\mathbf p}}\,\hat a_{\mathbf p}^\dagger|0\rangle,\qquad
+|\mathbf p_1,\ldots,\mathbf p_n\rangle:=\Bigl(\prod_{r=1}^{n}\sqrt{2E_{\mathbf p_r}}\,\hat a_{\mathbf p_r}^\dagger\Bigr)|0\rangle.
+\end{aligned}
+\right.
+\tag{2.49}
+```
+
+Because $`[\hat a_{\mathbf p}^\dagger,\hat a_{\mathbf q}^\dagger]=0`$, the $`n`$-particle states are totally symmetric under permutations of $`\mathbf p_1,\ldots,\mathbf p_n`$ (Bose–Einstein statistics). By (2.44) and (2.48),
+
+```math
+\left.
+\begin{aligned}
+\langle\mathbf p|\mathbf q\rangle
+&=\sqrt{2E_{\mathbf p}\,2E_{\mathbf q}}\,\langle 0|[\hat a_{\mathbf p},\hat a_{\mathbf q}^\dagger]|0\rangle
+=2E_{\mathbf p}(2\pi)^3\delta^{(3)}(\mathbf p-\mathbf q),\\
+:\hat P^\mu:|\mathbf p_1,\ldots,\mathbf p_n\rangle
+&=\Bigl(\sum_{r=1}^{n}p_r^\mu\Bigr)|\mathbf p_1,\ldots,\mathbf p_n\rangle,
+\qquad
+\hat N|\mathbf p_1,\ldots,\mathbf p_n\rangle=n\,|\mathbf p_1,\ldots,\mathbf p_n\rangle.
+\end{aligned}
+\right.
+\tag{2.50}
+```
+
+The completeness relation on the Fock space is
+
+```math
+\left.
+1=|0\rangle\langle 0|
++\sum_{n=1}^{\infty}\frac{1}{n!}\int d\Pi_{\mathbf p_1}\cdots d\Pi_{\mathbf p_n}\,
+|\mathbf p_1,\ldots,\mathbf p_n\rangle\langle\mathbf p_1,\ldots,\mathbf p_n|.
+\right.
+\tag{2.51}
+```
+
+**Microcausality**
+
+For arbitrary spacetime points $`x,y`$, substituting (2.40) and (2.44) gives the c-number commutator
+
+```math
+\left.
+\begin{aligned}
+[\hat\phi(x),\hat\phi(y)]
+&=\int d\Pi_{\mathbf p}\left(e^{-ip\cdot(x-y)}-e^{+ip\cdot(x-y)}\right)\\
+&=D(x-y)-D(y-x),
+\end{aligned}
+\right.
+\tag{2.52}
+```
+
+where $`D(x-y):=\langle 0|\hat\phi(x)\hat\phi(y)|0\rangle=\int d\Pi_{\mathbf p}\,e^{-ip\cdot(x-y)}`$. By the Lorentz invariance (2.39) of $`d\Pi_{\mathbf p}`$, $`D\bigl(\Lambda(x-y)\bigr)=D(x-y)`$ for every $`\Lambda\in SO(1,3)^+`$.
+
+If $`x-y`$ is spacelike, $`(x-y)^2<0`$, there exists a proper orthochronous Lorentz transformation $`\Lambda\in SO(1,3)^+`$ mapping $`x-y\mapsto-(x-y)`$ (boost to a frame with $`x^0-y^0=0`$, then rotate by $`\pi`$ in a spatial plane containing $`\mathbf x-\mathbf y`$). Hence $`D(x-y)=D(y-x)`$, and
+
+```math
+\left.
+[\hat\phi(x),\hat\phi(y)]=0\qquad\text{for }(x-y)^2<0.
+\right.
+\tag{2.53}
 ```
 
 <br><br>
@@ -5103,7 +5318,7 @@ Using the spinors and their normalization in [Section 1.7](#dirac-field), the op
 \left.
 \hat\psi_I(x)=\sum_{s=1}^{2}\int d\Pi_{\mathbf p}\left(\hat b_{\mathbf p}^s u^s(p)e^{-ip\cdot x}+\hat c_{\mathbf p}^{s\dagger}v^s(p)e^{+ip\cdot x}\right).
 \right.
-\tag{2.40}
+\tag{2.54}
 ```
 
 Fermionic quantization uses anticommutators; $`\alpha,\beta`$ below are Dirac component indices. All mode anticommutators not displayed vanish, and both annihilation operators annihilate $`|0\rangle`$.
@@ -5112,7 +5327,7 @@ Fermionic quantization uses anticommutators; $`\alpha,\beta`$ below are Dirac co
 \left.
 \{\hat b_{\mathbf p}^r,\hat b_{\mathbf q}^{s\dagger}\}=\{\hat c_{\mathbf p}^r,\hat c_{\mathbf q}^{s\dagger}\}=2E_{\mathbf p}(2\pi)^3\delta^{rs}\delta^{(3)}(\mathbf p-\mathbf q).
 \right.
-\tag{2.41}
+\tag{2.55}
 ```
 
 The equal-time field anticommutators are
@@ -5124,7 +5339,7 @@ The equal-time field anticommutators are
 \{\hat\psi_{I,\alpha}(t,\mathbf x),\hat\psi_{I,\beta}(t,\mathbf y)\}&=0.
 \end{aligned}
 \right.
-\tag{2.42}
+\tag{2.56}
 ```
 
 Fermionic normal ordering includes a minus sign for every interchange of fermionic operators. The normal-ordered energy, momentum, and net fermion number are
@@ -5136,7 +5351,7 @@ Fermionic normal ordering includes a minus sign for every interchange of fermion
 :\hat{\mathbf P}:&=\sum_s\int d\Pi_{\mathbf p}\,\mathbf p\left(\hat b_{\mathbf p}^{s\dagger}\hat b_{\mathbf p}^s+\hat c_{\mathbf p}^{s\dagger}\hat c_{\mathbf p}^s\right).
 \end{aligned}
 \right.
-\tag{2.43}
+\tag{2.57}
 ```
 
 The net fermion number is
@@ -5146,7 +5361,7 @@ The net fermion number is
 \hat Q:=\int d^3x:\hat\psi_I^\dagger\hat\psi_I:
 =\sum_s\int d\Pi_{\mathbf p}\left(\hat b_{\mathbf p}^{s\dagger}\hat b_{\mathbf p}^s-\hat c_{\mathbf p}^{s\dagger}\hat c_{\mathbf p}^s\right).
 \right.
-\tag{2.44}
+\tag{2.58}
 ```
 
 <br><br>
@@ -5552,13 +5767,13 @@ Following the second viewpoint in [Section 1.4](#classical-dynamics), $`t`$ is r
 \left.
 \begin{aligned}
 \mathcal L:\mathbb R^n\times(\mathbb R^n)^4&\to\mathbb R,\\
-(x,y^\mu)&\mapsto\sum_{a=1}^n\frac12y_a^\mu y_{a\mu}-V(x),
+(x,y_\mu)&\mapsto\sum_{a=1}^n\frac12y_a^\mu y_{a\mu}-V(x),
 \end{aligned}
 \right.
 \tag{3.29}
 ```
 
-in which $`y^\mu\in\mathbb R^n`$, $`\mu=0,\ldots,3`$, and $`V:\mathbb R^n\to\mathbb R`$ is smooth.
+in which $`y_\mu\in\mathbb R^n`$, $`\mu=0,\ldots,3`$, has components $`y_{a\mu}`$, $`y_a^\mu:=\eta^{\mu\nu}y_{a\nu}`$, and $`V:\mathbb R^n\to\mathbb R`$ is smooth.
 
 - **Paths**: for $`t_i<t_f`$,
 
@@ -5919,7 +6134,7 @@ iS_0[\phi+\chi]+i\int d^4x\,J(\phi+\chi)
 \tag{3.56}
 ```
 
-Closing the $`p^0`$ contour of (0.66) in the lower half-plane for $`x^0>0`$ and in the upper half-plane for $`x^0<0`$, around the poles $`p^0=\pm(E_{\mathbf p}-i\varepsilon')`$ with $`E_{\mathbf p}`$ as in (2.33) and $`\varepsilon'\to0^+`$,
+Closing the $`p^0`$ contour of (0.66) in the lower half-plane for $`x^0>0`$ and in the upper half-plane for $`x^0<0`$, around the poles $`p^0=\pm(E_{\mathbf p}-i\varepsilon')`$ with $`E_{\mathbf p}`$ as in (2.38) and $`\varepsilon'\to0^+`$,
 
 ```math
 \left.
@@ -5940,11 +6155,11 @@ Let $`\mathcal E:=(-\nabla^2+m^2)^{1/2}`$, i.e. $`\mathcal E\,e^{i\mathbf p\cdot
 
 so $`\chi`$ has only positive frequencies at $`t_f`$ and only negative frequencies at $`t_i`$.
 
-For $`S_0`$ the vacuum is $`|0\rangle`$ of (2.36). At $`t=0`$ the Schrödinger-picture operators are $`\hat\phi(\mathbf x)=\hat\phi_I(0,\mathbf x)`$ and $`\hat\pi(\mathbf x)=\partial_0\hat\phi_I(0,\mathbf x)`$ by (4.2) and (1.132). Inverting (2.34), and acting with $`\hat\pi(\mathbf x)`$ as $`-i\,\delta/\delta\Phi(\mathbf x)`$ on $`\langle\Phi|0\rangle`$,
+For $`S_0`$ the vacuum is $`|0\rangle`$ of (2.49). At $`t=0`$ the Schrödinger-picture operators are $`\hat\phi(\mathbf x)=\hat\phi_I(0,\mathbf x)`$ and $`\hat\pi(\mathbf x)=\partial_0\hat\phi_I(0,\mathbf x)`$ by (4.2) and (1.132). Inverting (2.40), and acting with $`\hat\pi(\mathbf x)`$ as $`-i\,\delta/\delta\Phi(\mathbf x)`$ on $`\langle\Phi|0\rangle`$,
 
 ```math
 \left.
-\hat a_{\mathbf p}=\int d^3x\,e^{-i\mathbf p\cdot\mathbf x}\bigl[E_{\mathbf p}\hat\phi(\mathbf x)+i\hat\pi(\mathbf x)\bigr].
+\hat a_{\mathbf p}=\frac{1}{\sqrt{2E_{\mathbf p}}}\int d^3x\,e^{-i\mathbf p\cdot\mathbf x}\bigl[E_{\mathbf p}\hat\phi(\mathbf x)+i\hat\pi(\mathbf x)\bigr].
 \right.
 \tag{3.59}
 ```
@@ -5953,7 +6168,7 @@ The vacuum condition in the field basis reads
 
 ```math
 \left.
-0=\langle\Phi|\hat a_{\mathbf p}|0\rangle=\int d^3x\,e^{-i\mathbf p\cdot\mathbf x}\Bigl[(\mathcal E\Phi)(\mathbf x)+\frac{\delta}{\delta\Phi(\mathbf x)}\Bigr]\langle\Phi|0\rangle\quad\text{for all }\mathbf p.
+0=\langle\Phi|\hat a_{\mathbf p}|0\rangle=\frac{1}{\sqrt{2E_{\mathbf p}}}\int d^3x\,e^{-i\mathbf p\cdot\mathbf x}\Bigl[(\mathcal E\Phi)(\mathbf x)+\frac{\delta}{\delta\Phi(\mathbf x)}\Bigr]\langle\Phi|0\rangle\quad\text{for all }\mathbf p.
 \right.
 \tag{3.60}
 ```
